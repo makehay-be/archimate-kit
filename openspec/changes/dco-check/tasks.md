@@ -9,7 +9,7 @@
 
 ## 3. Gate
 
-- [ ] 3.1 `tools/regression.py` green
+- [x] 3.1 `tools/regression.py` green
 
 ## Workflow follow-up
 
