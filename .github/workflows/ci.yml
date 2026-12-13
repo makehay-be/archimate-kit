@@ -44,7 +44,7 @@ jobs:
         run: |
           apt-get update -q
           apt-get install -y -q --no-install-recommends git ca-certificates librsvg2-bin
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # the bare check and test_spec_citations walk the git history; a shallow
           # clone fails them
@@ -65,8 +65,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - run: npm install -g @anthropic-ai/claude-code@2.1.319
@@ -82,8 +82,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       # Pinned: from 1.14.1 on, --strict fails on requirement texts > 500 characters.
@@ -105,8 +105,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           # the lower bound, as in the first container above (test_twins.py)
           python-version: "3.11"
