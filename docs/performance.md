@@ -47,7 +47,7 @@ All three are free and deterministic.
 
 ## What the assistant reads
 
-The assistant reads `SKILL.md` first (about 7 KB), and the files under `references/` only when a step needs them. Together they come to about 52 KB, or roughly 13,000 tokens. The notation library (`notation-library.svg`, 32 KB) is not counted: a background page shows it as a picture, and the skill tells the assistant not to read it. `harness.py static` lists every file per phase, and the output size of each script call:
+The assistant reads `SKILL.md` first (about 7 KB), and the files under `references/` only when a step needs them. Together they come to about 52 KB, or roughly 13,000 tokens. The notation library (`notation-library.svg`, 32 KB) is not counted: a background page shows it as a picture, and for the macro names the skill sends the assistant to `--start` instead. `harness.py static` lists every file per phase, and the output size of each script call:
 
 ```bash
 python3 benchmarks/harness.py static --ref worktree
