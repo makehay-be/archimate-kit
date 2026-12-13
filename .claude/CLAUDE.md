@@ -26,7 +26,7 @@ Claude Code plugin: ArchiMate views as generated SVG from a JSON spec. Python 3 
 ## Before every push
 - `python3 tools/leak_check.py .` must exit 0, with your private pattern file present (`$LEAK_CHECK_PATTERNS`, or `~/.config/archimate-kit/leak-patterns.txt`): without it, only the structural patterns run, and the report says so. No content from the source environment in code, docs, specs or changes (not under `openspec/` and `.claude/` either): no internal names, paths, or client or project data. Examples are generic or use the bundled specs.
 - A name you guard against goes in the private pattern file, never in the repo. A new exemption in the leak check always gets a reason.
-- This repo is public, and the work happens here. Its first commit was an export of an earlier private repo (`tools/export_public.py`, see MAINTAINING.md, "The public tree"); nothing private comes back in. Commit as the GitHub noreply address, never a private email.
+- This repo is public, and the work happens here. Its first commit was an export of an earlier private repo (`tools/export_public.py`, see MAINTAINING.md, "The public tree"); nothing private is brought back in. Commit as the GitHub noreply address, never a private email.
 - `source: "./plugins/archimate-kit"` in `marketplace.json`: only that folder ends up in users' plugin cache. The marketplace clone (`/plugin marketplace add`) does hold the whole repo, including `openspec/`, `.claude/` and this file. Write nothing that must not ship.
 
 ## Release
@@ -36,4 +36,4 @@ Claude Code plugin: ArchiMate views as generated SVG from a JSON spec. Python 3 
 
 ## Commits
 - In English; a short subject line, the why in the body. Stage by path, no `git add -A`. No force push on `main` (the repo is a marketplace).
-- Every commit carries a `Signed-off-by` line with the author's email: `git commit -s`. The required `dco` check fails a PR with a commit without one (CONTRIBUTING.md, "Sign off your commits (DCO)"). Fix it with `git rebase --signoff origin/main` before you push.
+- Every commit carries a `Signed-off-by` line with the author's email: `git commit -s`. The required `dco` check fails a PR with a commit without one (CONTRIBUTING.md, "Sign off your commits (DCO)"). Check before you push with `python3 tools/dco_check.py origin/main HEAD`; to fix a branch, run `git rebase --signoff origin/main` and force-push that branch (never `main`).
