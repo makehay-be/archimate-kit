@@ -87,7 +87,9 @@ project's license.
 
 A check named `dco` runs on every pull request and fails if a commit lacks a
 sign-off whose email matches the commit's author email (case doesn't matter).
-Merge commits and commits by bots such as Dependabot are exempt. When it fails,
+Merge commits are skipped, and so are commits whose author email ends in
+`[bot]@users.noreply.github.com` (bots such as Dependabot); that is a rule on
+the email, not a verified identity. When it fails,
 it lists each commit without a sign-off. Add the sign-off with
 `git commit --amend -s` for the last commit, or `git rebase --signoff <base>`
 for several, then push again. You can run the same check locally before you

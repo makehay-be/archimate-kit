@@ -1,12 +1,24 @@
 # The DCO check (tools/dco_check.py) on every pull request: each commit in the pull
 # request must carry a Signed-off-by trailer with its author's email, as CONTRIBUTING.md
-# asks ("Sign off your commits (DCO)"). Merge commits are skipped; commits by a bot
-# (author email ending in [bot]@users.noreply.github.com, such as Dependabot) are exempt.
+# asks ("Sign off your commits (DCO)"). Merge commits are skipped. A commit whose author
+# email ends in [bot]@users.noreply.github.com (such as Dependabot) is exempt; that is a
+# rule on the email suffix, not a verified identity.
 #
-# The check that judges comes from the base, as in perf.yml, so a pull request cannot
-# loosen the check it is judged by. Only when the base has no check yet (the pull request
-# that adds it) does the head's copy run. The script is stdlib-only, so the runner's own
-# python3 and git are enough: no container, and no Python version for test_twins.py to pin.
+# The script that judges comes from the base, as in perf.yml: a pull request that only
+# edits tools/dco_check.py does not change the verdict. Only when the base has no script
+# yet (the pull request that adds it) does the head's copy run. This workflow file itself,
+# though, runs from the pull request: one that changes .github/workflows/ can change what
+# runs, or drop the check (perf.yml has the same property). So review every change to
+# .github/workflows/, and make `dco` a required check in a ruleset on main (the
+# maintainer sets that in the repository settings).
+#
+# The base is pull_request.base.sha, not HEAD^1 of the merge commit as in perf.yml: the
+# range starts at base.sha, and the script comes from that same commit, so the range and
+# the rule that judges it come from one place. With fetch-depth 0 that commit is in the
+# checkout; if it is not, the step fails instead of quietly running the head's copy.
+#
+# The script is stdlib-only, so the runner's own python3 and git are enough: no
+# container, and no Python version for test_twins.py to pin.
 #
 # As in ci.yml, the job is skipped as long as the repo is private (that costs no Actions
 # minutes). There is no workflow_dispatch: without a pull request there is no range.
@@ -39,9 +51,15 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          if ! git cat-file -e "$BASE^{commit}"; then
+            echo "::error::the base commit $BASE is not in the checkout"
+            exit 1
+          fi
           check="$RUNNER_TEMP/dco_check.py"
-          if ! git show "$BASE:tools/dco_check.py" > "$check" 2>/dev/null; then
-            echo "the base has no dco_check.py yet: running the head's copy"
+          if [ -n "$(git ls-tree "$BASE" -- tools/dco_check.py)" ]; then
+            git show "$BASE:tools/dco_check.py" > "$check"
+          else
+            echo "the base has no tools/dco_check.py yet: running the head's copy"
             check=tools/dco_check.py
           fi
           python3 "$check" "$BASE" "$HEAD"

@@ -11,6 +11,9 @@ unsigned, bot and merge commits and run the script on ranges of it.
 
     python3 tests/test_dco_check.py
 """
+import contextlib
+import importlib.util
+import io
 import os
 import subprocess
 import sys
@@ -120,6 +123,73 @@ def test_a_lookalike_bot_is_not_exempt():
         _commit(repo, "not a bot", author=("robot", "robot[bot]@example.invalid"))
         r = _run(repo, base, "HEAD")
         assert r.returncode == 1, r.stdout + r.stderr
+
+
+def test_a_subject_cannot_invent_a_commit():
+    """The separators of the old parser in a subject: one bare commit stays one commit."""
+    fake = f"innocent\x1fEve <eve@example.invalid>\x1ea\x1fp\x1fn\x1f{BOT[1]}\x1fs"
+    with tempfile.TemporaryDirectory() as t:
+        repo, base = _repo(t)
+        bad = _commit(repo, fake)
+        r = _run(repo, base, "HEAD")
+        assert r.returncode == 1, r.stdout + r.stderr
+        assert "1 commit(s)" in r.stdout and "0 by a bot" in r.stdout, r.stdout
+        assert "Traceback" not in r.stdout + r.stderr, r.stderr
+        # printed with escapes: a message cannot start a line of its own
+        assert f"  {bad[:12]} innocent\\x1fEve" in r.stdout and "\x1f" not in r.stdout, r.stdout
+
+
+def test_one_separator_character_alone():
+    with tempfile.TemporaryDirectory() as t:
+        repo, base = _repo(t)
+        for char in ("\x1f", "\x1e"):
+            _commit(repo, _signed(f"signed{char}subject"))
+            r = _run(repo, base, "HEAD")
+            assert r.returncode == 0 and "Traceback" not in r.stderr, (char, r.stdout + r.stderr)
+            _commit(repo, f"unsigned{char}subject")
+            r = _run(repo, base, "HEAD")
+            assert r.returncode == 1 and "Traceback" not in r.stderr, (char, r.stdout + r.stderr)
+            base = _git(repo, "rev-parse", "HEAD")
+
+
+def test_several_sign_offs_one_by_the_author():
+    others = "Signed-off-by: Max Other <max@example.invalid>\nSigned-off-by: Ann Third <ann@example.invalid>\n"
+    with tempfile.TemporaryDirectory() as t:
+        repo, base = _repo(t)
+        _commit(repo, _signed("three sign-offs", extra=others))
+        r = _run(repo, base, "HEAD")
+        assert r.returncode == 0, r.stdout + r.stderr
+        bad = _commit(repo, f"two sign-offs, neither by the author\n\n{others}".rstrip())
+        r = _run(repo, base, "HEAD")
+        assert r.returncode == 1 and bad[:12] in r.stdout, r.stdout + r.stderr
+        assert ("Signed-off-by: Max Other <max@example.invalid>; Ann Third <ann@example.invalid>"
+                in r.stdout), r.stdout
+
+
+def test_git_output_of_an_unexpected_shape_is_exit_2():
+    spec = importlib.util.spec_from_file_location("dco_check", SCRIPT)
+    dco = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dco)
+    sha = "a" * 40
+    good = f"{sha}\0\0Jane\0jane@example.invalid\0s\0Jane <jane@example.invalid>\0"
+    assert len(dco.parse(good, "1")) == 1
+    for out, count, message in ((good, "2", "git rev-list --count '2'"),
+                                (good[:-1] + "\0extra\0", "1", "not a multiple of 6"),
+                                (good.replace(sha, "not-a-hash"), "1", "not 40 hex characters"),
+                                (good.replace("\0\0", f"\0{'b' * 39}\0", 1), "1", "not 40 hex")):
+        try:
+            dco.parse(out, count)
+        except dco.UsageError as e:
+            assert message in str(e), (message, str(e))
+        else:
+            raise AssertionError(f"no error for {out!r}")
+    # anything else that goes wrong is exit 2 with one line, not a traceback
+    dco.main = lambda argv: 1 / 0
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        assert dco.run([]) == 2
+    assert err.getvalue() == "dco_check.py: the check itself broke: ZeroDivisionError: division by zero\n", \
+        err.getvalue()
 
 
 def test_empty_range_passes():

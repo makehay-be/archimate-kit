@@ -6,7 +6,7 @@ Notable changes to archimate-kit. Each release has a git tag `archimate-kit--vX.
 
 ### Added
 
-- A DCO check on every pull request (`.github/workflows/dco.yml`, job `dco`): each commit must carry a `Signed-off-by` trailer with its author's email, as `CONTRIBUTING.md` already asked. Merge commits and commits by bots such as Dependabot are exempt. Run it locally with `python3 tools/dco_check.py origin/main HEAD`.
+- A DCO check on every pull request (`.github/workflows/dco.yml`, job `dco`): each commit must carry a `Signed-off-by` trailer with its author's email, as `CONTRIBUTING.md` already asked. Merge commits are skipped, and commits whose author email ends in `[bot]@users.noreply.github.com` (bots such as Dependabot) are exempt. Run it locally with `python3 tools/dco_check.py origin/main HEAD`.
 
 ## 1.0.0 — 2026-12-13
 
