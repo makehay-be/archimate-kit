@@ -83,9 +83,21 @@ Signed-off-by: Jane Doe <jane@example.com>
 By signing off, you certify the
 [Developer Certificate of Origin 1.1](https://developercertificate.org/): you
 wrote the contribution, or otherwise have the right to submit it under the
-project's license. If a commit is missing the sign-off, a maintainer will ask
-you to add it (`git commit --amend -s` for the last commit, or
-`git rebase --signoff` for several).
+project's license.
+
+A check named `dco` runs on every pull request and fails if a commit lacks a
+sign-off whose email matches the commit's author email (case doesn't matter).
+Merge commits are skipped, and so are commits whose author email ends in
+`[bot]@users.noreply.github.com` (bots such as Dependabot); that is a rule on
+the email, not a verified identity. When it fails,
+it lists each commit without a sign-off. Add the sign-off with
+`git commit --amend -s` for the last commit, or `git rebase --signoff <base>`
+for several, then push again. You can run the same check locally before you
+push:
+
+```bash
+python3 tools/dco_check.py origin/main HEAD
+```
 
 ## Copyright and license
 

@@ -118,6 +118,8 @@ EXTERNAL = {
     "--max-turns": "claude CLI: a flag the harness leaves out on purpose",
     "--bare": "claude CLI: a flag the harness leaves out on purpose",
     "--no-session-persistence": "claude CLI: a flag the harness leaves out on purpose",
+    "--amend": "git: the fix dco_check.py prints for the last commit (git commit --amend -s)",
+    "--signoff": "git: the fix dco_check.py prints for every commit (git rebase --signoff)",
 }
 
 # Spans whose citations need not exist, each with its reason. A key is the
