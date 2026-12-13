@@ -89,11 +89,17 @@ def _env_without_metrics_hook(**extra):
     return env
 
 
+# `harness.py static` renders every bench spec. Alone on a laptop that takes under
+# a minute, but on a CI runner with the suite running four tests at a time it has
+# taken over 300 s. The limit only has to catch a hang, so it gets a wide margin.
+HARNESS_TIMEOUT = 900
+
+
 def _harness(*args, env=None, cwd=None):
     """The harness as a subprocess (the way a user runs it)."""
     return subprocess.run([sys.executable, HARNESS_PATH, *args], cwd=cwd or REPO,
                           env=env if env is not None else _env_without_metrics_hook(),
-                          capture_output=True, text=True, timeout=300)
+                          capture_output=True, text=True, timeout=HARNESS_TIMEOUT)
 
 
 def _status(repo):
