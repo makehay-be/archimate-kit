@@ -68,7 +68,7 @@ updated.
 - Describe what changed and why in plain language. The maintainers keep a
   specification of the plugin's behavior up to date with OpenSpec. You don't
   need to know OpenSpec to contribute: a maintainer updates the specification
-  when your change is merged.
+  in your pull request, before it is merged.
 - A maintainer reviews every pull request and may ask for changes.
 
 ## Sign off your commits (DCO)

@@ -106,6 +106,7 @@ Write your team's choices (where a diagram goes, how it is embedded, which extra
 - [SKILL.md](plugins/archimate-kit/skills/view/SKILL.md): what the assistant does, step by step
 - [The examples](plugins/archimate-kit/skills/view/references/examples/), with their diagrams
 - [docs/permissions.md](docs/permissions.md): what the skill runs and touches, and which approvals to expect
+- [openspec/specs/](openspec/specs/): the current behavior of each part, with its options, exit codes and messages; a test checks that the specs keep up with the code
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute
 - [MAINTAINING.md](MAINTAINING.md): tests and releases
 
