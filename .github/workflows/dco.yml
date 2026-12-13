@@ -1,0 +1,47 @@
+# The DCO check (tools/dco_check.py) on every pull request: each commit in the pull
+# request must carry a Signed-off-by trailer with its author's email, as CONTRIBUTING.md
+# asks ("Sign off your commits (DCO)"). Merge commits are skipped; commits by a bot
+# (author email ending in [bot]@users.noreply.github.com, such as Dependabot) are exempt.
+#
+# The check that judges comes from the base, as in perf.yml, so a pull request cannot
+# loosen the check it is judged by. Only when the base has no check yet (the pull request
+# that adds it) does the head's copy run. The script is stdlib-only, so the runner's own
+# python3 and git are enough: no container, and no Python version for test_twins.py to pin.
+#
+# As in ci.yml, the job is skipped as long as the repo is private (that costs no Actions
+# minutes). There is no workflow_dispatch: without a pull request there is no range.
+name: dco
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dco-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dco:
+    name: dco
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # every commit of the range base.sha..head.sha must be there
+          persist-credentials: false
+      - name: every commit signed off by its author
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          check="$RUNNER_TEMP/dco_check.py"
+          if ! git show "$BASE:tools/dco_check.py" > "$check" 2>/dev/null; then
+            echo "the base has no dco_check.py yet: running the head's copy"
+            check=tools/dco_check.py
+          fi
+          python3 "$check" "$BASE" "$HEAD"

@@ -2,6 +2,12 @@
 
 Notable changes to archimate-kit. Each release has a git tag `archimate-kit--vX.Y.Z` that matches the version in `plugins/archimate-kit/.claude-plugin/plugin.json`. The 0.x releases came from an earlier repository, `archimate-svg`; their tags are not in this one.
 
+## Unreleased
+
+### Added
+
+- A DCO check on every pull request (`.github/workflows/dco.yml`, job `dco`): each commit must carry a `Signed-off-by` trailer with its author's email, as `CONTRIBUTING.md` already asked. Merge commits and commits by bots such as Dependabot are exempt. Run it locally with `python3 tools/dco_check.py origin/main HEAD`.
+
 ## 1.0.0 — 2026-12-13
 
 The first public release. The plugin now speaks English: every name you type, every line it prints and all the text it writes into your document. The names of 0.x no longer work. [Upgrading from 0.x](#upgrading-from-0x) lists the new ones, and `--migrate` converts your files.
