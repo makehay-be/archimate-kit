@@ -90,7 +90,7 @@ def _env_without_metrics_hook(**extra):
 
 
 # `harness.py static` renders every bench spec. Alone on a laptop that takes under
-# a minute, but on a CI runner with the suite running four tests at a time it has
+# a minute, but on a CI runner with the suite running tests in parallel it has
 # taken over 300 s. The limit only has to catch a hang, so it gets a wide margin.
 HARNESS_TIMEOUT = 900
 
