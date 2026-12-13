@@ -1,0 +1,305 @@
+{
+ "_layout": "",
+ "title": "Complaints and deliveries: how it works today",
+ "desc": "From complaint via notification to delivery, invoicing and tracking.",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "customer_service",
+   "type": "Business_Actor",
+   "label": "Customer service"
+  },
+  {
+   "id": "contract",
+   "type": "Business_Contract",
+   "label": "Service contract"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM",
+   "children": [
+    {
+     "id": "recmgmt",
+     "type": "Application_Function",
+     "label": "Manage record"
+    },
+    {
+     "id": "histupd",
+     "type": "Application_Function",
+     "label": "Update history"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "type": "Application_Component",
+   "label": "Feedback service",
+   "children": [
+    {
+     "id": "fbproc",
+     "type": "Application_Function",
+     "label": "Process feedback"
+    }
+   ]
+  },
+  {
+   "id": "notification",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "sendmessage",
+     "type": "Application_Function",
+     "label": "Send messages"
+    }
+   ]
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return_record",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    },
+    {
+     "id": "fast_delivery",
+     "type": "Strategy_Capability",
+     "label": "Fast delivery",
+     "children": [
+      {
+       "id": "delplanning",
+       "type": "Application_Function",
+       "label": "Plan deliveries"
+      }
+     ]
+    },
+    {
+     "id": "accurate_invoicing",
+     "type": "Strategy_Capability",
+     "label": "Correct invoicing",
+     "children": [
+      {
+       "id": "invdraft",
+       "type": "Application_Function",
+       "label": "Prepare invoices"
+      }
+     ]
+    },
+    {
+     "id": "transparent_tracking",
+     "type": "Strategy_Capability",
+     "label": "Transparent tracking",
+     "children": [
+      {
+       "id": "shiptrack",
+       "type": "Application_Function",
+       "label": "Track shipments"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "type": "Application_Component",
+   "label": "Shipping partner link",
+   "children": [
+    {
+     "id": "shipping_confirmation",
+     "type": "Application_Function",
+     "label": "Send out shipping confirmation"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "from": "crm",
+   "to": "recmgmt",
+   "type": "assignment"
+  },
+  {
+   "from": "crm",
+   "to": "histupd",
+   "type": "assignment"
+  },
+  {
+   "from": "feedback",
+   "to": "fbproc",
+   "type": "assignment"
+  },
+  {
+   "from": "notification",
+   "to": "sendmessage",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "order",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "return_record",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "delplanning",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "invdraft",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "shiptrack",
+   "type": "assignment"
+  },
+  {
+   "from": "integration",
+   "to": "shipping_confirmation",
+   "type": "assignment"
+  },
+  {
+   "from": "customer",
+   "to": "recmgmt",
+   "type": "triggering",
+   "label": "complaint (phone/email)"
+  },
+  {
+   "from": "recmgmt",
+   "to": "histupd",
+   "type": "triggering"
+  },
+  {
+   "from": "recmgmt",
+   "to": "fbproc",
+   "type": "triggering",
+   "label": "complaint in record"
+  },
+  {
+   "from": "fbproc",
+   "to": "sendmessage",
+   "type": "triggering",
+   "label": "notification"
+  },
+  {
+   "from": "contract",
+   "to": "sendmessage",
+   "type": "influence",
+   "label": "response time"
+  },
+  {
+   "from": "sendmessage",
+   "to": "customer",
+   "type": "serving",
+   "label": "reply"
+  },
+  {
+   "from": "sendmessage",
+   "to": "order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "sendmessage",
+   "to": "delplanning",
+   "type": "triggering"
+  },
+  {
+   "from": "delplanning",
+   "to": "order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "delplanning",
+   "to": "shipping_status",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "delplanning",
+   "to": "shiptrack",
+   "type": "triggering"
+  },
+  {
+   "from": "shiptrack",
+   "to": "return_record",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "shiptrack",
+   "to": "invdraft",
+   "type": "triggering"
+  },
+  {
+   "from": "delplanning",
+   "to": "fast_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "invdraft",
+   "to": "accurate_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "shiptrack",
+   "to": "transparent_tracking",
+   "type": "realization"
+  },
+  {
+   "from": "shiptrack",
+   "to": "shipping_confirmation",
+   "type": "triggering"
+  },
+  {
+   "from": "shipping_confirmation",
+   "to": "customer",
+   "type": "serving",
+   "label": "shipping confirmation"
+  },
+  {
+   "from": "order_management",
+   "to": "fast_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "accurate_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "transparent_tracking",
+   "type": "realization"
+  }
+ ]
+}

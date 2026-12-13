@@ -1,0 +1,117 @@
+# The regression suite (tools/regression.py), the plugin manifests, the OpenSpec
+# validation, and a smoke test on Linux, macOS and Windows, on every pull request. The
+# regression suite already holds the leak check and the bare check. The skill itself is
+# stdlib-only and offline; node is needed here only for the claude CLI (plugin validate)
+# and the openspec CLI.
+#
+# As long as the repo is private, the jobs are skipped (that costs no Actions minutes)
+# and the gate is local: the regression suite in fresh clones on 3.11 and 3.15. Starting
+# the workflow by hand (workflow_dispatch) does run them, e.g. once before a release.
+# In a public repo they run on every pull request by themselves.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: regression suite (Python ${{ matrix.python }})
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.repository.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # The lower bound is the oldest CPython version that upstream still supports
+        # (MIN_PYTHON in archimate_kit/environment.py; test_twins.py keeps it equal to
+        # the first entry below). The second entry is the newest version.
+        python: ["3.11", "3.15"]
+    runs-on: ubuntu-24.04
+    # The official image carries Python itself: no download of a release asset
+    # through setup-python, so no red job from a temporary outage there.
+    container: python:${{ matrix.python }}-slim
+    timeout-minutes: 30
+    steps:
+      - name: git (for the bare check and the harness) and rsvg-convert (the chain's PNG step)
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git ca-certificates librsvg2-bin
+      - uses: actions/checkout@v4
+        with:
+          # the bare check and test_spec_citations walk the git history; a shallow
+          # clone fails them
+          fetch-depth: 0
+      - name: mark the workspace as safe (different owner in the container)
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: regression suite
+        run: python tools/regression.py
+      # Free and offline, about a minute. It measures, it does not compare: the step
+      # only catches a crash. Once is enough, on the newest Python.
+      - name: harness static (catches crashes only)
+        if: matrix.python == '3.15'
+        run: python benchmarks/harness.py static
+
+  manifests:
+    name: claude plugin validate --strict
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install -g @anthropic-ai/claude-code@2.1.319
+      - name: marketplace, plugin.json and skills (no login needed)
+        run: |
+          claude plugin validate . --strict
+          claude plugin validate plugins/archimate-kit/.claude-plugin/plugin.json --strict
+          claude plugin validate plugins/archimate-kit/skills --strict
+
+  openspec:
+    name: openspec validate --strict
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Pinned: from 1.14.1 on, --strict fails on requirement texts > 500 characters.
+      - run: npx -y @fission-ai/openspec@1.14.0 validate --all --strict
+
+  smoke:
+    # What a user on another system runs: each main mode once (tools/smoke.py), and on
+    # Linux and macOS a Copilot install into a fresh repo (tests/test_install.py;
+    # install.sh is bash, and on Windows `bash` may resolve to WSL instead of Git Bash).
+    # Unlike the regression job, this uses setup-python: macOS and Windows have no
+    # official Python container. The price is a download of a release asset, which
+    # can fail on a temporary outage there; rerun the job then.
+    name: smoke (${{ matrix.os }})
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.repository.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # the lower bound, as in the first container above (test_twins.py)
+          python-version: "3.11"
+      - name: main modes on a copy of order-process.json
+        run: python tools/smoke.py
+      - name: Copilot install into a fresh git repo
+        if: runner.os != 'Windows'
+        run: python tests/test_install.py

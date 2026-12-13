@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Run logs of the metrics hook ($ARCHIMATE_METRICS_LOG): working material for
+# one run, not for the repo.
+benchmarks/run-*.jsonl
+
+# The run log of the paid agent runs (`harness.py run --execute`): a
+# maintainer-only working file, so a run on a public clone keeps it out of the
+# repo; the private repo tracks its copy on purpose, and .gitignore does not
+# affect a tracked file. See "The public tree" in MAINTAINING.md.
+benchmarks/harness-runs.jsonl
+
+# The four bench specs (benchmarks/bench-*.json) must stay bare: no
+# pos/size/route/anchor, no diagram next to them. See "The bare check" in
+# MAINTAINING.md, and run that check before you commit.
+benchmarks/bench-*.svg
+
+# A practice diagram still under the old folder name (references/examples/
+# was once called voorbeelden/). The rename dropped the folder's
+# .gitignore; this line keeps a diagram left behind out of the repo.
+plugins/archimate-kit/skills/view/references/voorbeelden/order-process.svg
+
+# Local Claude Code permissions (per machine, holds absolute paths).
+.claude/settings.local.json

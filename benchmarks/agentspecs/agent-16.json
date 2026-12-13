@@ -1,0 +1,282 @@
+{
+ "_layout": "",
+ "_intro": "Worked out from the source text: the flow today from complaint to delivery and shipping confirmation. SVG route as the default.",
+ "_key_points": [
+  "The nesting shows implicit relationships: CRM is assigned to its functions, Order management is assigned to its functions and holds the kinds of data, and each capability is realized through exactly one function.",
+  "The service contract is an agreement that influences the notification service, not a part of the system itself."
+ ],
+ "title": "From complaint to delivery",
+ "desc": "How a complaint leads today, via CRM, feedback and order management, to a delivery and a shipping confirmation.",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "customer_service",
+   "type": "Business_Role",
+   "label": "Customer service",
+   "children": [
+    {
+     "id": "contract",
+     "type": "Business_Contract",
+     "label": "Service contract"
+    }
+   ]
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM system",
+   "children": [
+    {
+     "id": "record",
+     "type": "Application_Function",
+     "label": "Manage record"
+    },
+    {
+     "id": "history",
+     "type": "Application_Function",
+     "label": "Update interaction history"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "type": "Business_Process",
+   "label": "Process feedback"
+  },
+  {
+   "id": "notification_service",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "dispatch",
+     "type": "Application_Function",
+     "label": "Send message"
+    }
+   ]
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return_record",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    },
+    {
+     "id": "planning",
+     "type": "Application_Function",
+     "label": "Plan delivery"
+    },
+    {
+     "id": "invoicing",
+     "type": "Application_Function",
+     "label": "Prepare billing"
+    },
+    {
+     "id": "track",
+     "type": "Application_Function",
+     "label": "Track shipment"
+    }
+   ]
+  },
+  {
+   "id": "fast_delivery",
+   "type": "Strategy_Capability",
+   "label": "Fast delivery"
+  },
+  {
+   "id": "accurate_invoicing",
+   "type": "Strategy_Capability",
+   "label": "Correct invoicing"
+  },
+  {
+   "id": "transparent_tracking",
+   "type": "Strategy_Capability",
+   "label": "Transparent tracking"
+  },
+  {
+   "id": "shipping_partner",
+   "type": "Application_Component",
+   "label": "Shipping partner link"
+  }
+ ],
+ "relations": [
+  {
+   "from": "customer",
+   "to": "record",
+   "type": "triggering",
+   "label": "complaint"
+  },
+  {
+   "from": "crm",
+   "to": "record",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "crm",
+   "to": "history",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "record",
+   "to": "history",
+   "type": "triggering"
+  },
+  {
+   "from": "history",
+   "to": "feedback",
+   "type": "triggering",
+   "label": "complaint"
+  },
+  {
+   "from": "feedback",
+   "to": "dispatch",
+   "type": "triggering",
+   "label": "notification"
+  },
+  {
+   "from": "notification_service",
+   "to": "dispatch",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "contract",
+   "to": "dispatch",
+   "type": "influence",
+   "label": "response time"
+  },
+  {
+   "from": "dispatch",
+   "to": "customer",
+   "type": "serving",
+   "label": "reply"
+  },
+  {
+   "from": "dispatch",
+   "to": "order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "dispatch",
+   "to": "planning",
+   "type": "triggering"
+  },
+  {
+   "from": "order_management",
+   "to": "order",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "return_record",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "planning",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "invoicing",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "track",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "planning",
+   "to": "order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "planning",
+   "to": "shipping_status",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "planning",
+   "to": "track",
+   "type": "triggering"
+  },
+  {
+   "from": "track",
+   "to": "return_record",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "track",
+   "to": "invoicing",
+   "type": "triggering"
+  },
+  {
+   "from": "fast_delivery",
+   "to": "planning",
+   "type": "realization"
+  },
+  {
+   "from": "accurate_invoicing",
+   "to": "invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "transparent_tracking",
+   "to": "track",
+   "type": "realization"
+  },
+  {
+   "from": "track",
+   "to": "shipping_partner",
+   "type": "triggering",
+   "label": "shipment"
+  },
+  {
+   "from": "shipping_partner",
+   "to": "customer",
+   "type": "serving",
+   "label": "shipping confirmation"
+  },
+  {
+   "from": "customer_service",
+   "to": "contract",
+   "type": "composition"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+  "_provenance": "Bare practice example: a model without layout, and deliberately without an .svg next to it. The two other examples are finished diagrams and show what the result looks like; this is the starting point. Use it to walk the route yourself: the generator lays it out, and the review gate comes after the diagram, before anything goes into a target document. Generate with: python3 ../../scripts/archimate-view.py order-process.json order-process.svg",
+  "_exercise": "Do not leave the diagram you make here in the repo. As soon as an order-process.svg sits next to this spec, the exercise is used up for the next reader: an agent reads that diagram and confirms it instead of doing the layout itself — measurable in time and cost. The .gitignore in this folder prevents that.",
+  "_bare": true,
+  "title": "Order in a web shop",
+  "desc": "A customer places an order; the web shop reserves stock and has the payment processed by an external payment provider. Deliberately generic and small: enough layers and nestings to practice the notation rules, few enough to take in at once.",
+  "elements": [
+    {
+      "id": "goal",
+      "type": "Motivation_Goal",
+      "label": "Handle customer orders without manual intervention",
+      "children": [
+        {
+          "id": "req",
+          "type": "Motivation_Requirement",
+          "label": "Stock gets reserved before the payment starts"
+        }
+      ]
+    },
+    {
+      "id": "customer",
+      "type": "Business_Actor",
+      "label": "Customer"
+    },
+    {
+      "id": "sales",
+      "type": "Business_Role",
+      "label": "Sales",
+      "children": [
+        {
+          "id": "process_order",
+          "type": "Business_Process",
+          "label": "Process the web order"
+        }
+      ]
+    },
+    {
+      "id": "webshop",
+      "type": "Application_Component",
+      "label": "Web shop",
+      "children": [
+        {
+          "id": "manage_baskets",
+          "type": "Application_Function",
+          "label": "Manage the baskets"
+        },
+        {
+          "id": "order",
+          "type": "Application_DataObject",
+          "label": "Order"
+        }
+      ]
+    },
+    {
+      "id": "stock_app",
+      "type": "Application_Component",
+      "label": "Inventory management",
+      "children": [
+        {
+          "id": "reserve",
+          "type": "Application_Function",
+          "label": "Reserve stock items"
+        },
+        {
+          "id": "reservation",
+          "type": "Application_Service",
+          "label": "Reservation"
+        }
+      ]
+    },
+    {
+      "id": "psp",
+      "type": "Application_Component",
+      "label": "Payment provider",
+      "children": [
+        {
+          "id": "payment",
+          "type": "Application_Service",
+          "label": "Payment processing"
+        }
+      ]
+    },
+    {
+      "id": "cluster",
+      "type": "Technology_Node",
+      "label": "Application cluster",
+      "children": [
+        {
+          "id": "db",
+          "type": "Technology_SystemSoftware",
+          "label": "Relational DB engine"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "req",
+      "to": "goal",
+      "type": "realization"
+    },
+    {
+      "from": "customer",
+      "to": "process_order",
+      "type": "triggering",
+      "label": "places a web order"
+    },
+    {
+      "from": "sales",
+      "to": "process_order",
+      "type": "assignment"
+    },
+    {
+      "from": "webshop",
+      "to": "goal",
+      "type": "realization"
+    },
+    {
+      "from": "webshop",
+      "to": "manage_baskets",
+      "type": "assignment"
+    },
+    {
+      "from": "webshop",
+      "to": "order",
+      "type": "composition"
+    },
+    {
+      "from": "webshop",
+      "to": "process_order",
+      "type": "serving",
+      "label": "facilitates"
+    },
+    {
+      "from": "stock_app",
+      "to": "reserve",
+      "type": "assignment"
+    },
+    {
+      "from": "stock_app",
+      "to": "reservation",
+      "type": "realization"
+    },
+    {
+      "from": "psp",
+      "to": "payment",
+      "type": "realization"
+    },
+    {
+      "from": "reservation",
+      "to": "webshop",
+      "type": "serving"
+    },
+    {
+      "from": "payment",
+      "to": "webshop",
+      "type": "serving"
+    },
+    {
+      "from": "reserve",
+      "to": "req",
+      "type": "realization",
+      "label": "enforcing"
+    },
+    {
+      "from": "cluster",
+      "to": "db",
+      "type": "composition"
+    },
+    {
+      "from": "order",
+      "to": "db",
+      "type": "association",
+      "label": "is written to"
+    }
+  ]
+}

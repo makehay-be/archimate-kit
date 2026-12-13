@@ -1,0 +1,318 @@
+{
+ "_layout": "",
+ "title": "From complaint to delivery (current situation)",
+ "desc": "Solution diagram of the current flow: complaint in the CRM, feedback and notification, delivery/invoicing/tracking in order management, and the link to the shipping partner.",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "cs",
+   "type": "Business_Role",
+   "label": "Customer service"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM system",
+   "children": [
+    {
+     "id": "record",
+     "type": "Application_Function",
+     "label": "Manage complaint record"
+    },
+    {
+     "id": "history_f",
+     "type": "Application_Function",
+     "label": "Update interaction history"
+    },
+    {
+     "id": "record_d",
+     "type": "Application_DataObject",
+     "label": "Customer record"
+    },
+    {
+     "id": "history_d",
+     "type": "Application_DataObject",
+     "label": "Interaction history"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "type": "Business_Process",
+   "label": "Process feedback"
+  },
+  {
+   "id": "contract",
+   "type": "Motivation_Requirement",
+   "label": "Response time from service contract"
+  },
+  {
+   "id": "notifsvc",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "dispatch",
+     "type": "Application_Function",
+     "label": "Send message"
+    }
+   ]
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "order_d",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status_d",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return_d",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    },
+    {
+     "id": "cap_delivery",
+     "type": "Strategy_Capability",
+     "label": "Fast delivery",
+     "children": [
+      {
+       "id": "planning",
+       "type": "Application_Function",
+       "label": "Plan deliveries"
+      }
+     ]
+    },
+    {
+     "id": "cap_invoicing",
+     "type": "Strategy_Capability",
+     "label": "Correct invoicing",
+     "children": [
+      {
+       "id": "invoicing_f",
+       "type": "Application_Function",
+       "label": "Prepare invoices"
+      }
+     ]
+    },
+    {
+     "id": "cap_tracking",
+     "type": "Strategy_Capability",
+     "label": "Transparent tracking",
+     "children": [
+      {
+       "id": "track",
+       "type": "Application_Function",
+       "label": "Track shipments"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shipping_partner",
+   "type": "Application_Component",
+   "label": "Shipping partner link"
+  }
+ ],
+ "relations": [
+  {
+   "from": "crm",
+   "to": "record",
+   "type": "assignment"
+  },
+  {
+   "from": "crm",
+   "to": "history_f",
+   "type": "assignment"
+  },
+  {
+   "from": "crm",
+   "to": "record_d",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "history_d",
+   "type": "composition"
+  },
+  {
+   "from": "customer",
+   "to": "cs",
+   "type": "triggering",
+   "label": "calls or emails a complaint"
+  },
+  {
+   "from": "crm",
+   "to": "cs",
+   "type": "serving",
+   "label": "manage record"
+  },
+  {
+   "from": "record",
+   "to": "record_d",
+   "type": "access",
+   "label": "writes"
+  },
+  {
+   "from": "record",
+   "to": "history_f",
+   "type": "triggering"
+  },
+  {
+   "from": "history_f",
+   "to": "history_d",
+   "type": "access",
+   "label": "writes"
+  },
+  {
+   "from": "record",
+   "to": "feedback",
+   "type": "triggering"
+  },
+  {
+   "from": "feedback",
+   "to": "dispatch",
+   "type": "triggering",
+   "label": "notification"
+  },
+  {
+   "from": "contract",
+   "to": "dispatch",
+   "type": "influence",
+   "label": "response time"
+  },
+  {
+   "from": "dispatch",
+   "to": "customer",
+   "type": "serving",
+   "label": "reply"
+  },
+  {
+   "from": "dispatch",
+   "to": "order_d",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "dispatch",
+   "to": "planning",
+   "type": "triggering"
+  },
+  {
+   "from": "order_management",
+   "to": "planning",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "invoicing_f",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "track",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "order_d",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status_d",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "return_d",
+   "type": "composition"
+  },
+  {
+   "from": "planning",
+   "to": "order_d",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "planning",
+   "to": "shipping_status_d",
+   "type": "access",
+   "label": "writes"
+  },
+  {
+   "from": "planning",
+   "to": "cap_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "invoicing_f",
+   "to": "cap_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "track",
+   "to": "cap_tracking",
+   "type": "realization"
+  },
+  {
+   "from": "planning",
+   "to": "track",
+   "type": "triggering"
+  },
+  {
+   "from": "track",
+   "to": "return_d",
+   "type": "access",
+   "label": "writes"
+  },
+  {
+   "from": "track",
+   "to": "invoicing_f",
+   "type": "triggering"
+  },
+  {
+   "from": "track",
+   "to": "shipping_partner",
+   "type": "triggering"
+  },
+  {
+   "from": "shipping_partner",
+   "to": "customer",
+   "type": "serving",
+   "label": "shipping confirmation"
+  },
+  {
+   "from": "notifsvc",
+   "to": "dispatch",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_tracking",
+   "type": "realization"
+  }
+ ]
+}

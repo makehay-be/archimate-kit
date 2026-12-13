@@ -1,0 +1,369 @@
+{
+  "_provenance": "Solution diagram of this skill itself: what it consists of and which part carries which rule. Made with the skill, as the first test drive of its standalone form. Generate with: python3 ../plugins/archimate-kit/skills/view/scripts/archimate-view.py structure.json structure.svg",
+  "_layout": "One block with three columns: the knowledge layer on the left, the scripts on the right, the gatekeeper as a wide bar on top, because SKILL.md covers the whole folder. The skill Grouping carries its own size and so does not grow with its children: every change to a column means checking that height again. scripts/ is FOLDED into two columns (the generator on the left, the four check and helper scripts on the right); without that fold the diagram was 939x1016, and so portrait. That cost an empty quadrant at the bottom right of scripts/: the known price of folding, worth it here. TRIED AND REJECTED: (1) two influences from the requirements to refs and to gen. Every vertical from the goal to a child of skill cuts through whatever lies between: that is geometry, not clumsy layout. Replaced by one influence to the skill as a whole; the two requirements stay visible in the goal, and the key points say which drives what. (2) gap 40 on the generator to lengthen val -> nest: that made the box airy and pushed check_geometry down 75px, which made inspect -> check_geometry bend. Gap 25 solves both. (3) NESTING_RULES as the last child: the association from notation-rules.md then ran through two siblings. As the first child it lies free, and that is also more accurate in content: data that the functions use. ACCEPTED EXCEPTION: notation_rules -> nest is the only line with a manual route (3 legs, through the gutter between refs and scripts). The two elements sit deep in different containers and miss each other by 62px on x and 24px on y; the alternatives were gap 48 on refs or blowing two boxes up to 77px, both uglier than this L. The gutter was deliberately widened from 23 to 103px so that the label (90px wide at the time) fits in it instead of falling over the boxes. That label belongs to the most important relationship on the diagram, so it must be readable. FOUND ONLY ON THE RENDER: the title ran over the goal (the goal was at y 26, now 60), and two labels fell over a box edge: md -> proc over the header band of references/, solved with an anchor beside it. No mechanical check sees that; that is exactly what step 5 is for. REVISED ON FEEDBACK: 'Validate' now sits ABOVE 'NESTING_RULES' instead of below it. That makes the bands of notation-rules.md and the table coincide, and the association 'is generated from' runs dead straight horizontally; the manual route of three legs through the gutter is gone, and the diagram now reaches 6/6 in one dimension with ZERO route overrides. The 103px gutter is still needed: the 90px label sits on that horizontal arrow, so a narrower gutter makes the label cover the arrow again. That the reading order in the generator becomes 'validate, then the table' instead of the reverse is just as sound in content: validation is the first step, and the table is what it checks against. Remaining: val -> nest keeps only +8px of margin on principle 4; that is above zero and readable on the render, but it is the tightest relationship on the diagram and tips over with a longer label. Measured (before the project rows): 1239x725, 24 elements, 20 nestings, 6 lines, 6/6 in one dimension, zero crossings, zero lines through a box, zero overlapping boxes, zero children in the header band, zero children outside their parent, zero labels covering their arrow, zero labels over another element, zero missed nestings, zero route overrides. PROJECT ROWS ADDED: house_rules -> val ('feeds extra rows into the check') says that house-rules.md is no longer purely editorial: since the project rows it also carries nesting rules that the generator itself reads and checks by machine, next to NESTING_RULES. Straight to val (not to nest), because that is what actually happens: `_load_project_nesting_rules()` is called from the validation function, not stored in the static table. TRIED AND REJECTED: the automatic route (an L, horizontal at the height of house_rules itself, y=266) cut straight through SKILL.md; that bar spans the full width of the skill Grouping, so every line from house_rules to something inside scripts/ has to pass underneath it. ACCEPTED EXCEPTION: house_rules -> val is now the second line with a manual route (3 legs: 11px down out of house_rules, then horizontally under SKILL.md, then down into Validate). That is the same figure as the former notation_rules -> nest exception above (two elements deep in different containers, with an un-nested bar between them), so it is not a separate trade-off but the same pattern applied. Measured (with the project rows): 1239x725, 24 elements, 20 nestings, 7 lines, 6/7 in one dimension (the deliberate bend above), zero crossings, zero lines through a box, zero overlapping boxes, zero children in the header band, zero children outside their parent, zero labels covering their arrow, zero labels over another element, zero missed nestings, 1 route override.",
+  "title": "Structure — what the archimate-kit skill is made of",
+  "desc": "The skill is one folder with three kinds of content: a gatekeeper that checks the route, a knowledge layer that carries the rules, and one entry point, archimate-view.py, whose modes enforce them. The nesting table has one data source, from which the table in the reference is generated; the line between the two says so. An optional house-rules overlay overrides the defaults for editorial choices, and through its own block of project rows also feeds nesting rules straight into the validation, next to NESTING_RULES.",
+  "elements": [
+    {
+      "id": "goal",
+      "type": "Motivation_Goal",
+      "label": "One skill, three platforms",
+      "children": [
+        {
+          "id": "r_single_source",
+          "type": "Motivation_Requirement",
+          "label": "One place per rule",
+          "pos": [
+            78,
+            90
+          ]
+        },
+        {
+          "id": "r_hard",
+          "type": "Motivation_Requirement",
+          "label": "Notation rules: enforcement — not memorization",
+          "pos": [
+            326,
+            90
+          ]
+        }
+      ],
+      "layout": "row",
+      "pos": [
+        26,
+        60
+      ],
+      "size": [
+        520,
+        104
+      ]
+    },
+    {
+      "id": "skill",
+      "type": "Grouping",
+      "label": "Skill archimate-kit",
+      "children": [
+        {
+          "id": "md",
+          "type": "Technology_Artifact",
+          "label": "SKILL.md — a gatekeeper",
+          "pos": [
+            39,
+            243
+          ],
+          "size": [
+            846,
+            46
+          ]
+        },
+        {
+          "id": "refs",
+          "type": "Grouping",
+          "label": "references/ — knowledge layer",
+          "children": [
+            {
+              "id": "proc",
+              "type": "Technology_Artifact",
+              "label": "procedure.md — workflow and check chain"
+            },
+            {
+              "id": "not",
+              "type": "Technology_Artifact",
+              "label": "notation.md — vocabulary, shape, 8 layout principles"
+            },
+            {
+              "id": "notation_rules",
+              "type": "Technology_Artifact",
+              "label": "notation-rules.md — nesting and label form"
+            },
+            {
+              "id": "vws",
+              "type": "Technology_Artifact",
+              "label": "view-types.md"
+            },
+            {
+              "id": "examples",
+              "type": "Technology_Artifact",
+              "label": "examples/ — three specs, one bare"
+            }
+          ],
+          "pos": [
+            39,
+            320
+          ]
+        },
+        {
+          "id": "scripts",
+          "type": "Grouping",
+          "label": "scripts/ — the check chain",
+          "children": [
+            {
+              "id": "gen",
+              "type": "Application_Component",
+              "label": "archimate-view.py",
+              "children": [
+                {
+                  "id": "val",
+                  "type": "Application_Function",
+                  "label": "Validate — nesting, direction, labels"
+                },
+                {
+                  "id": "nest",
+                  "type": "Application_DataObject",
+                  "label": "NESTING_RULES — what type pairs may nest"
+                },
+                {
+                  "id": "lay",
+                  "type": "Application_Function",
+                  "label": "Lay out — nesting-aware"
+                },
+                {
+                  "id": "render",
+                  "type": "Application_Function",
+                  "label": "Draw — shapes, icons and line ends"
+                }
+              ],
+              "gap": 25,
+              "pos": [
+                393,
+                350
+              ]
+            },
+            {
+              "id": "check_geometry",
+              "type": "Application_Component",
+              "label": "--check-geometry — geometry checks on an SVG",
+              "pos": [
+                640,
+                350
+              ]
+            },
+            {
+              "id": "check_nesting",
+              "type": "Application_Component",
+              "label": "--check-nesting — nestings that were missed",
+              "pos": [
+                640,
+                411
+              ]
+            },
+            {
+              "id": "doctor",
+              "type": "Application_Component",
+              "label": "--doctor — checks python3, rasterizer",
+              "pos": [
+                640,
+                472
+              ]
+            },
+            {
+              "id": "leak_check",
+              "type": "Application_Component",
+              "label": "leak_check.py — no confidential content",
+              "pos": [
+                640,
+                533
+              ]
+            }
+          ],
+          "pos": [
+            380,
+            320
+          ],
+          "size": [
+            505,
+            366
+          ]
+        }
+      ],
+      "pos": [
+        26,
+        200
+      ],
+      "size": [
+        872,
+        499
+      ]
+    },
+    {
+      "id": "house_rules",
+      "type": "Technology_Artifact",
+      "label": "house-rules.md — rules of your team",
+      "pos": [
+        1000,
+        243
+      ]
+    },
+    {
+      "id": "architect",
+      "type": "Business_Role",
+      "label": "Architect",
+      "children": [
+        {
+          "id": "inspect",
+          "type": "Business_Process",
+          "label": "Visual inspection of a diagram"
+        }
+      ],
+      "pos": [
+        1000,
+        320
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "r_single_source",
+      "to": "goal",
+      "type": "realization"
+    },
+    {
+      "from": "r_hard",
+      "to": "goal",
+      "type": "realization"
+    },
+    {
+      "from": "skill",
+      "to": "md",
+      "type": "aggregation"
+    },
+    {
+      "from": "skill",
+      "to": "refs",
+      "type": "aggregation"
+    },
+    {
+      "from": "skill",
+      "to": "scripts",
+      "type": "aggregation"
+    },
+    {
+      "from": "scripts",
+      "to": "gen",
+      "type": "aggregation"
+    },
+    {
+      "from": "scripts",
+      "to": "check_geometry",
+      "type": "aggregation"
+    },
+    {
+      "from": "scripts",
+      "to": "check_nesting",
+      "type": "aggregation"
+    },
+    {
+      "from": "scripts",
+      "to": "doctor",
+      "type": "aggregation"
+    },
+    {
+      "from": "scripts",
+      "to": "leak_check",
+      "type": "aggregation"
+    },
+    {
+      "from": "refs",
+      "to": "proc",
+      "type": "aggregation"
+    },
+    {
+      "from": "refs",
+      "to": "not",
+      "type": "aggregation"
+    },
+    {
+      "from": "refs",
+      "to": "notation_rules",
+      "type": "aggregation"
+    },
+    {
+      "from": "refs",
+      "to": "vws",
+      "type": "aggregation"
+    },
+    {
+      "from": "refs",
+      "to": "examples",
+      "type": "aggregation"
+    },
+    {
+      "from": "gen",
+      "to": "val",
+      "type": "assignment"
+    },
+    {
+      "from": "gen",
+      "to": "lay",
+      "type": "assignment"
+    },
+    {
+      "from": "gen",
+      "to": "render",
+      "type": "assignment"
+    },
+    {
+      "from": "gen",
+      "to": "nest",
+      "type": "composition"
+    },
+    {
+      "from": "architect",
+      "to": "inspect",
+      "type": "assignment"
+    },
+    {
+      "from": "md",
+      "to": "proc",
+      "type": "association",
+      "label": ["delegates,", "does not repeat"],
+      "anchor": [
+        235,
+        304
+      ]
+    },
+    {
+      "from": "val",
+      "to": "nest",
+      "type": "access",
+      "label": "checks using"
+    },
+    {
+      "from": "notation_rules",
+      "to": "nest",
+      "type": "association",
+      "label": ["is generated", "from"]
+    },
+    {
+      "from": "house_rules",
+      "to": "md",
+      "type": "serving",
+      "label": ["overrides", "any default"]
+    },
+    {
+      "from": "house_rules",
+      "to": "val",
+      "type": "serving",
+      "label": ["feeds extra rows", "into the check"],
+      "route": [
+        [1050, 289],
+        [1050, 305],
+        [509, 305],
+        [509, 380]
+      ],
+      "anchor": [930, 306]
+    },
+    {
+      "from": "inspect",
+      "to": "check_geometry",
+      "type": "association",
+      "label": ["adds what", "scripts overlook"]
+    },
+    {
+      "from": "goal",
+      "to": "skill",
+      "type": "influence",
+      "label": "sets the course"
+    }
+  ]
+}

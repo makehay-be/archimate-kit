@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 575 550" width="575" height="550" role="img" aria-labelledby="t d">
+<title id="t">Online appointment booking</title>
+<desc id="d">A patient books an appointment through the booking portal, which uses the scheduling service of the clinic system and creates the appointment; the clinic system updates it. The booking portal and the clinic system run on a cloud platform, whose database holds the appointment records.</desc>
+<style>
+  text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}
+  .hdr{fill:#1A1A1A;font-size:12px;font-weight:700;}
+  .lbl{fill:#1A1A1A;font-size:11.5px;}
+  .ttl{fill:#2c2c2a;font-size:15px;font-weight:700;}
+  .ttl-suffix{fill:#8c8a82;font-size:13px;font-weight:400;}
+  .rel{fill:#4a4a48;font-size:10.5px;}
+  .macro{fill:#7a7872;font-size:8.7px;}
+  .ftr{fill:#8c8a82;font-size:10px;}
+  .ln{stroke:#5A5A5A;stroke-width:1.4;fill:none;}
+</style>
+<defs>
+  <marker id="amk-arrow-filled" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+    <path d="M0,0 L10,4.5 L0,9 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-arrow-open" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto">
+    <path d="M0,0 L11,5.5 L0,11" fill="none" stroke="#5A5A5A" stroke-width="1.4"/></marker>
+  <marker id="amk-arrow-small" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5A5A5A" stroke-width="1.2"/></marker>
+  <marker id="amk-triangle-open" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+    <path d="M0,0 L12,5.5 L0,11 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-diamond-filled" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-diamond-open" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3.2" fill="#5A5A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="573" height="548" rx="14" fill="#FCFCFA" stroke="#E7E5DD"/>
+<text class="ttl" x="26" y="27">Online appointment booking</text>
+<rect x="55" y="42" width="193.64999999999998" height="88.5" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="237.64999999999998" cy="52" r="2.6"/><path d="M237.64999999999998,54.8 L237.64999999999998,59 M233.64999999999998,56.5 L241.64999999999998,56.5 M237.64999999999998,59 L234.64999999999998,62 M237.64999999999998,59 L240.64999999999998,62"/></g>
+<text class="hdr" x="68" y="63.5">Patient</text>
+<rect x="68" y="71.5" width="167.64999999999998" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M217.64999999999998,81.5 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="81" y="98.3">Book an appointment</text>
+<rect x="26" y="160.5" width="523" height="364" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="531" y="171.5" width="10" height="8"/><path d="M531,171.5 l3.5,-3.5 l10,0 l0,8 l-3.5,3.5 M541,171.5 l3.5,-3.5"/></g>
+<text class="hdr" x="39" y="182.0">Cloud platform</text>
+<rect x="39" y="190" width="226" height="88.5" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="250" y="198" width="11" height="11"/><rect x="247" y="200" width="5" height="3"/><rect x="247" y="204.5" width="5" height="3"/></g>
+<text class="hdr" x="52" y="211.5">Booking portal</text>
+<rect x="52" y="219.5" width="200" height="46" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M241,226.5 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="65" y="246.3">Book a free slot</text>
+<rect x="310" y="190" width="226" height="88.5" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="521" y="198" width="11" height="11"/><rect x="518" y="200" width="5" height="3"/><rect x="518" y="204.5" width="5" height="3"/></g>
+<text class="hdr" x="323" y="211.5">Clinic system</text>
+<rect x="323" y="219.5" width="200" height="46" rx="11" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<rect x="505" y="228.5" width="14" height="9" rx="4.5" ry="4.5" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="336" y="246.3">Scheduling service</text>
+<rect x="39" y="371" width="497" height="139.5" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="526.7" cy="382.8" r="4.2"/><circle cx="524" cy="385.8" r="4.2" fill="#C9E7B7"/></g>
+<text class="hdr" x="52" y="392.5">Database</text>
+<rect x="52" y="400.5" width="471" height="97" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M506,408.5 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M514,408.5 l0,4 l4,0"/></g>
+<text class="hdr" x="65" y="422.0">Appointment records</text>
+<rect x="196.5" y="430.0" width="182" height="54" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M196.5,453.0 L378.5,453.0" stroke="#3D9797" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="360.5" y="438.0" width="14" height="11"/><path d="M360.5,441.5 L374.5,441.5"/></g>
+<text class="lbl" x="209.5" y="472.3">Appointment</text>
+<polyline class="ln" points="152,190 152,118" marker-end="url(#amk-arrow-open)"/>
+<polyline class="ln" points="224,266 224,430" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="200" y="339.5" width="49" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="224" y="352.0" text-anchor="middle">creates</text>
+<polyline class="ln" points="323,242 265,242" marker-end="url(#amk-arrow-open)"/>
+<polyline class="ln" points="344,278 344,430" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="320" y="346.0" width="49" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="344" y="358.5" text-anchor="middle">updates</text>
+</svg>

@@ -1,0 +1,255 @@
+{
+  "_provenance": "Test fixture: diagram 4 of docs/architecture.md as it was up to 0.14.0, with five manual routes. test_chain.py and the geometry-check spec check the count of route overrides and an intentional bend against it. No longer a documentation diagram: the current division of labor is in docs/responsibilities.json.",
+  "_layout": "Two columns (Agent left, Generator right) with a wide corridor between them (pos.x 26 and 380), needed because the longest labels would otherwise cover their own arrow at the default root spacing. The Generator's children are deliberately reordered (plantuml first, not in reading order) so that each row lines up with its counterpart in Agent: route/plantuml, model/validate, layout/generate at the same y. That straightens 4 of the 5 crossing arrows in one move. gap 40 on both containers, because the default 15px let each vertical arrow cover its own label (layout principle 4). TRIED AND REJECTED: the children in their 'natural' process order (validate, generate, check, plantuml), which gave 5 bent lines instead of 1, because then no row lines up. ACCEPTED EXCEPTION: check -> layout (the feedback into the layout loop) cannot line up, because the row of check matches visual, not layout; it gets a manual route through the corridor (right, around visual, so no line through a box). FOUND ONLY ON THE RENDER, FIRST ROUND: the automatic anchor of that route fell on the same point as the automatic anchor of 'check -> visual' (both at (300,371)), and the route ran at the same y as that line, so both labels fell unreadably on top of each other. No geometry check sees that: it tests a label against boxes, not against another label or another line. REVISED ON FEEDBACK: the three lines that check, layout and generate share (check->visual, check->layout, layout->generate) each got a fixed height of their own inside the box instead of the automatic middle: layout->generate at y=270 (the same on both sides, because it must stay a straight line), check->visual at y=390, and the manual route of check->layout leaves at y=352, between those two, and arrives in layout at y=300, well below the pos/size line. That also makes the three lines geometrically independent: 0 crossings instead of the 1 accepted earlier. The label 'findings + remedy' no longer fit the shorter corridor segment (93px) and is therefore split over two lines (layout principle 4, horizontal arrow). REVISED AFTER CHECK 9 (PARALLEL): model->validate and validate->model (there and back) both lay automatically on the middle of their box and so fell on the same line, with their two labels on the same point: the label 'spec' vanished entirely behind 'rule error'. No earlier check sees that, because two parallel lines do not cross. Both got a fixed height of their own (y=186 and y=212, 26px apart, above the 20px threshold). On regeneration the label of check->layout jumped to the other segment of its route of the same length (93px both), against the arrowhead; an explicit `anchor` puts it back on the lower segment. Measured: 612x518, 11 elements, 9 nestings, 11 lines, 10/11 in one dimension (the one intentional bend of that same feedback line), no crossings, no line through a box, no overlapping boxes, no child in the header band, no child outside its parent, no label covering its arrow, no label over another element, no parallel lines too close together, no missed nestings, 5 route overrides.",
+  "title": "Division of labor — what the agent assesses, what scripts enforce",
+  "desc": "Two roles side by side: the Agent draws up the model, adjusts the layout and judges visually; the Generator (scripts/) validates, renders, checks and translates mechanically. Flow relationships carry a literal piece of data (the spec, an error message, a remedy); triggering relationships are a pure signal of order. The loop between adjusting the layout and the two script checks is the core of the cost of this route.",
+  "elements": [
+    {
+      "id": "agent",
+      "type": "Business_Role",
+      "label": "Agent",
+      "children": [
+        {
+          "id": "route",
+          "type": "Business_Process",
+          "label": "Choose the route"
+        },
+        {
+          "id": "model",
+          "type": "Business_Process",
+          "label": "Draw up the model"
+        },
+        {
+          "id": "layout",
+          "type": "Business_Process",
+          "label": "Adjust the layout"
+        },
+        {
+          "id": "visual",
+          "type": "Business_Process",
+          "label": "Look at the diagram"
+        },
+        {
+          "id": "embed",
+          "type": "Business_Process",
+          "label": "Embed"
+        }
+      ],
+      "gap": 40,
+      "pos": [
+        26,
+        60
+      ]
+    },
+    {
+      "id": "gen",
+      "type": "Application_Component",
+      "label": "Generator",
+      "children": [
+        {
+          "id": "plantuml",
+          "type": "Application_Function",
+          "label": "Translate to PlantUML"
+        },
+        {
+          "id": "validate",
+          "type": "Application_Function",
+          "label": "Validate the model"
+        },
+        {
+          "id": "generate",
+          "type": "Application_Function",
+          "label": "Generate the diagram"
+        },
+        {
+          "id": "check",
+          "type": "Application_Function",
+          "label": "Check the geometry"
+        }
+      ],
+      "gap": 40,
+      "pos": [
+        380,
+        60
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "agent",
+      "to": "route",
+      "type": "assignment"
+    },
+    {
+      "from": "agent",
+      "to": "model",
+      "type": "assignment"
+    },
+    {
+      "from": "agent",
+      "to": "layout",
+      "type": "assignment"
+    },
+    {
+      "from": "agent",
+      "to": "visual",
+      "type": "assignment"
+    },
+    {
+      "from": "agent",
+      "to": "embed",
+      "type": "assignment"
+    },
+    {
+      "from": "gen",
+      "to": "validate",
+      "type": "assignment"
+    },
+    {
+      "from": "gen",
+      "to": "generate",
+      "type": "assignment"
+    },
+    {
+      "from": "gen",
+      "to": "check",
+      "type": "assignment"
+    },
+    {
+      "from": "gen",
+      "to": "plantuml",
+      "type": "assignment"
+    },
+    {
+      "from": "route",
+      "to": "model",
+      "type": "triggering",
+      "label": "SVG route chosen"
+    },
+    {
+      "from": "route",
+      "to": "plantuml",
+      "type": "triggering",
+      "label": "route dropped"
+    },
+    {
+      "from": "model",
+      "to": "validate",
+      "type": "flow",
+      "label": "spec",
+      "route": [
+        [
+          207,
+          186
+        ],
+        [
+          393,
+          186
+        ]
+      ]
+    },
+    {
+      "from": "validate",
+      "to": "model",
+      "type": "flow",
+      "label": "rule error",
+      "route": [
+        [
+          393,
+          212
+        ],
+        [
+          207,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "model",
+      "to": "layout",
+      "type": "triggering",
+      "label": "model valid"
+    },
+    {
+      "from": "layout",
+      "to": "generate",
+      "type": "flow",
+      "label": "pos/size",
+      "route": [
+        [
+          207,
+          270
+        ],
+        [
+          393,
+          270
+        ]
+      ]
+    },
+    {
+      "from": "generate",
+      "to": "check",
+      "type": "flow",
+      "label": "diagram"
+    },
+    {
+      "from": "check",
+      "to": "layout",
+      "type": "flow",
+      "label": [
+        "findings",
+        "+ remedy"
+      ],
+      "route": [
+        [
+          393,
+          352
+        ],
+        [
+          300,
+          352
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          207,
+          300
+        ]
+      ],
+      "anchor": [
+        346,
+        352
+      ]
+    },
+    {
+      "from": "check",
+      "to": "visual",
+      "type": "triggering",
+      "label": "geometry clean",
+      "route": [
+        [
+          393,
+          390
+        ],
+        [
+          207,
+          390
+        ]
+      ]
+    },
+    {
+      "from": "visual",
+      "to": "layout",
+      "type": "flow",
+      "label": "what the eye sees"
+    },
+    {
+      "from": "visual",
+      "to": "embed",
+      "type": "triggering",
+      "label": "diagram is right"
+    }
+  ]
+}

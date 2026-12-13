@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 458" width="860" height="458" role="img" aria-labelledby="t d">
+<title id="t">Difficult bare spec</title>
+<desc id="d">Synthetic bare spec that the 2D layout cannot turn green on the first pass: it needs dummy nodes and route repair.</desc>
+<style>
+  text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}
+  .hdr{fill:#1A1A1A;font-size:12px;font-weight:700;}
+  .lbl{fill:#1A1A1A;font-size:11.5px;}
+  .ttl{fill:#2c2c2a;font-size:15px;font-weight:700;}
+  .ttl-suffix{fill:#8c8a82;font-size:13px;font-weight:400;}
+  .rel{fill:#4a4a48;font-size:10.5px;}
+  .macro{fill:#7a7872;font-size:8.7px;}
+  .ftr{fill:#8c8a82;font-size:10px;}
+  .ln{stroke:#5A5A5A;stroke-width:1.4;fill:none;}
+</style>
+<defs>
+  <marker id="amk-arrow-filled" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+    <path d="M0,0 L10,4.5 L0,9 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-arrow-open" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto">
+    <path d="M0,0 L11,5.5 L0,11" fill="none" stroke="#5A5A5A" stroke-width="1.4"/></marker>
+  <marker id="amk-arrow-small" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5A5A5A" stroke-width="1.2"/></marker>
+  <marker id="amk-triangle-open" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+    <path d="M0,0 L12,5.5 L0,11 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-diamond-filled" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-diamond-open" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3.2" fill="#5A5A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="858" height="456" rx="14" fill="#FCFCFA" stroke="#E7E5DD"/>
+<text class="ttl" x="26" y="27">Difficult bare spec</text>
+<rect x="700" y="386" width="134" height="46" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="823" cy="396" r="2.6"/><path d="M823,398.8 L823,403 M819,400.5 L827,400.5 M823,403 L820,406 M823,403 L826,406"/></g>
+<text class="lbl" x="713" y="412.8">Element 0.0</text>
+<rect x="26" y="42" width="134" height="46" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="149" cy="52" r="2.6"/><path d="M149,54.8 L149,59 M145,56.5 L153,56.5 M149,59 L146,62 M149,59 L152,62"/></g>
+<text class="lbl" x="39" y="68.8">Element 0.1</text>
+<rect x="190" y="42" width="134" height="46" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="313" cy="52" r="2.6"/><path d="M313,54.8 L313,59 M309,56.5 L317,56.5 M313,59 L310,62 M313,59 L316,62"/></g>
+<text class="lbl" x="203" y="68.8">Element 0.2</text>
+<rect x="660" y="214" width="134" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M776,224 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="673" y="240.8">Element 1.0</text>
+<rect x="26" y="128" width="134" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M142,138 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="39" y="154.8">Element 1.1</text>
+<rect x="190" y="128" width="134" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M306,138 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="203" y="154.8">Element 1.2</text>
+<rect x="558" y="128" width="134" height="46" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="677" y="136" width="11" height="11"/><rect x="674" y="138" width="5" height="3"/><rect x="674" y="142.5" width="5" height="3"/></g>
+<text class="lbl" x="571" y="154.8">Element 2.0</text>
+<rect x="26" y="214" width="134" height="46" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="145" y="222" width="11" height="11"/><rect x="142" y="224" width="5" height="3"/><rect x="142" y="228.5" width="5" height="3"/></g>
+<text class="lbl" x="39" y="240.8">Element 2.1</text>
+<rect x="354" y="214" width="134" height="46" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="473" y="222" width="11" height="11"/><rect x="470" y="224" width="5" height="3"/><rect x="470" y="228.5" width="5" height="3"/></g>
+<text class="lbl" x="367" y="240.8">Element 2.2</text>
+<rect x="354" y="128" width="134" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="470" y="139" width="10" height="8"/><path d="M470,139 l3.5,-3.5 l10,0 l0,8 l-3.5,3.5 M480,139 l3.5,-3.5"/></g>
+<text class="lbl" x="367" y="154.8">Element 3.0</text>
+<rect x="26" y="386" width="134" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="142" y="397" width="10" height="8"/><path d="M142,397 l3.5,-3.5 l10,0 l0,8 l-3.5,3.5 M152,397 l3.5,-3.5"/></g>
+<text class="lbl" x="39" y="412.8">Element 3.1</text>
+<rect x="558" y="300" width="134" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="674" y="311" width="10" height="8"/><path d="M674,311 l3.5,-3.5 l10,0 l0,8 l-3.5,3.5 M684,311 l3.5,-3.5"/></g>
+<text class="lbl" x="571" y="326.8">Element 3.2</text>
+<polyline class="ln" points="749,386 749,260" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="700,398 170,398 170,140 190,140" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="93,88 93,128" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="324,54 705,54 705,214" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="257,88 257,128" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="684,214 684,174" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="727,260 727,300 388,300 388,260" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="93,174 93,214" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="257,174 257,214 592,214 592,174" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="235,174 235,237 354,237" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="558,162 488,162" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="614,174 614,300" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="93,260 93,386" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="421,214 421,174" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="488,248 592,248 592,300" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="700,420 160,420"/>
+<polyline class="ln" points="324,76 421,76 421,128"/>
+<polyline class="ln" points="682,260 682,300"/>
+</svg>

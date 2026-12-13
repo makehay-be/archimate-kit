@@ -1,0 +1,310 @@
+{
+ "_provenance": "Meta diagram of this skill itself: which functions the agent carries out as judgment and which the scripts (Generator) carry out as enforced computation, from the request to the embedded diagram. Generate with: python3 ../plugins/archimate-kit/skills/view/scripts/archimate-view.py responsibilities.json responsibilities.svg",
+ "_layout": "Placed by hand: every element carries `pos` and `size`, because one `pos` on a bare spec sends the whole diagram back to the 1D layout. Check the geometry (120px), Repair the model (72px) and Do the visual check (70px) are taller, so 'findings' and 'PNG' run purely horizontally and enter Repair and the visual check on their right side. Hold the review gate sits 50px lower than Do the visual check: 'confirmed' to Embed runs straight, and 'cleared' keeps 20px of overlap. Start and resolve the arguments is 78px tall, so 'text requested' runs straight below Draft the model. Validate and nest a model spans Draft and Repair, so both 'spec' lines run straight; the one from Draft no longer crosses a header band. Lay out and render sits below Validate in the right column, beside Check, so 'passed' and 'image' run straight. The taller Validate, Check, Embed and Report also keep every line end on a process clear of its icon, and the 40px gap between Repair and the visual check keeps the 'what the eye saw' label off its arrowhead. Result: 12/12 straight lines, no accepted bends. The agent's work is grouped into six processes; docs/architecture.md §4 lists what each one covers. The Agent's children are in reading order (start, model, repair, visual check, gate, report). TRIED AND REJECTED: the bare 2D layout (5/12 straight; 'findings', 'PNG' and 'confirmed' bent, 'spec' from Draft over both header bands); the generator's boxes pinned without routes (8/12 straight, 7 findings); this placement with Start 46px tall (11/12, 'text requested' through Draft the model, 3 findings); shorter Validate, Check, Embed and Report (12/12, but 'spec', 'PNG' and 'what it wrote' ended on a process icon); a separate Generator function for --start (one more box and line for a step the prose explains); a line from 'Check the geometry' to the gate for the fast path (the prose explains it). Earlier versions: up to 0.14.0 five processes at the Agent, including embedding and adjusting the layout, with five manual routes; up to 0.17.0 four processes (read the request, draft the model, repair it, do the visual check).",
+ "title": "Responsibilities — what the agent judges, what the scripts enforce",
+ "desc": "Two roles side by side: the Agent starts, resolves the arguments and picks the route, drafts the model, repairs it where the scripts or the visual check ask for it, holds the review gate and reports; the Generator (scripts/) validates and nests, lays out and renders the diagram, checks the geometry, embeds, and translates to PlantUML on request. Flow relationships carry a literal piece of data; triggering relationships are a pure signal of sequence.",
+ "elements": [
+  {
+   "id": "agent",
+   "type": "Business_Role",
+   "label": "Agent",
+   "pos": [
+    26,
+    42
+   ],
+   "size": [
+    726,
+    411
+   ],
+   "children": [
+    {
+     "id": "start",
+     "type": "Business_Process",
+     "label": "Start and resolve the arguments",
+     "pos": [
+      39,
+      72
+     ],
+     "size": [
+      181,
+      78
+     ]
+    },
+    {
+     "id": "model",
+     "type": "Business_Process",
+     "label": "Draft the model",
+     "pos": [
+      305,
+      72
+     ],
+     "size": [
+      181,
+      46
+     ]
+    },
+    {
+     "id": "repair",
+     "type": "Business_Process",
+     "label": "Repair the model",
+     "pos": [
+      39,
+      170
+     ],
+     "size": [
+      181,
+      72
+     ]
+    },
+    {
+     "id": "look",
+     "type": "Business_Process",
+     "label": "Do the visual check",
+     "pos": [
+      39,
+      282
+     ],
+     "size": [
+      181,
+      70
+     ]
+    },
+    {
+     "id": "gate",
+     "type": "Business_Process",
+     "label": "Hold the review gate",
+     "pos": [
+      558,
+      332
+     ],
+     "size": [
+      181,
+      46
+     ]
+    },
+    {
+     "id": "report",
+     "type": "Business_Process",
+     "label": "Report the result",
+     "pos": [
+      39,
+      382
+     ],
+     "size": [
+      181,
+      58
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "Application_Component",
+   "label": "Generator",
+   "pos": [
+    866,
+    42
+   ],
+   "size": [
+    498,
+    411
+   ],
+   "children": [
+    {
+     "id": "embed",
+     "type": "Application_Function",
+     "label": "Embed",
+     "pos": [
+      879,
+      358
+     ],
+     "size": [
+      206,
+      82
+     ]
+    },
+    {
+     "id": "validate",
+     "type": "Application_Function",
+     "label": "Validate and nest a model",
+     "pos": [
+      1145,
+      72
+     ],
+     "size": [
+      206,
+      156
+     ]
+    },
+    {
+     "id": "render",
+     "type": "Application_Function",
+     "label": "Lay out and render",
+     "pos": [
+      1145,
+      272
+     ],
+     "size": [
+      206,
+      46
+     ]
+    },
+    {
+     "id": "plantuml",
+     "type": "Application_Function",
+     "label": "Translate to PlantUML",
+     "pos": [
+      879,
+      120
+     ],
+     "size": [
+      206,
+      46
+     ]
+    },
+    {
+     "id": "check",
+     "type": "Application_Function",
+     "label": "Check the geometry",
+     "pos": [
+      879,
+      218
+     ],
+     "size": [
+      206,
+      120
+     ]
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "from": "agent",
+   "to": "start",
+   "type": "assignment"
+  },
+  {
+   "from": "agent",
+   "to": "model",
+   "type": "assignment"
+  },
+  {
+   "from": "agent",
+   "to": "repair",
+   "type": "assignment"
+  },
+  {
+   "from": "agent",
+   "to": "look",
+   "type": "assignment"
+  },
+  {
+   "from": "agent",
+   "to": "gate",
+   "type": "assignment"
+  },
+  {
+   "from": "agent",
+   "to": "report",
+   "type": "assignment"
+  },
+  {
+   "from": "gen",
+   "to": "plantuml",
+   "type": "assignment"
+  },
+  {
+   "from": "gen",
+   "to": "validate",
+   "type": "assignment"
+  },
+  {
+   "from": "gen",
+   "to": "render",
+   "type": "assignment"
+  },
+  {
+   "from": "gen",
+   "to": "check",
+   "type": "assignment"
+  },
+  {
+   "from": "gen",
+   "to": "embed",
+   "type": "assignment"
+  },
+  {
+   "from": "start",
+   "to": "model",
+   "type": "triggering",
+   "label": "SVG route"
+  },
+  {
+   "from": "start",
+   "to": "plantuml",
+   "type": "triggering",
+   "label": "text requested"
+  },
+  {
+   "from": "model",
+   "to": "validate",
+   "type": "flow",
+   "label": "spec"
+  },
+  {
+   "from": "validate",
+   "to": "render",
+   "type": "triggering",
+   "label": "passed"
+  },
+  {
+   "from": "render",
+   "to": "check",
+   "type": "flow",
+   "label": "image"
+  },
+  {
+   "from": "check",
+   "to": "repair",
+   "type": "flow",
+   "label": "findings"
+  },
+  {
+   "from": "repair",
+   "to": "validate",
+   "type": "flow",
+   "label": "spec"
+  },
+  {
+   "from": "check",
+   "to": "look",
+   "type": "flow",
+   "label": "PNG"
+  },
+  {
+   "from": "look",
+   "to": "repair",
+   "type": "flow",
+   "label": "what the eye saw"
+  },
+  {
+   "from": "look",
+   "to": "gate",
+   "type": "triggering",
+   "label": "cleared"
+  },
+  {
+   "from": "gate",
+   "to": "embed",
+   "type": "triggering",
+   "label": "confirmed"
+  },
+  {
+   "from": "embed",
+   "to": "report",
+   "type": "flow",
+   "label": "what it wrote"
+  }
+ ]
+}

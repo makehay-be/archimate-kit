@@ -1,0 +1,269 @@
+{
+  "_provenance": "Deployment overview of this skill: by which route it lands in each environment, and which runtime it needs there. The runtime is what archimate-view.py --doctor checks. Generate with: python3 ../plugins/archimate-kit/skills/view/scripts/archimate-view.py rollout.json rollout.svg",
+  "_layout": "Reading direction left to right, in four steps: source, mechanism, environment, result. The three environments lie as stacked bands; that is what makes the diagram readable, because every band carries the same three things (installation path, python, rasterizer). The two mechanisms carry their own size because each serves several bands: the marketplace serves Cowork AND Claude Code, so it must reach both y-bands to get two horizontal servings (principle 3). The same holds for the result artifact, which all three environments write to. TRIED AND REJECTED: (1) the first version gave mk 200x330, copy 200x170 and the result 200x510. Mechanically that was clean (9/9 in one dimension, zero findings), but on the render it was three huge empty green areas with three words in them. That is the side effect §5.1 names for the size remedy, here at its extreme. Solved by stacking the bands more compactly (180px spacing instead of 180 with larger boxes) and bringing the mechanisms back to 100px high, just enough for 20 to 65px of overlap per band. (2) The result as one box: now split into spec.json and view.svg as nested artifacts, which fills the box the size remedy made necessary AND says more: the eye looks at the diagram, not at the spec. (3) repo at y 400 with the default gap: install.sh then fell outside the band of the folder copy, and the realization cut through the other mechanism. So repo carries gap 60: the three artifacts must each fall on the band of their own mechanism, and that takes more room than their own height. DELIBERATELY WITHOUT A RELATIONSHIP: plugins/archimate-kit/ has no outgoing line. The nesting in repo already says that the folder is part of what gets distributed, and both mechanisms by definition deliver the same folder; a line per mechanism would add four nearly parallel lines for zero extra information. REVISED ON FEEDBACK, twice. (1) The two Technology Services are NESTED in the artifact that realizes them: 'Install via marketplace' in .claude-plugin/, 'Copy to the skill directory' in install.sh. That took a new row in the nesting table (Technology_Artifact ⊃ Technology_Service, realization, standard, container = source) in the nesting table data (data/notation-rules.json). The gain is threefold: the two realization lines disappear (9 lines -> 7), the services now fill their parent instead of standing next to the repo as empty areas, and the diagram says better what it means: the mechanisms COME FROM the repo. (2) The environments stood at x 700 and the result at x 1050, with an empty strip of over 400px between them and servings of 448px. Now at 360 and 660: the diagram went from 1306x624 to 916x624 without losing a single relationship, and every serving is 108px. Both times the measurement stayed at 7/7 in one dimension with zero findings on the geometry checks. Measured: 916x624, 20 elements, 14 nestings, 7 lines, 7/7 in one dimension, zero crossings, zero lines through a box, zero overlapping boxes, zero children in the header band, zero children outside their parent, zero labels covering their arrow, zero labels over another element, zero missed nestings, zero route overrides, zero anchors.",
+  "title": "Rollout — where the skill runs and how it gets there",
+  "desc": "One repo, two distribution mechanisms, three environments. Cowork and Claude Code share the plugin manifest and install through a marketplace; Copilot reads the skill folder directly and gets it through a folder copy. All three produce the same diagram from the same spec. The difference is in the runtime: python3 is present everywhere, but the rasterizer is not suitable everywhere — in the sandbox ImageMagick renders through its own XML parser and not through librsvg, so the visual check there stays human work instead of model work.",
+  "elements": [
+    {
+      "id": "repo",
+      "type": "Technology_Artifact",
+      "label": "Public repo archimate-kit",
+      "children": [
+        {
+          "id": "plugin",
+          "type": "Technology_Artifact",
+          "label": "plugins/archimate-kit/"
+        },
+        {
+          "id": "mani",
+          "type": "Technology_Artifact",
+          "label": ".claude-plugin/ — plugin and marketplace",
+          "children": [
+            {
+              "id": "mk",
+              "type": "Technology_Service",
+              "label": "Install via marketplace",
+              "size": [
+                200,
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inst",
+          "type": "Technology_Artifact",
+          "label": "install.sh",
+          "children": [
+            {
+              "id": "copy",
+              "type": "Technology_Service",
+              "label": "Copy to the skill directory",
+              "size": [
+                200,
+                100
+              ]
+            }
+          ]
+        }
+      ],
+      "pos": [
+        26,
+        34
+      ],
+      "gap": 60
+    },
+    {
+      "id": "cw",
+      "type": "Technology_Node",
+      "label": "Claude Cowork — sandbox",
+      "children": [
+        {
+          "id": "cwpy",
+          "type": "Technology_SystemSoftware",
+          "label": "python3 3.11 or newer"
+        },
+        {
+          "id": "cwr",
+          "type": "Technology_SystemSoftware",
+          "label": "ImageMagick: XML delegate, no librsvg"
+        }
+      ],
+      "pos": [
+        360,
+        90
+      ]
+    },
+    {
+      "id": "cc",
+      "type": "Technology_Node",
+      "label": "Claude Code — workstation",
+      "children": [
+        {
+          "id": "ccpy",
+          "type": "Technology_SystemSoftware",
+          "label": "python3 3.14, measured"
+        },
+        {
+          "id": "ccr",
+          "type": "Technology_SystemSoftware",
+          "label": "rsvg-convert"
+        }
+      ],
+      "pos": [
+        360,
+        255
+      ]
+    },
+    {
+      "id": "cop",
+      "type": "Technology_Node",
+      "label": "GitHub Copilot — a second workstation",
+      "children": [
+        {
+          "id": "coppy",
+          "type": "Technology_SystemSoftware",
+          "label": "python3 — local installation"
+        },
+        {
+          "id": "copr",
+          "type": "Technology_SystemSoftware",
+          "label": "SVG preview in an editor"
+        }
+      ],
+      "pos": [
+        360,
+        420
+      ]
+    },
+    {
+      "id": "result",
+      "type": "Technology_Artifact",
+      "label": "Result next to the target document",
+      "pos": [
+        660,
+        210
+      ],
+      "size": [
+        230,
+        240
+      ],
+      "children": [
+        {
+          "id": "spec",
+          "type": "Technology_Artifact",
+          "label": "spec.json — the input"
+        },
+        {
+          "id": "svg",
+          "type": "Technology_Artifact",
+          "label": "view.svg — the output"
+        }
+      ]
+    },
+    {
+      "id": "architect",
+      "type": "Business_Role",
+      "label": "Architect",
+      "children": [
+        {
+          "id": "inspect",
+          "type": "Business_Process",
+          "label": "Inspect visually"
+        }
+      ],
+      "pos": [
+        660,
+        510
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "repo",
+      "to": "plugin",
+      "type": "composition"
+    },
+    {
+      "from": "repo",
+      "to": "mani",
+      "type": "composition"
+    },
+    {
+      "from": "repo",
+      "to": "inst",
+      "type": "composition"
+    },
+    {
+      "from": "cw",
+      "to": "cwpy",
+      "type": "composition"
+    },
+    {
+      "from": "cw",
+      "to": "cwr",
+      "type": "composition"
+    },
+    {
+      "from": "cc",
+      "to": "ccpy",
+      "type": "composition"
+    },
+    {
+      "from": "cc",
+      "to": "ccr",
+      "type": "composition"
+    },
+    {
+      "from": "cop",
+      "to": "coppy",
+      "type": "composition"
+    },
+    {
+      "from": "cop",
+      "to": "copr",
+      "type": "composition"
+    },
+    {
+      "from": "architect",
+      "to": "inspect",
+      "type": "assignment"
+    },
+    {
+      "from": "mani",
+      "to": "mk",
+      "type": "realization"
+    },
+    {
+      "from": "inst",
+      "to": "copy",
+      "type": "realization"
+    },
+    {
+      "from": "mk",
+      "to": "cw",
+      "type": "serving"
+    },
+    {
+      "from": "mk",
+      "to": "cc",
+      "type": "serving"
+    },
+    {
+      "from": "copy",
+      "to": "cop",
+      "type": "serving"
+    },
+    {
+      "from": "cw",
+      "to": "result",
+      "type": "flow"
+    },
+    {
+      "from": "cc",
+      "to": "result",
+      "type": "flow"
+    },
+    {
+      "from": "cop",
+      "to": "result",
+      "type": "flow"
+    },
+    {
+      "from": "inspect",
+      "to": "svg",
+      "type": "access",
+      "label": "looks over"
+    },
+    {
+      "from": "result",
+      "to": "spec",
+      "type": "composition"
+    },
+    {
+      "from": "result",
+      "to": "svg",
+      "type": "composition"
+    }
+  ]
+}

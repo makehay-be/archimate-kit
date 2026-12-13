@@ -1,0 +1,42 @@
+# Turns a release tag into a draft GitHub release.
+#
+# Push a tag named archimate-kit--vX.Y.Z (`claude plugin tag` creates it). The
+# job fails unless X.Y.Z is the version in the plugin manifest, so a release
+# never points at a manifest with a different version. The draft gets notes
+# generated from the merged pull requests; the maintainer reviews and
+# publishes it.
+name: release
+
+on:
+  push:
+    tags:
+      - "archimate-kit--v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: draft release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: tag matches the plugin version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("plugins/archimate-kit/.claude-plugin/plugin.json"))["version"])')
+          expected="archimate-kit--v${version}"
+          if [ "$TAG" != "$expected" ]; then
+            echo "::error::Tag $TAG doesn't match the plugin version: expected $expected."
+            exit 1
+          fi
+          echo "Tag $TAG matches the plugin version."
+      - name: draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" --draft --verify-tag --generate-notes --title "archimate-kit ${TAG#archimate-kit--v}"

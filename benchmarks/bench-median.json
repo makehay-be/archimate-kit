@@ -1,0 +1,93 @@
+{
+  "_provenance": "Bench spec: a synthetic model in the web shop domain, built to the 'median' profile, a shape typical of such diagrams. Measure only after the review gate: python3 ../benchmarks/bench.py bench-median.json",
+  "_bare": true,
+  "_profile": "median: the middle profile of the four. Target: 20 elements, depth 2, 1 grid (6 children), 26 relationships (12 nested / 14 lines), a baseline on the order of 12.",
+  "title": "Customer service and order management",
+  "desc": "A complaint reaches customer service and leads to a notification and a delivery schedule. That schedule feeds three capabilities of the order management system: fast delivery, accurate invoicing and transparent tracking.",
+  "elements": [
+    { "id": "e1", "type": "Business_Role", "label": "Customer service" },
+    {
+      "id": "e2",
+      "type": "Application_Component",
+      "label": "CRM system",
+      "children": [
+        { "id": "e3", "type": "Application_Function", "label": "Manage customer record" },
+        { "id": "e4", "type": "Application_Function", "label": "Track interaction history" }
+      ]
+    },
+    { "id": "e5", "type": "Application_Service", "label": "Process feedback" },
+    {
+      "id": "e6",
+      "type": "Application_Component",
+      "label": "Notification service",
+      "children": [
+        { "id": "e7", "type": "Application_Function", "label": "Send message" }
+      ]
+    },
+    { "id": "e8", "type": "Motivation_Constraint", "label": "Response time within SLA" },
+    {
+      "id": "e9",
+      "type": "Application_Component",
+      "label": "Order management",
+      "children": [
+        { "id": "e10", "type": "Application_DataObject", "label": "Open order" },
+        { "id": "e11", "type": "Application_DataObject", "label": "Shipping status" },
+        { "id": "e12", "type": "Application_DataObject", "label": "Return record" },
+        {
+          "id": "e13",
+          "type": "Strategy_Capability",
+          "label": "Fast delivery",
+          "children": [
+            { "id": "e14", "type": "Application_Function", "label": "Schedule delivery" }
+          ]
+        },
+        {
+          "id": "e15",
+          "type": "Strategy_Capability",
+          "label": "Accurate invoicing",
+          "children": [
+            { "id": "e16", "type": "Application_Function", "label": "Generate invoice" }
+          ]
+        },
+        {
+          "id": "e17",
+          "type": "Strategy_Capability",
+          "label": "Transparent tracking",
+          "children": [
+            { "id": "e18", "type": "Application_Function", "label": "Track shipment" }
+          ]
+        }
+      ]
+    },
+    { "id": "e19", "type": "Application_Component", "label": "Carrier integration" },
+    { "id": "e20", "type": "Business_Actor", "label": "Customer" }
+  ],
+  "relations": [
+    { "from": "e2", "to": "e3", "type": "assignment" },
+    { "from": "e2", "to": "e4", "type": "assignment" },
+    { "from": "e6", "to": "e7", "type": "assignment" },
+    { "from": "e9", "to": "e10", "type": "composition" },
+    { "from": "e9", "to": "e11", "type": "composition" },
+    { "from": "e9", "to": "e12", "type": "composition" },
+    { "from": "e9", "to": "e13", "type": "realization" },
+    { "from": "e14", "to": "e13", "type": "realization" },
+    { "from": "e9", "to": "e15", "type": "realization" },
+    { "from": "e16", "to": "e15", "type": "realization" },
+    { "from": "e9", "to": "e17", "type": "realization" },
+    { "from": "e18", "to": "e17", "type": "realization" },
+    { "from": "e3", "to": "e1", "type": "serving" },
+    { "from": "e3", "to": "e4", "type": "triggering" },
+    { "from": "e4", "to": "e5", "type": "flow", "label": ["complaint logged", "in customer record"] },
+    { "from": "e5", "to": "e7", "type": "flow", "label": ["notification", "sent"] },
+    { "from": "e7", "to": "e10", "type": "access" },
+    { "from": "e7", "to": "e8", "type": "realization" },
+    { "from": "e7", "to": "e14", "type": "flow", "label": ["message triggers", "delivery scheduling"] },
+    { "from": "e14", "to": "e10", "type": "access" },
+    { "from": "e14", "to": "e11", "type": "access" },
+    { "from": "e14", "to": "e18", "type": "flow", "label": ["schedule starts", "tracking"] },
+    { "from": "e18", "to": "e12", "type": "access" },
+    { "from": "e18", "to": "e16", "type": "triggering" },
+    { "from": "e18", "to": "e19", "type": "flow", "label": ["shipment", "handed over"] },
+    { "from": "e19", "to": "e20", "type": "flow", "label": ["shipping confirmation", "received by customer"] }
+  ]
+}

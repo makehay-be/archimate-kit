@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1165 771" width="1165" height="771" role="img" aria-labelledby="t d">
+<title id="t">ArchiMate SVG workflow — gatekeeper, procedure and check chain</title>
+<desc id="d">How an ArchiMate view comes about and is guarded: the skill resolves the arguments and keeps to the SVG route unless text is asked for; the System Architect drafts the model and lays out the diagram, with the review gate after the diagram by default, or, as drawn here, before it when the user asks to see the model first; the check chain of three scripts plus one deliberately human visual check validates the diagram; the spec keeps model and layout apart, and the result lands as an SVG with explanation in the target document. The procedure carries the steps and delegates the notation rules to the reference instead of repeating them.</desc>
+<style>
+  text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}
+  .hdr{fill:#1A1A1A;font-size:12px;font-weight:700;}
+  .lbl{fill:#1A1A1A;font-size:11.5px;}
+  .ttl{fill:#2c2c2a;font-size:15px;font-weight:700;}
+  .ttl-suffix{fill:#8c8a82;font-size:13px;font-weight:400;}
+  .rel{fill:#4a4a48;font-size:10.5px;}
+  .macro{fill:#7a7872;font-size:8.7px;}
+  .ftr{fill:#8c8a82;font-size:10px;}
+  .ln{stroke:#5A5A5A;stroke-width:1.4;fill:none;}
+</style>
+<defs>
+  <marker id="amk-arrow-filled" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+    <path d="M0,0 L10,4.5 L0,9 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-arrow-open" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto">
+    <path d="M0,0 L11,5.5 L0,11" fill="none" stroke="#5A5A5A" stroke-width="1.4"/></marker>
+  <marker id="amk-arrow-small" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5A5A5A" stroke-width="1.2"/></marker>
+  <marker id="amk-triangle-open" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+    <path d="M0,0 L12,5.5 L0,11 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-diamond-filled" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-diamond-open" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3.2" fill="#5A5A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="1163" height="769" rx="14" fill="#FCFCFA" stroke="#E7E5DD"/>
+<text class="ttl" x="26" y="27">ArchiMate SVG workflow — gatekeeper, procedure and check chain</text>
+<path d="M629,42 L816.75,42 L825.75,51 L825.75,79 L816.75,88 L629,88 L620,79 L620,51 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="814.75" cy="55.5" r="6"/><circle cx="814.75" cy="55.5" r="1.9"/><path d="M814.75,49.5 L814.75,53.6 M814.75,57.4 L814.75,61.5 M808.75,55.5 L812.85,55.5 M816.65,55.5 L820.75,55.5"/></g>
+<text class="lbl" x="633" y="62.0">Every diagram repeats the</text>
+<text class="lbl" x="633" y="75.5">same fixed groundwork</text>
+<path d="M929,42 L1130.05,42 L1139.05,51 L1139.05,208.5 L1130.05,217.5 L929,217.5 L920,208.5 L920,51 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="1128.05" cy="55.5" r="6"/><circle cx="1128.05" cy="55.5" r="2.4"/></g>
+<text class="hdr" x="933" y="63.5">Consistent, checkable views</text>
+<text class="hdr" x="933" y="77.0">in ArchiMate</text>
+<path d="M942,85.0 L1117.05,85.0 L1126.05,94.0 L1126.05,122.0 L1117.05,131.0 L942,131.0 L933,122.0 L933,94.0 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<path d="M1111.05,93.0 L1122.05,93.0 L1119.05,104.0 L1108.05,104.0 Z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="946" y="105.0">Model before layout; it</text>
+<text class="lbl" x="946" y="118.5">stays human work</text>
+<path d="M942,146.0 L1117.05,146.0 L1126.05,155.0 L1126.05,195.5 L1117.05,204.5 L942,204.5 L933,195.5 L933,155.0 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<path d="M1111.05,154.0 L1122.05,154.0 L1119.05,165.0 L1108.05,165.0 Z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="946" y="165.5">One source per rule —</text>
+<text class="lbl" x="946" y="179.0">never a copy of the</text>
+<text class="lbl" x="946" y="192.5">reference</text>
+<rect x="30" y="120" width="154.95" height="68.0" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M30,143 L184.95,143" stroke="#A3A339" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="166.95" y="128" width="14" height="11"/><path d="M166.95,131.5 L180.95,131.5"/></g>
+<text class="lbl" x="43" y="162.5">procedure.md —</text>
+<text class="lbl" x="43" y="176.0">step-by-step plan</text>
+<rect x="390" y="113" width="193.04999999999998" height="81.5" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M390,136 L583.05,136" stroke="#A3A339" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="565.05" y="121" width="14" height="11"/><path d="M565.05,124.5 L579.05,124.5"/></g>
+<text class="lbl" x="403" y="155.5">notation.md ·</text>
+<text class="lbl" x="403" y="169.0">notation-rules.md — the</text>
+<text class="lbl" x="403" y="182.5">reference</text>
+<rect x="26" y="225" width="206.35" height="163.0" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="217.35" y="233" width="11" height="11"/><rect x="214.35" y="235" width="5" height="3"/><rect x="214.35" y="239.5" width="5" height="3"/></g>
+<text class="hdr" x="39" y="246.5">Skill archimate-kit —</text>
+<text class="hdr" x="39" y="260.0">gatekeeper</text>
+<rect x="39" y="268.0" width="180.35" height="46" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M208.35,275.0 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="288.0">Route check — SVG or</text>
+<text class="lbl" x="52" y="301.5">PlantUML</text>
+<rect x="39" y="329.0" width="180.35" height="46" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M208.35,336.0 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="349.0">Find target document,</text>
+<text class="lbl" x="52" y="362.5">source, gate position</text>
+<rect x="400" y="245" width="231.75" height="270.5" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M616.35,255.4 L624.15,255.4 A2.2,3.1 0 0 1 624.15,261.6 L616.35,261.6 A2.2,3.1 0 0 1 616.35,255.4 Z"/><path d="M624.15,255.4 A2.2,3.1 0 0 0 624.15,261.6"/></g>
+<text class="hdr" x="413" y="266.5">System Architect</text>
+<rect x="413" y="274.5" width="205.75" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M600.75,284.5 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="426" y="294.5">Draft the model and</text>
+<text class="lbl" x="426" y="308.0">present it</text>
+<rect x="413" y="365.5" width="205.75" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M600.75,375.5 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="426" y="385.5">Gate — confirm the model</text>
+<text class="lbl" x="426" y="399.0">before the diagram</text>
+<rect x="413" y="456.5" width="205.75" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M600.75,466.5 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="426" y="476.5">Lay out, check, and embed</text>
+<text class="lbl" x="426" y="490.0">the diagram</text>
+<rect x="700" y="240" width="238.1" height="276.0" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M921.1,248 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M929.1,248 l0,4 l4,0"/></g>
+<text class="hdr" x="713" y="261.5">view.json — diagram</text>
+<text class="hdr" x="713" y="275.0">specification</text>
+<rect x="713" y="283.0" width="212.1" height="68.0" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M713,306.0 L925.1,306.0" stroke="#3D9797" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="907.1" y="291.0" width="14" height="11"/><path d="M907.1,294.5 L921.1,294.5"/></g>
+<text class="lbl" x="726" y="325.5">Model — elements, nestings</text>
+<text class="lbl" x="726" y="339.0">and relations</text>
+<rect x="713" y="435.0" width="212.1" height="68.0" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M713,458.0 L925.1,458.0" stroke="#3D9797" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="907.1" y="443.0" width="14" height="11"/><path d="M907.1,446.5 L921.1,446.5"/></g>
+<text class="lbl" x="726" y="477.5">Layout — pos, size, route,</text>
+<text class="lbl" x="726" y="491.0">anchor</text>
+<rect x="26" y="415" width="238.1" height="330.0" rx="3" fill="#F2F2EF" stroke="#8C8A82" stroke-width="1.3" stroke-dasharray="6 4"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15" stroke-dasharray="2.5 2"><path d="M246.10000000000002,425.5 l5,0 l0,-2.5 l9,0 l0,11 l-14,0 z"/></g>
+<text class="hdr" x="39" y="436.5">Check chain — six steps, and</text>
+<text class="hdr" x="39" y="450.0">it is a loop</text>
+<rect x="39" y="458.0" width="212.1" height="46" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="236.1" y="466.0" width="11" height="11"/><rect x="233.1" y="468.0" width="5" height="3"/><rect x="233.1" y="472.5" width="5" height="3"/></g>
+<text class="lbl" x="52" y="478.0">archimate-view.py — check,</text>
+<text class="lbl" x="52" y="491.5">measure, legend, render</text>
+<rect x="39" y="534.0" width="212.1" height="46" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="236.1" y="542.0" width="11" height="11"/><rect x="233.1" y="544.0" width="5" height="3"/><rect x="233.1" y="548.5" width="5" height="3"/></g>
+<text class="lbl" x="52" y="554.0">--check-geometry — the</text>
+<text class="lbl" x="52" y="567.5">geometry checks</text>
+<rect x="39" y="610.0" width="212.1" height="46" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="236.1" y="618.0" width="11" height="11"/><rect x="233.1" y="620.0" width="5" height="3"/><rect x="233.1" y="624.5" width="5" height="3"/></g>
+<text class="lbl" x="52" y="630.0">--check-nesting — missed</text>
+<text class="lbl" x="52" y="643.5">nestings</text>
+<rect x="39" y="686.0" width="212.1" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M233.1,696.0 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="706.0">Visual check —</text>
+<text class="lbl" x="52" y="719.5">deliberately not a script</text>
+<rect x="400" y="648" width="186.7" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M569.7,656 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M577.7,656 l0,4 l4,0"/></g>
+<text class="lbl" x="413" y="668.0">view.svg — next to the</text>
+<text class="lbl" x="413" y="681.5">target document</text>
+<rect x="410" y="545" width="212.1" height="81.5" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M410,568 L622.1,568" stroke="#A3A339" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="604.1" y="553" width="14" height="11"/><path d="M604.1,556.5 L618.1,556.5"/></g>
+<text class="lbl" x="423" y="587.5">Target document — embed,</text>
+<text class="lbl" x="423" y="601.0">the hidden layout, legend,</text>
+<text class="lbl" x="423" y="614.5">provenance, key points</text>
+<polyline class="ln" points="826,65 920,65" stroke-dasharray="5 4" marker-end="url(#amk-arrow-open)"/>
+<rect x="843" y="56.8" width="61" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="873" y="69.2" text-anchor="middle">calls for</text>
+<polyline class="ln" points="232,298 413,298" marker-end="url(#amk-arrow-open)"/>
+<rect x="281" y="283.0" width="84" height="29.0" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="323" y="295.5" text-anchor="middle">gatekeeper</text>
+<text class="rel" x="323" y="308.0" text-anchor="middle">at the outset</text>
+<polyline class="ln" points="516,320 516,366" marker-end="url(#amk-arrow-filled)"/>
+<rect x="483" y="334.8" width="66" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="516" y="347.2" text-anchor="middle">for review</text>
+<polyline class="ln" points="516,412 516,456" marker-end="url(#amk-arrow-filled)"/>
+<rect x="486" y="425.8" width="61" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="516" y="438.2" text-anchor="middle">confirmed</text>
+<polyline class="ln" points="107,225 107,188" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="63" y="192.0" width="90" height="29.0" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="107" y="204.5" text-anchor="middle">reads it fully</text>
+<text class="rel" x="107" y="217.0" text-anchor="middle">at the outset</text>
+<polyline class="ln" points="185,154 390,154"/>
+<rect x="228" y="139.5" width="119" height="29.0" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="287" y="152.0" text-anchor="middle">delegates by topic,</text>
+<text class="rel" x="287" y="164.5" text-anchor="middle">does not duplicate</text>
+<polyline class="ln" points="619,302 713,302" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="639" y="293.5" width="55" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="666" y="306.0" text-anchor="middle">produces</text>
+<polyline class="ln" points="619,480 713,480" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="650" y="471.2" width="31" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="666" y="483.8" text-anchor="middle">sets</text>
+<polyline class="ln" points="264,480 413,480" marker-end="url(#amk-arrow-open)"/>
+<rect x="291" y="458.8" width="96" height="41.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="339" y="471.2" text-anchor="middle">validates —</text>
+<text class="rel" x="339" y="483.8" text-anchor="middle">then sends back</text>
+<text class="rel" x="339" y="496.2" text-anchor="middle">to step 1</text>
+<polyline class="ln" points="264,671 400,671" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="305" y="662.8" width="55" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="332" y="675.2" text-anchor="middle">produces</text>
+<polyline class="ln" points="516,502 516,545" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="489" y="515.5" width="55" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="516" y="528.0" text-anchor="middle">embedded</text>
+</svg>

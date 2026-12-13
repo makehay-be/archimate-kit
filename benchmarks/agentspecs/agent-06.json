@@ -1,0 +1,315 @@
+{
+ "_layout": "",
+ "title": "Complaint to delivery: how it works today",
+ "desc": "As it runs now, without improvements (the source text)",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "customer_service",
+   "type": "Business_Actor",
+   "label": "Customer service"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM",
+   "children": [
+    {
+     "id": "manage_record",
+     "type": "Application_Function",
+     "label": "Manage record"
+    },
+    {
+     "id": "update_history",
+     "type": "Application_Function",
+     "label": "Update history"
+    },
+    {
+     "id": "customer_record",
+     "type": "Application_DataObject",
+     "label": "Customer record"
+    },
+    {
+     "id": "interaction_history",
+     "type": "Application_DataObject",
+     "label": "Interaction history"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "type": "Application_Component",
+   "label": "Process feedback"
+  },
+  {
+   "id": "notification_service",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "send_messages",
+     "type": "Application_Function",
+     "label": "Send messages"
+    }
+   ]
+  },
+  {
+   "id": "service_contract",
+   "type": "Business_Contract",
+   "label": "Service contract",
+   "children": [
+    {
+     "id": "response_time",
+     "type": "Motivation_Requirement",
+     "label": "Agreed response time"
+    }
+   ]
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "open_order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return_record",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    },
+    {
+     "id": "fast_delivery",
+     "type": "Strategy_Capability",
+     "label": "Fast delivery",
+     "children": [
+      {
+       "id": "planning_deliveries",
+       "type": "Application_Function",
+       "label": "Plan deliveries"
+      }
+     ]
+    },
+    {
+     "id": "transparent_tracking",
+     "type": "Strategy_Capability",
+     "label": "Transparent tracking",
+     "children": [
+      {
+       "id": "track_shipments",
+       "type": "Application_Function",
+       "label": "Track shipments"
+      }
+     ]
+    },
+    {
+     "id": "accurate_invoicing",
+     "type": "Strategy_Capability",
+     "label": "Correct invoicing",
+     "children": [
+      {
+       "id": "draft_invoices",
+       "type": "Application_Function",
+       "label": "Prepare invoices"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "type": "Application_Component",
+   "label": "Shipping partner link"
+  }
+ ],
+ "relations": [
+  {
+   "from": "customer",
+   "to": "customer_service",
+   "type": "triggering",
+   "label": "calls/emails"
+  },
+  {
+   "from": "customer_service",
+   "to": "manage_record",
+   "type": "triggering"
+  },
+  {
+   "from": "crm",
+   "to": "customer_record",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "interaction_history",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "planning_deliveries",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "track_shipments",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "draft_invoices",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "open_order",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "return_record",
+   "type": "composition"
+  },
+  {
+   "from": "notification_service",
+   "to": "send_messages",
+   "type": "assignment"
+  },
+  {
+   "from": "manage_record",
+   "to": "customer_record",
+   "type": "access",
+   "label": "writes"
+  },
+  {
+   "from": "manage_record",
+   "to": "update_history",
+   "type": "triggering"
+  },
+  {
+   "from": "update_history",
+   "to": "interaction_history",
+   "type": "access",
+   "label": "writes"
+  },
+  {
+   "from": "manage_record",
+   "to": "feedback",
+   "type": "triggering"
+  },
+  {
+   "from": "feedback",
+   "to": "send_messages",
+   "type": "triggering"
+  },
+  {
+   "from": "response_time",
+   "to": "send_messages",
+   "type": "influence"
+  },
+  {
+   "from": "send_messages",
+   "to": "planning_deliveries",
+   "type": "triggering"
+  },
+  {
+   "from": "planning_deliveries",
+   "to": "open_order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "planning_deliveries",
+   "to": "shipping_status",
+   "type": "access",
+   "label": "writes"
+  },
+  {
+   "from": "planning_deliveries",
+   "to": "track_shipments",
+   "type": "triggering"
+  },
+  {
+   "from": "planning_deliveries",
+   "to": "fast_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "track_shipments",
+   "to": "return_record",
+   "type": "access",
+   "label": "writes"
+  },
+  {
+   "from": "track_shipments",
+   "to": "draft_invoices",
+   "type": "triggering"
+  },
+  {
+   "from": "track_shipments",
+   "to": "transparent_tracking",
+   "type": "realization"
+  },
+  {
+   "from": "draft_invoices",
+   "to": "accurate_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "track_shipments",
+   "to": "integration",
+   "type": "triggering"
+  },
+  {
+   "from": "integration",
+   "to": "customer",
+   "type": "serving",
+   "label": "shipping confirmation"
+  },
+  {
+   "from": "crm",
+   "to": "manage_record",
+   "type": "assignment"
+  },
+  {
+   "from": "crm",
+   "to": "update_history",
+   "type": "assignment"
+  },
+  {
+   "from": "service_contract",
+   "to": "response_time",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "fast_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "transparent_tracking",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "accurate_invoicing",
+   "type": "realization"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1390 479" width="1390" height="479" role="img" aria-labelledby="t d">
+<title id="t">Responsibilities — what the agent judges, what the scripts enforce</title>
+<desc id="d">Two roles side by side: the Agent starts, resolves the arguments and picks the route, drafts the model, repairs it where the scripts or the visual check ask for it, holds the review gate and reports; the Generator (scripts/) validates and nests, lays out and renders the diagram, checks the geometry, embeds, and translates to PlantUML on request. Flow relationships carry a literal piece of data; triggering relationships are a pure signal of sequence.</desc>
+<style>
+  text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}
+  .hdr{fill:#1A1A1A;font-size:12px;font-weight:700;}
+  .lbl{fill:#1A1A1A;font-size:11.5px;}
+  .ttl{fill:#2c2c2a;font-size:15px;font-weight:700;}
+  .ttl-suffix{fill:#8c8a82;font-size:13px;font-weight:400;}
+  .rel{fill:#4a4a48;font-size:10.5px;}
+  .macro{fill:#7a7872;font-size:8.7px;}
+  .ftr{fill:#8c8a82;font-size:10px;}
+  .ln{stroke:#5A5A5A;stroke-width:1.4;fill:none;}
+</style>
+<defs>
+  <marker id="amk-arrow-filled" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+    <path d="M0,0 L10,4.5 L0,9 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-arrow-open" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto">
+    <path d="M0,0 L11,5.5 L0,11" fill="none" stroke="#5A5A5A" stroke-width="1.4"/></marker>
+  <marker id="amk-arrow-small" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5A5A5A" stroke-width="1.2"/></marker>
+  <marker id="amk-triangle-open" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+    <path d="M0,0 L12,5.5 L0,11 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-diamond-filled" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-diamond-open" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3.2" fill="#5A5A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="1388" height="477" rx="14" fill="#FCFCFA" stroke="#E7E5DD"/>
+<text class="ttl" x="26" y="27">Responsibilities — what the agent judges, what the scripts enforce</text>
+<rect x="26" y="42" width="726" height="411" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M736.6,52.4 L744.4,52.4 A2.2,3.1 0 0 1 744.4,58.6 L736.6,58.6 A2.2,3.1 0 0 1 736.6,52.4 Z"/><path d="M744.4,52.4 A2.2,3.1 0 0 0 744.4,58.6"/></g>
+<text class="hdr" x="39" y="63.5">Agent</text>
+<rect x="39" y="72" width="181" height="78" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M202,82 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="108.0">Start and resolve the</text>
+<text class="lbl" x="52" y="121.5">arguments</text>
+<rect x="305" y="72" width="181" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M468,82 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="318" y="98.8">Draft the model</text>
+<rect x="39" y="170" width="181" height="72" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M202,180 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="209.8">Repair the model</text>
+<rect x="39" y="282" width="181" height="70" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M202,292 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="320.8">Do the visual check</text>
+<rect x="558" y="332" width="181" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M721,342 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="571" y="358.8">Hold the review gate</text>
+<rect x="39" y="382" width="181" height="58" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M202,392 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="414.8">Report the result</text>
+<rect x="866" y="42" width="498" height="411" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="1349" y="50" width="11" height="11"/><rect x="1346" y="52" width="5" height="3"/><rect x="1346" y="56.5" width="5" height="3"/></g>
+<text class="hdr" x="879" y="63.5">Generator</text>
+<rect x="879" y="358" width="206" height="82" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M1074,365 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="892" y="402.8">Embed</text>
+<rect x="1145" y="72" width="206" height="156" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M1340,79 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="1158" y="153.8">Validate and nest a model</text>
+<rect x="1145" y="272" width="206" height="46" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M1340,279 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="1158" y="298.8">Lay out and render</text>
+<rect x="879" y="120" width="206" height="46" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M1074,127 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="892" y="146.8">Translate to PlantUML</text>
+<rect x="879" y="218" width="206" height="120" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M1074,225 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="892" y="281.8">Check the geometry</text>
+<polyline class="ln" points="220,95 305,95" marker-end="url(#amk-arrow-filled)"/>
+<rect x="232" y="86.8" width="61" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="262" y="99.2" text-anchor="middle">SVG route</text>
+<polyline class="ln" points="220,135 879,135" marker-end="url(#amk-arrow-filled)"/>
+<rect x="505" y="126.8" width="90" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="550" y="139.2" text-anchor="middle">text requested</text>
+<polyline class="ln" points="486,95 1145,95" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<rect x="800" y="86.8" width="31" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="816" y="99.2" text-anchor="middle">spec</text>
+<polyline class="ln" points="1248,228 1248,272" marker-end="url(#amk-arrow-filled)"/>
+<rect x="1226" y="241.8" width="43" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="1248" y="254.2" text-anchor="middle">passed</text>
+<polyline class="ln" points="1145,295 1085,295" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<rect x="1096" y="286.8" width="37" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="1115" y="299.2" text-anchor="middle">image</text>
+<polyline class="ln" points="879,230 220,230" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<rect x="522" y="221.8" width="55" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="550" y="234.2" text-anchor="middle">findings</text>
+<polyline class="ln" points="220,199 1145,199" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<rect x="667" y="190.8" width="31" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="682" y="203.2" text-anchor="middle">spec</text>
+<polyline class="ln" points="879,310 220,310" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<rect x="537" y="301.8" width="26" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="550" y="314.2" text-anchor="middle">PNG</text>
+<polyline class="ln" points="130,282 130,242" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<rect x="79" y="253.8" width="101" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="130" y="266.2" text-anchor="middle">what the eye saw</text>
+<polyline class="ln" points="220,342 558,342" marker-end="url(#amk-arrow-filled)"/>
+<rect x="365" y="333.8" width="49" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="389" y="346.2" text-anchor="middle">cleared</text>
+<polyline class="ln" points="739,368 879,368" marker-end="url(#amk-arrow-filled)"/>
+<rect x="779" y="359.8" width="61" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="809" y="372.2" text-anchor="middle">confirmed</text>
+<polyline class="ln" points="879,411 220,411" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<rect x="508" y="402.8" width="84" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="550" y="415.2" text-anchor="middle">what it wrote</text>
+</svg>

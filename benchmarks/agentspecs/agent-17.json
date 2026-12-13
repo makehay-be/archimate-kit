@@ -1,0 +1,305 @@
+{
+ "_layout": "",
+ "_intro": "Meta diagram of the current complaint-to-delivery process, worked out from the source text: from complaint via CRM and notification to order management and the shipping partner.",
+ "_key_points": [
+  "Each of the three capabilities (fast delivery, correct invoicing, transparent tracking) is realized by exactly one function in Order management; because those functions are already nested in Order management, the capability relationships are drawn as lines, not as nesting.",
+  "Order management is the central application: it carries its three functions and its three data objects as nesting (the rules nesting/no-line-when-nested and nesting/needs-allowed-relation).",
+  "The service contract's agreement on response time is a label on the serving relationship from Notification service to the customer."
+ ],
+ "title": "Complaint to delivery: how it works today",
+ "desc": "Meta diagram of the complaints and deliveries process as it runs today",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "customer_service",
+   "type": "Business_Role",
+   "label": "Customer service",
+   "children": [
+    {
+     "id": "manage_record",
+     "type": "Business_Process",
+     "label": "Manage record"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "type": "Business_Process",
+   "label": "Process feedback"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM",
+   "children": [
+    {
+     "id": "update_history",
+     "type": "Application_Function",
+     "label": "Update interaction history"
+    },
+    {
+     "id": "customer_record",
+     "type": "Application_DataObject",
+     "label": "Customer record"
+    },
+    {
+     "id": "history",
+     "type": "Application_DataObject",
+     "label": "Interaction history"
+    }
+   ]
+  },
+  {
+   "id": "notification_service",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "dispatch",
+     "type": "Application_Function",
+     "label": "Send message"
+    }
+   ]
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return_record",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    },
+    {
+     "id": "cap_delivery",
+     "type": "Strategy_Capability",
+     "label": "Fast delivery",
+     "children": [
+      {
+       "id": "planning",
+       "type": "Application_Function",
+       "label": "Plan delivery"
+      }
+     ]
+    },
+    {
+     "id": "cap_invoicing",
+     "type": "Strategy_Capability",
+     "label": "Correct invoicing",
+     "children": [
+      {
+       "id": "invoicing",
+       "type": "Application_Function",
+       "label": "Prepare billing"
+      }
+     ]
+    },
+    {
+     "id": "cap_tracking",
+     "type": "Strategy_Capability",
+     "label": "Transparent tracking",
+     "children": [
+      {
+       "id": "tracking",
+       "type": "Application_Function",
+       "label": "Track shipment"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "type": "Application_Component",
+   "label": "Shipping partner interface"
+  }
+ ],
+ "relations": [
+  {
+   "from": "customer_service",
+   "to": "manage_record",
+   "type": "assignment"
+  },
+  {
+   "from": "crm",
+   "to": "update_history",
+   "type": "assignment"
+  },
+  {
+   "from": "crm",
+   "to": "customer_record",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "history",
+   "type": "composition"
+  },
+  {
+   "from": "notification_service",
+   "to": "dispatch",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "planning",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "invoicing",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "tracking",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "order",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "return_record",
+   "type": "composition"
+  },
+  {
+   "from": "customer",
+   "to": "manage_record",
+   "type": "triggering",
+   "label": "calls / emails"
+  },
+  {
+   "from": "crm",
+   "to": "customer_service",
+   "type": "serving"
+  },
+  {
+   "from": "manage_record",
+   "to": "update_history",
+   "type": "triggering"
+  },
+  {
+   "from": "manage_record",
+   "to": "customer_record",
+   "type": "access"
+  },
+  {
+   "from": "update_history",
+   "to": "history",
+   "type": "access"
+  },
+  {
+   "from": "manage_record",
+   "to": "feedback",
+   "type": "triggering"
+  },
+  {
+   "from": "feedback",
+   "to": "dispatch",
+   "type": "triggering"
+  },
+  {
+   "from": "dispatch",
+   "to": "customer",
+   "type": "serving",
+   "label": "reply within response time (service contract)"
+  },
+  {
+   "from": "dispatch",
+   "to": "planning",
+   "type": "triggering"
+  },
+  {
+   "from": "planning",
+   "to": "order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "planning",
+   "to": "shipping_status",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "planning",
+   "to": "tracking",
+   "type": "triggering"
+  },
+  {
+   "from": "tracking",
+   "to": "return_record",
+   "type": "access",
+   "label": "keeps"
+  },
+  {
+   "from": "tracking",
+   "to": "invoicing",
+   "type": "triggering"
+  },
+  {
+   "from": "tracking",
+   "to": "integration",
+   "type": "triggering"
+  },
+  {
+   "from": "integration",
+   "to": "customer",
+   "type": "serving",
+   "label": "shipping confirmation"
+  },
+  {
+   "from": "planning",
+   "to": "cap_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "invoicing",
+   "to": "cap_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "tracking",
+   "to": "cap_tracking",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_tracking",
+   "type": "realization"
+  }
+ ]
+}

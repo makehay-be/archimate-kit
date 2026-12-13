@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "archimate-kit view spec",
+  "description": "The JSON spec that archimate-view.py turns into an ArchiMate view. Keys that start with `_` are free notes, except the ones listed here. A spec written for 0.x uses other key names; `archimate-view.py --migrate` rewrites them.",
+  "type": "object",
+  "required": ["elements"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "title": {"type": "string", "description": "Title of the diagram, also its <title>."},
+    "title_suffix": {"type": "string", "description": "Short side note next to the title."},
+    "desc": {"type": "string", "description": "One sentence: what the diagram shows; also its <desc>."},
+    "width": {"type": "number", "description": "Minimum width of the canvas."},
+    "layout": {"$ref": "#/$defs/layout", "description": "Root elements side by side (row, the default) or one below the other."},
+    "gap": {"type": "number", "description": "Space between the root elements (default 30)."},
+    "footer": {"type": "string", "description": "Gray footer line."},
+    "_intro": {"type": "string", "description": "The introduction of the embedding (--embed)."},
+    "_key_points": {"type": "array", "items": {"type": "string"}, "description": "The key points of the embedding (--embed)."},
+    "_provenance": {"type": "string", "description": "Note: the command that generates the diagram."},
+    "_layout": {"type": "string", "description": "The layout comment the skill asks for; --embed reads it."},
+    "_bare": {"type": "boolean", "description": "This spec stays without layout fields on purpose (an exercise for the skill)."},
+    "_profile": {"description": "Note on a benchmark spec."},
+    "_exercise": {"description": "Note on an example spec."},
+    "elements": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/element"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}}
+  },
+  "patternProperties": {"^_": {}},
+  "$defs": {
+    "layout": {"enum": ["row", "column"]},
+    "point": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "element": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"type": "string", "description": "An ArchiMate element type, such as Application_Component (archimate-view.py --types)."},
+        "label": {"type": "string", "description": "Without a (Type) suffix; may be empty."},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/element"}, "description": "The nesting."},
+        "layout": {"$ref": "#/$defs/layout", "description": "Children side by side or one below the other (column, the default)."},
+        "gap": {"type": "number", "description": "Space between the children."},
+        "size": {"$ref": "#/$defs/point", "description": "[width, height], overrides the computed size."},
+        "pos": {"$ref": "#/$defs/point", "description": "[x, y], absolute placement."}
+      },
+      "patternProperties": {"^_": {}}
+    },
+    "relation": {
+      "type": "object",
+      "required": ["from", "to", "type"],
+      "properties": {
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "type": {"type": "string", "description": "An ArchiMate relationship type, such as serving."},
+        "label": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+        "route": {"type": "array", "items": {"$ref": "#/$defs/point"}, "description": "Waypoints that override the automatic route: at least two, the first snaps to the source, the last to the target. An empty list is the automatic route."},
+        "anchor": {"$ref": "#/$defs/point", "description": "Placement of the label."},
+        "nest": {"type": "boolean", "description": "Asserts that this relationship is drawn as nesting."}
+      },
+      "patternProperties": {"^_": {}}
+    }
+  }
+}

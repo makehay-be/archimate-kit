@@ -1,0 +1,967 @@
+{
+ "archimate": "3.2",
+ "layers": {
+  "strategy": {
+   "fill": "#F5DEAA",
+   "border": "#A98F49",
+   "name": "Strategy",
+   "drawio_fill": "#F5DEAA"
+  },
+  "business": {
+   "fill": "#FFFFB5",
+   "border": "#A3A339",
+   "name": "Business",
+   "drawio_fill": "#ffff99"
+  },
+  "application": {
+   "fill": "#B5FFFF",
+   "border": "#3D9797",
+   "name": "Application",
+   "drawio_fill": "#99ffff"
+  },
+  "technology": {
+   "fill": "#C9E7B7",
+   "border": "#5F8F4B",
+   "name": "Technology",
+   "drawio_fill": "#AFFFAF"
+  },
+  "physical": {
+   "fill": "#C9E7B7",
+   "border": "#5F8F4B",
+   "name": "Physical",
+   "drawio_fill": "#AFFFAF"
+  },
+  "motivation": {
+   "fill": "#CCCCFF",
+   "border": "#6767BE",
+   "name": "Motivation",
+   "drawio_fill": "#CCCCFF"
+  },
+  "implementation": {
+   "fill": "#FFE0E0",
+   "border": "#BE7878",
+   "name": "Implementation & Migration",
+   "drawio_fill": "#FFE0E0"
+  },
+  "other": {
+   "fill": "#F2F2EF",
+   "border": "#8C8A82",
+   "name": "Other"
+  }
+ },
+ "layer_order": [
+  "motivation",
+  "strategy",
+  "business",
+  "application",
+  "technology",
+  "physical",
+  "implementation",
+  "other"
+ ],
+ "types": {
+  "Motivation_Stakeholder": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "role",
+   "name": "Stakeholder",
+   "drawio": {
+    "app_type": "role",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Stakeholder"
+   }
+  },
+  "Motivation_Driver": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "driver",
+   "name": "Driver",
+   "drawio": {
+    "app_type": "driver",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Driver"
+   }
+  },
+  "Motivation_Assessment": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "assessment",
+   "name": "Assessment",
+   "drawio": {
+    "app_type": "assess",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Assessment"
+   }
+  },
+  "Motivation_Goal": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "goal",
+   "name": "Goal",
+   "drawio": {
+    "app_type": "goal",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Goal"
+   }
+  },
+  "Motivation_Outcome": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "outcome",
+   "name": "Outcome",
+   "drawio": {
+    "app_type": "outcome",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Outcome"
+   }
+  },
+  "Motivation_Principle": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "principle",
+   "name": "Principle",
+   "drawio": {
+    "app_type": "principle",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Principle"
+   }
+  },
+  "Motivation_Requirement": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "requirement",
+   "name": "Requirement",
+   "drawio": {
+    "app_type": "requirement",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Requirement"
+   }
+  },
+  "Motivation_Constraint": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "constraint",
+   "name": "Constraint",
+   "drawio": {
+    "app_type": "constraint",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Constraint"
+   }
+  },
+  "Motivation_Meaning": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "meaning",
+   "name": "Meaning",
+   "drawio": {
+    "app_type": "meaning",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Meaning"
+   }
+  },
+  "Motivation_Value": {
+   "layer": "motivation",
+   "shape": "octagon",
+   "icon": "value",
+   "name": "Value",
+   "drawio": {
+    "app_type": "amValue",
+    "archi_type": "oct"
+   },
+   "archi": {
+    "class": "Value"
+   }
+  },
+  "Strategy_Resource": {
+   "layer": "strategy",
+   "shape": "rect",
+   "icon": "resource",
+   "name": "Resource",
+   "drawio": {
+    "app_type": "resource",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Resource"
+   }
+  },
+  "Strategy_Capability": {
+   "layer": "strategy",
+   "shape": "process",
+   "icon": "capability",
+   "name": "Capability",
+   "drawio": {
+    "app_type": "capability",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "Capability"
+   }
+  },
+  "Strategy_CourseOfAction": {
+   "layer": "strategy",
+   "shape": "process",
+   "icon": "courseofaction",
+   "name": "Course of Action",
+   "drawio": {
+    "app_type": "course",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "CourseOfAction"
+   }
+  },
+  "Strategy_ValueStream": {
+   "layer": "strategy",
+   "shape": "process",
+   "icon": "valuestream",
+   "name": "Value Stream",
+   "drawio": {
+    "app_type": "valueStream",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "ValueStream"
+   }
+  },
+  "Business_Actor": {
+   "layer": "business",
+   "shape": "rect",
+   "icon": "actor",
+   "name": "Business Actor",
+   "drawio": {
+    "app_type": "actor",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "BusinessActor"
+   }
+  },
+  "Business_Role": {
+   "layer": "business",
+   "shape": "rect",
+   "icon": "role",
+   "name": "Business Role",
+   "drawio": {
+    "app_type": "role",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "BusinessRole"
+   }
+  },
+  "Business_Collaboration": {
+   "layer": "business",
+   "shape": "rect",
+   "icon": "collaboration",
+   "name": "Business Collaboration",
+   "drawio": {
+    "app_type": "collab",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "BusinessCollaboration"
+   }
+  },
+  "Business_Interface": {
+   "layer": "business",
+   "shape": "rect",
+   "icon": "interface",
+   "name": "Business Interface",
+   "drawio": {
+    "app_type": "interface",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "BusinessInterface"
+   }
+  },
+  "Business_Process": {
+   "layer": "business",
+   "shape": "process",
+   "icon": "process",
+   "name": "Business Process",
+   "drawio": {
+    "app_type": "proc",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "BusinessProcess"
+   }
+  },
+  "Business_Function": {
+   "layer": "business",
+   "shape": "process",
+   "icon": "function",
+   "name": "Business Function",
+   "drawio": {
+    "app_type": "func",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "BusinessFunction"
+   }
+  },
+  "Business_Interaction": {
+   "layer": "business",
+   "shape": "process",
+   "icon": "interaction",
+   "name": "Business Interaction",
+   "drawio": {
+    "app_type": "interaction",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "BusinessInteraction"
+   }
+  },
+  "Business_Event": {
+   "layer": "business",
+   "shape": "process",
+   "icon": "event",
+   "name": "Business Event",
+   "drawio": {
+    "app_type": "event",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "BusinessEvent"
+   }
+  },
+  "Business_Service": {
+   "layer": "business",
+   "shape": "stadium",
+   "icon": "service",
+   "name": "Business Service",
+   "drawio": {
+    "app_type": "serv",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "BusinessService"
+   }
+  },
+  "Business_Object": {
+   "layer": "business",
+   "shape": "header",
+   "icon": "object",
+   "name": "Business Object",
+   "drawio": {
+    "app_type": "passive",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "BusinessObject"
+   }
+  },
+  "Business_Contract": {
+   "layer": "business",
+   "shape": "header",
+   "icon": "contract",
+   "name": "Contract",
+   "drawio": {
+    "app_type": "contract",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Contract"
+   }
+  },
+  "Business_Representation": {
+   "layer": "business",
+   "shape": "rect",
+   "icon": "representation",
+   "name": "Representation",
+   "drawio": {
+    "app_type": "representation",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Representation"
+   }
+  },
+  "Business_Product": {
+   "layer": "business",
+   "shape": "rect",
+   "icon": "product",
+   "name": "Product",
+   "drawio": {
+    "app_type": "product",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Product"
+   }
+  },
+  "Business_Location": {
+   "layer": "business",
+   "shape": "rect",
+   "icon": "location",
+   "name": "Location",
+   "drawio": {
+    "app_type": "location",
+    "archi_type": "square",
+    "color_style": "fillColor=#efd1e4;"
+   },
+   "archi": {
+    "class": "Location"
+   }
+  },
+  "Application_Component": {
+   "layer": "application",
+   "shape": "rect",
+   "icon": "component",
+   "name": "Application Component",
+   "drawio": {
+    "app_type": "comp",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "ApplicationComponent"
+   }
+  },
+  "Application_Collaboration": {
+   "layer": "application",
+   "shape": "rect",
+   "icon": "collaboration",
+   "name": "Application Collaboration",
+   "drawio": {
+    "app_type": "collab",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "ApplicationCollaboration"
+   }
+  },
+  "Application_Interface": {
+   "layer": "application",
+   "shape": "rect",
+   "icon": "interface",
+   "name": "Application Interface",
+   "drawio": {
+    "app_type": "interface",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "ApplicationInterface"
+   }
+  },
+  "Application_Function": {
+   "layer": "application",
+   "shape": "process",
+   "icon": "function",
+   "name": "Application Function",
+   "drawio": {
+    "app_type": "func",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "ApplicationFunction"
+   }
+  },
+  "Application_Interaction": {
+   "layer": "application",
+   "shape": "process",
+   "icon": "interaction",
+   "name": "Application Interaction",
+   "drawio": {
+    "app_type": "interaction",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "ApplicationInteraction"
+   }
+  },
+  "Application_Process": {
+   "layer": "application",
+   "shape": "process",
+   "icon": "process",
+   "name": "Application Process",
+   "drawio": {
+    "app_type": "proc",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "ApplicationProcess"
+   }
+  },
+  "Application_Event": {
+   "layer": "application",
+   "shape": "process",
+   "icon": "event",
+   "name": "Application Event",
+   "drawio": {
+    "app_type": "event",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "ApplicationEvent"
+   }
+  },
+  "Application_Service": {
+   "layer": "application",
+   "shape": "stadium",
+   "icon": "service",
+   "name": "Application Service",
+   "drawio": {
+    "app_type": "serv",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "ApplicationService"
+   }
+  },
+  "Application_DataObject": {
+   "layer": "application",
+   "shape": "header",
+   "icon": "object",
+   "name": "Data Object",
+   "drawio": {
+    "app_type": "passive",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "DataObject"
+   }
+  },
+  "Technology_Node": {
+   "layer": "technology",
+   "shape": "rect",
+   "icon": "node",
+   "name": "Technology Node",
+   "drawio": {
+    "app_type": "node",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Node"
+   }
+  },
+  "Technology_Device": {
+   "layer": "technology",
+   "shape": "rect",
+   "icon": "device",
+   "name": "Device",
+   "drawio": {
+    "app_type": "device",
+    "archi_type": null
+   },
+   "archi": {
+    "class": "Device"
+   }
+  },
+  "Technology_SystemSoftware": {
+   "layer": "technology",
+   "shape": "rect",
+   "icon": "systemsoftware",
+   "name": "System Software",
+   "drawio": {
+    "app_type": "sysSw",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "SystemSoftware"
+   }
+  },
+  "Technology_Collaboration": {
+   "layer": "technology",
+   "shape": "rect",
+   "icon": "collaboration",
+   "name": "Technology Collaboration",
+   "drawio": {
+    "app_type": "collab",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "TechnologyCollaboration"
+   }
+  },
+  "Technology_Interface": {
+   "layer": "technology",
+   "shape": "rect",
+   "icon": "interface",
+   "name": "Technology Interface",
+   "drawio": {
+    "app_type": "interface",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "TechnologyInterface"
+   }
+  },
+  "Technology_Path": {
+   "layer": "technology",
+   "shape": "rect",
+   "icon": "path",
+   "name": "Path",
+   "drawio": {
+    "app_type": "path",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Path"
+   }
+  },
+  "Technology_CommunicationNetwork": {
+   "layer": "technology",
+   "shape": "rect",
+   "icon": "network",
+   "name": "Communication Network",
+   "drawio": {
+    "app_type": "netw",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "CommunicationNetwork"
+   }
+  },
+  "Technology_Function": {
+   "layer": "technology",
+   "shape": "process",
+   "icon": "function",
+   "name": "Technology Function",
+   "drawio": {
+    "app_type": "func",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "TechnologyFunction"
+   }
+  },
+  "Technology_Process": {
+   "layer": "technology",
+   "shape": "process",
+   "icon": "process",
+   "name": "Technology Process",
+   "drawio": {
+    "app_type": "proc",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "TechnologyProcess"
+   }
+  },
+  "Technology_Interaction": {
+   "layer": "technology",
+   "shape": "process",
+   "icon": "interaction",
+   "name": "Technology Interaction",
+   "drawio": {
+    "app_type": "interaction",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "TechnologyInteraction"
+   }
+  },
+  "Technology_Event": {
+   "layer": "technology",
+   "shape": "process",
+   "icon": "event",
+   "name": "Technology Event",
+   "drawio": {
+    "app_type": "event",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "TechnologyEvent"
+   }
+  },
+  "Technology_Service": {
+   "layer": "technology",
+   "shape": "stadium",
+   "icon": "service",
+   "name": "Technology Service",
+   "drawio": {
+    "app_type": "serv",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "TechnologyService"
+   }
+  },
+  "Technology_Artifact": {
+   "layer": "technology",
+   "shape": "rect",
+   "icon": "artifact",
+   "name": "Artifact",
+   "drawio": {
+    "app_type": "artifact",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Artifact"
+   }
+  },
+  "Physical_Equipment": {
+   "layer": "physical",
+   "shape": "rect",
+   "icon": "equipment",
+   "name": "Equipment",
+   "drawio": {
+    "app_type": "equipment",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Equipment"
+   }
+  },
+  "Physical_Facility": {
+   "layer": "physical",
+   "shape": "rect",
+   "icon": "facility",
+   "name": "Facility",
+   "drawio": {
+    "app_type": "facility",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Facility"
+   }
+  },
+  "Physical_DistributionNetwork": {
+   "layer": "physical",
+   "shape": "rect",
+   "icon": "distribution_network",
+   "name": "Distribution Network",
+   "drawio": {
+    "app_type": "distribution",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "DistributionNetwork"
+   }
+  },
+  "Physical_Material": {
+   "layer": "physical",
+   "shape": "rect",
+   "icon": "material",
+   "name": "Material",
+   "drawio": {
+    "app_type": "material",
+    "archi_type": "square"
+   },
+   "archi": {
+    "class": "Material"
+   }
+  },
+  "Implementation_WorkPackage": {
+   "layer": "implementation",
+   "shape": "process",
+   "icon": "workpackage",
+   "name": "Work Package",
+   "drawio": {
+    "app_type": "workPackage",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "WorkPackage"
+   }
+  },
+  "Implementation_Deliverable": {
+   "layer": "implementation",
+   "shape": "rect",
+   "icon": "representation",
+   "name": "Deliverable",
+   "drawio": {
+    "app_type": "deliverable",
+    "archi_type": null
+   },
+   "archi": {
+    "class": "Deliverable"
+   }
+  },
+  "Implementation_Event": {
+   "layer": "implementation",
+   "shape": "process",
+   "icon": "event",
+   "name": "Implementation Event",
+   "drawio": {
+    "app_type": "event",
+    "archi_type": "rounded"
+   },
+   "archi": {
+    "class": "ImplementationEvent"
+   }
+  },
+  "Implementation_Plateau": {
+   "layer": "implementation",
+   "shape": "rect",
+   "icon": "plateau",
+   "name": "Plateau",
+   "drawio": {
+    "app_type": "plateau",
+    "archi_type": null
+   },
+   "archi": {
+    "class": "Plateau"
+   }
+  },
+  "Implementation_Gap": {
+   "layer": "implementation",
+   "shape": "rect",
+   "icon": "gap",
+   "name": "Gap",
+   "drawio": {
+    "app_type": "gap",
+    "archi_type": null
+   },
+   "archi": {
+    "class": "Gap"
+   }
+  },
+  "Grouping": {
+   "layer": "other",
+   "shape": "dashed",
+   "icon": "grouping",
+   "name": "Grouping",
+   "drawio": {
+    "app_type": "grouping",
+    "archi_type": "square",
+    "color_style": "dashed=1;fillColor=none;"
+   },
+   "archi": {
+    "class": "Grouping"
+   }
+  },
+  "Other_Location": {
+   "layer": "other",
+   "shape": "rect",
+   "icon": "location",
+   "name": "Location",
+   "drawio": {
+    "app_type": "location",
+    "archi_type": "square",
+    "color_style": "fillColor=#efd1e4;"
+   },
+   "archi": {
+    "class": "Location"
+   }
+  },
+  "Junction_And": {
+   "layer": "other",
+   "shape": "point",
+   "icon": "junction_filled",
+   "name": "Junction (and)",
+   "drawio": {
+    "junction_style": "fillColor=strokeColor;"
+   },
+   "archi": {
+    "class": "Junction"
+   }
+  },
+  "Junction_Or": {
+   "layer": "other",
+   "shape": "point",
+   "icon": "junction_open",
+   "name": "Junction (or)",
+   "drawio": {
+    "junction_style": "fillColor=#ffffff;"
+   },
+   "archi": {
+    "class": "Junction",
+    "xml_attr": " type=\"or\""
+   }
+  }
+ },
+ "aliases": {
+  "Other_Grouping": "Grouping"
+ },
+ "relations": {
+  "composition": {
+   "dash": "",
+   "source_marker": "diamond-filled",
+   "target_marker": null,
+   "drawio": "html=1;startArrow=diamondThin;startFill=1;startSize=10;endArrow=none;endFill=0;",
+   "archi": "CompositionRelationship"
+  },
+  "aggregation": {
+   "dash": "",
+   "source_marker": "diamond-open",
+   "target_marker": null,
+   "drawio": "html=1;startArrow=diamondThin;startFill=0;startSize=10;endArrow=none;endFill=0;",
+   "archi": "AggregationRelationship"
+  },
+  "assignment": {
+   "dash": "",
+   "source_marker": "dot",
+   "target_marker": "arrow-filled",
+   "drawio": "html=1;endArrow=block;endFill=1;startArrow=oval;startFill=1;",
+   "archi": "AssignmentRelationship"
+  },
+  "realization": {
+   "dash": "2 4",
+   "source_marker": null,
+   "target_marker": "triangle-open",
+   "drawio": "html=1;endArrow=block;endFill=0;dashed=1;",
+   "archi": "RealizationRelationship"
+  },
+  "specialization": {
+   "dash": "",
+   "source_marker": null,
+   "target_marker": "triangle-open",
+   "drawio": "html=1;endArrow=block;endFill=0;",
+   "archi": "SpecializationRelationship"
+  },
+  "serving": {
+   "dash": "",
+   "source_marker": null,
+   "target_marker": "arrow-open",
+   "drawio": "html=1;endArrow=open;endFill=1;",
+   "archi": "ServingRelationship"
+  },
+  "triggering": {
+   "dash": "",
+   "source_marker": null,
+   "target_marker": "arrow-filled",
+   "drawio": "html=1;endArrow=block;endFill=1;",
+   "archi": "TriggeringRelationship"
+  },
+  "flow": {
+   "dash": "7 5",
+   "source_marker": null,
+   "target_marker": "arrow-filled",
+   "drawio": "html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;",
+   "archi": "FlowRelationship"
+  },
+  "access": {
+   "dash": "1.5 3",
+   "source_marker": null,
+   "target_marker": "arrow-small",
+   "drawio": "html=1;endArrow=open;endFill=0;dashed=1;dashPattern=1 4;",
+   "archi": "AccessRelationship"
+  },
+  "influence": {
+   "dash": "5 4",
+   "source_marker": null,
+   "target_marker": "arrow-open",
+   "drawio": "html=1;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;",
+   "archi": "InfluenceRelationship"
+  },
+  "association": {
+   "dash": "",
+   "source_marker": null,
+   "target_marker": null,
+   "drawio": "html=1;endArrow=none;",
+   "archi": null
+  }
+ }
+}

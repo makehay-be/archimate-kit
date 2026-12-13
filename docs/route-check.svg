@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 432" width="812" height="432" role="img" aria-labelledby="t d">
+<title id="t">Route — SVG by default, text on request</title>
+<desc id="d">Which medium the skill delivers. The SVG route is the default; if the user or the house rules ask for text, it delivers an Archimate-PlantUML block. Both are services to the same request of the architect: refusing without a diagram is not a valid outcome.</desc>
+<style>
+  text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}
+  .hdr{fill:#1A1A1A;font-size:12px;font-weight:700;}
+  .lbl{fill:#1A1A1A;font-size:11.5px;}
+  .ttl{fill:#2c2c2a;font-size:15px;font-weight:700;}
+  .ttl-suffix{fill:#8c8a82;font-size:13px;font-weight:400;}
+  .rel{fill:#4a4a48;font-size:10.5px;}
+  .macro{fill:#7a7872;font-size:8.7px;}
+  .ftr{fill:#8c8a82;font-size:10px;}
+  .ln{stroke:#5A5A5A;stroke-width:1.4;fill:none;}
+</style>
+<defs>
+  <marker id="amk-arrow-filled" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+    <path d="M0,0 L10,4.5 L0,9 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-arrow-open" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto">
+    <path d="M0,0 L11,5.5 L0,11" fill="none" stroke="#5A5A5A" stroke-width="1.4"/></marker>
+  <marker id="amk-arrow-small" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5A5A5A" stroke-width="1.2"/></marker>
+  <marker id="amk-triangle-open" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+    <path d="M0,0 L12,5.5 L0,11 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-diamond-filled" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-diamond-open" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3.2" fill="#5A5A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="810" height="430" rx="14" fill="#FCFCFA" stroke="#E7E5DD"/>
+<text class="ttl" x="26" y="27">Route — SVG by default, text on request</text>
+<path d="M35,52 L262,52 L271,61 L271,145.0 L262,154.0 L35,154.0 L26,145.0 L26,61 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="260" cy="65.5" r="6"/><circle cx="260" cy="65.5" r="2.4"/></g>
+<text class="hdr" x="39" y="73.5">Every question ends with a</text>
+<text class="hdr" x="39" y="87.0">usable diagram</text>
+<path d="M48,95.0 L249,95.0 L258,104.0 L258,132.0 L249,141.0 L48,141.0 L39,132.0 L39,104.0 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<path d="M243,103.0 L254,103.0 L251,114.0 L240,114.0 Z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="115.0">No refusals without a</text>
+<text class="lbl" x="52" y="128.5">diagram</text>
+<rect x="520" y="250" width="266" height="147.5" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M770.6,260.4 L778.4,260.4 A2.2,3.1 0 0 1 778.4,266.6 L770.6,266.6 A2.2,3.1 0 0 1 770.6,260.4 Z"/><path d="M778.4,260.4 A2.2,3.1 0 0 0 778.4,266.6"/></g>
+<text class="hdr" x="533" y="271.5">Architect</text>
+<rect x="533" y="279.5" width="240" height="105" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M755,289.5 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="546" y="329.0">Asks for a view,</text>
+<text class="lbl" x="546" y="342.5">ArchiMate-style</text>
+<rect x="26" y="200" width="245.04999999999998" height="205.5" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="256.04999999999995" y="208" width="11" height="11"/><rect x="253.04999999999995" y="210" width="5" height="3"/><rect x="253.04999999999995" y="214.5" width="5" height="3"/></g>
+<text class="hdr" x="39" y="221.5">Skill archimate-kit</text>
+<rect x="39" y="229.5" width="219.04999999999998" height="163.0" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M247.04999999999995,236.5 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="hdr" x="52" y="251.0">Route: SVG by default,</text>
+<text class="hdr" x="52" y="264.5">PlantUML on request</text>
+<rect x="52" y="272.5" width="193.04999999999998" height="46" rx="11" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<rect x="227.04999999999998" y="281.5" width="14" height="9" rx="4.5" ry="4.5" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="65" y="299.3">ArchiMate view as SVG</text>
+<rect x="52" y="333.5" width="193.04999999999998" height="46" rx="11" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<rect x="227.04999999999998" y="342.5" width="14" height="9" rx="4.5" ry="4.5" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="65" y="360.3">PlantUML block if asked</text>
+<polyline class="ln" points="245,299 533,299" marker-end="url(#amk-arrow-open)"/>
+<polyline class="ln" points="245,356 533,356" marker-end="url(#amk-arrow-open)"/>
+<polyline class="ln" points="148,230 148,141" stroke-dasharray="2 4" marker-end="url(#amk-triangle-open)"/>
+<rect x="118" y="177.0" width="61" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="148" y="189.5" text-anchor="middle">enforcing</text>
+</svg>

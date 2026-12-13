@@ -1,0 +1,125 @@
+# The performance gate (tools/perf_compare.py) on every pull request: is the head slower,
+# does a core doc exceed its reading limit, or does the layout leave more findings than on
+# the base? Base and head run back to back on the same runner, so the times compare.
+#
+# The gate that judges comes from the base, so a pull request cannot loosen the gate it is
+# judged by. Only when the base has no gate yet (the pull request that adds it) does the
+# head's copy run.
+#
+# As in ci.yml, the jobs are skipped as long as the repo is private (that costs no Actions
+# minutes); starting the workflow by hand (workflow_dispatch) does run them.
+# The paid agent measurement (benchmarks/harness.py run --execute) is deliberately not here:
+# the owner starts it by hand (MAINTAINING.md, "The performance gate").
+name: perf
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "the base to compare against (a git ref)"
+        default: origin/main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    name: perf_compare.py (base vs head)
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    # The lower bound of ci.yml: the slowest Python the kit supports (test_twins.py).
+    container: python:3.11-slim
+    timeout-minutes: 30
+    outputs:
+      report: ${{ steps.gate.outputs.report }}
+    steps:
+      - name: git (for the base worktree)
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the base commit must be there for the worktree
+          persist-credentials: false
+      - name: mark the workspaces as safe (different owner in the container)
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/base-gate"
+      - name: the base commit
+        id: base
+        shell: bash
+        env:
+          INPUT_BASE: ${{ inputs.base }}
+        run: |
+          # On a pull request the checkout is the merge commit; its first parent is the base.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then ref=HEAD^1; else ref="$INPUT_BASE"; fi
+          sha=$(git rev-parse --verify "$ref^{commit}")   # fails the step if the ref is unknown
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.base.outputs.sha }}
+          path: base-gate
+          persist-credentials: false
+      - name: compare base and head
+        id: gate
+        shell: bash
+        env:
+          BASE: ${{ steps.base.outputs.sha }}
+        run: |
+          gate=base-gate/tools/perf_compare.py
+          if [ ! -f "$gate" ]; then
+            echo "the base has no perf_compare.py yet: running the head's copy"
+            gate=tools/perf_compare.py
+          fi
+          set +e
+          python "$gate" "$BASE" . --output perf-report.md --step-summary
+          code=$?
+          set -e
+          if [ -s perf-report.md ]; then
+            delimiter="perf-$(date +%s%N)"
+            {
+              echo "report<<$delimiter"
+              cat perf-report.md
+              echo "$delimiter"
+            } >> "$GITHUB_OUTPUT"
+          fi
+          exit "$code"
+
+  comment:
+    name: sticky PR comment
+    needs: compare
+    # Only for pull requests from this repository: a fork's token cannot write, and its
+    # code must not run with one that can. This job runs no code from the pull request.
+    if: >-
+      !cancelled()
+      && github.event_name == 'pull_request'
+      && !github.event.repository.private
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && needs.compare.outputs.report != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          REPORT: ${{ needs.compare.outputs.report }}
+        with:
+          script: |
+            const marker = "<!-- perf-compare -->";
+            const body = `${marker}\n${process.env.REPORT}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments,
+              { owner, repo, issue_number, per_page: 100 });
+            const mine = comments.find(c => c.user.login === "github-actions[bot]" && c.body.startsWith(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }

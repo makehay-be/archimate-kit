@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 935 774" width="935" height="774" role="img" aria-labelledby="t d">
+<title id="t">Modeling chain — how an ArchiMate view becomes an SVG</title>
+<desc id="d">The chain from modeling to diagram: the architect maintains a JSON diagram spec that keeps model and layout apart; the generator validates it against the three notation rules, computes a nesting-aware layout and draws the SVG; the result is a diagram next to the target document. The generator carries two tables of its own — the notation library and the nesting table — and the house rules can add project rows to the second.</desc>
+<style>
+  text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}
+  .hdr{fill:#1A1A1A;font-size:12px;font-weight:700;}
+  .lbl{fill:#1A1A1A;font-size:11.5px;}
+  .ttl{fill:#2c2c2a;font-size:15px;font-weight:700;}
+  .ttl-suffix{fill:#8c8a82;font-size:13px;font-weight:400;}
+  .rel{fill:#4a4a48;font-size:10.5px;}
+  .macro{fill:#7a7872;font-size:8.7px;}
+  .ftr{fill:#8c8a82;font-size:10px;}
+  .ln{stroke:#5A5A5A;stroke-width:1.4;fill:none;}
+</style>
+<defs>
+  <marker id="amk-arrow-filled" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+    <path d="M0,0 L10,4.5 L0,9 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-arrow-open" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto">
+    <path d="M0,0 L11,5.5 L0,11" fill="none" stroke="#5A5A5A" stroke-width="1.4"/></marker>
+  <marker id="amk-arrow-small" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5A5A5A" stroke-width="1.2"/></marker>
+  <marker id="amk-triangle-open" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+    <path d="M0,0 L12,5.5 L0,11 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-diamond-filled" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-diamond-open" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3.2" fill="#5A5A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="933" height="772" rx="14" fill="#FCFCFA" stroke="#E7E5DD"/>
+<text class="ttl" x="26" y="27">Modeling chain — how an ArchiMate view becomes an SVG</text>
+<path d="M35,74 L216.39999999999998,74 L225.39999999999998,83 L225.39999999999998,123.5 L216.39999999999998,132.5 L35,132.5 L26,123.5 L26,83 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="214.39999999999998" cy="87.5" r="6"/><circle cx="214.39999999999998" cy="87.5" r="1.9"/><path d="M214.39999999999998,81.5 L214.39999999999998,85.6 M214.39999999999998,89.4 L214.39999999999998,93.5 M208.39999999999998,87.5 L212.49999999999997,87.5 M216.29999999999998,87.5 L220.39999999999998,87.5"/></g>
+<text class="lbl" x="39" y="93.5">PlantUML's layout engine</text>
+<text class="lbl" x="39" y="107.0">produces crossings and</text>
+<text class="lbl" x="39" y="120.5">detours</text>
+<path d="M375,52 L576.05,52 L585.05,61 L585.05,145.0 L576.05,154.0 L375,154.0 L366,145.0 L366,61 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="574.05" cy="65.5" r="6"/><circle cx="574.05" cy="65.5" r="2.4"/></g>
+<text class="hdr" x="379" y="73.5">Full layout control over</text>
+<text class="hdr" x="379" y="87.0">ArchiMate views</text>
+<path d="M388,95.0 L563.05,95.0 L572.05,104.0 L572.05,132.0 L563.05,141.0 L388,141.0 L379,132.0 L379,104.0 Z" fill="#CCCCFF" stroke="#6767BE" stroke-width="1.3"/>
+<path d="M557.05,103.0 L568.05,103.0 L565.05,114.0 L554.05,114.0 Z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="392" y="115.0">Notation rules enforced</text>
+<text class="lbl" x="392" y="128.5">mechanically</text>
+<rect x="26" y="170" width="238" height="311.0" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M247,178 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M255,178 l0,4 l4,0"/></g>
+<text class="hdr" x="39" y="191.5">&lt;view&gt;.json — diagram</text>
+<text class="hdr" x="39" y="205.0">specification</text>
+<rect x="39" y="213.0" width="212" height="120" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M39,236.0 L251,236.0" stroke="#3D9797" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="233" y="221.0" width="14" height="11"/><path d="M233,224.5 L247,224.5"/></g>
+<text class="lbl" x="52" y="281.5">Model — elements, nestings</text>
+<text class="lbl" x="52" y="295.0">and relations</text>
+<rect x="39" y="348.0" width="212" height="120" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M39,371.0 L251,371.0" stroke="#3D9797" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="233" y="356.0" width="14" height="11"/><path d="M233,359.5 L247,359.5"/></g>
+<text class="lbl" x="52" y="416.5">Layout — pos, size, route,</text>
+<text class="lbl" x="52" y="430.0">anchor</text>
+<rect x="340" y="200" width="257.75" height="548.5" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="579.75" y="211" width="10" height="8"/><path d="M579.75,211 l3.5,-3.5 l10,0 l0,8 l-3.5,3.5 M589.75,211 l3.5,-3.5"/></g>
+<text class="hdr" x="353" y="221.5">Workstation — Python 3, stdlib</text>
+<text class="hdr" x="353" y="235.0">only</text>
+<rect x="353" y="243.0" width="231.75" height="492.5" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="569.75" y="251.0" width="11" height="11"/><rect x="566.75" y="253.0" width="5" height="3"/><rect x="566.75" y="257.5" width="5" height="3"/></g>
+<text class="hdr" x="366" y="264.5">archimate-view.py</text>
+<rect x="366" y="272.5" width="205.75" height="46" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M560.75,279.5 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="379" y="299.3">Validate — notation rules</text>
+<rect x="366" y="344.5" width="205.75" height="68.0" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M366,367.5 L571.75,367.5" stroke="#3D9797" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="553.75" y="352.5" width="14" height="11"/><path d="M553.75,356.0 L567.75,356.0"/></g>
+<text class="lbl" x="379" y="387.0">Nesting table — the type</text>
+<text class="lbl" x="379" y="400.5">pairs</text>
+<rect x="366" y="438.5" width="205.75" height="46" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M560.75,445.5 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="379" y="458.5">Lay out — measure and</text>
+<text class="lbl" x="379" y="472.0">place, nesting-aware</text>
+<rect x="366" y="510.5" width="205.75" height="46" rx="6" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M560.75,517.5 l7,5.5 l0,7.5 l-7,-5 l-7,5 l0,-7.5 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="379" y="530.5">Draw — shapes, icons, and</text>
+<text class="lbl" x="379" y="544.0">line ends</text>
+<rect x="366" y="582.5" width="205.75" height="68.0" rx="2" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<path d="M366,605.5 L571.75,605.5" stroke="#3D9797" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="553.75" y="590.5" width="14" height="11"/><path d="M553.75,594.0 L567.75,594.0"/></g>
+<text class="lbl" x="379" y="625.0">Notation tables — shapes</text>
+<text class="lbl" x="379" y="638.5">and icons</text>
+<rect x="366" y="676.5" width="205.75" height="46" rx="11" fill="#B5FFFF" stroke="#3D9797" stroke-width="1.3"/>
+<rect x="553.75" y="685.5" width="14" height="9" rx="4.5" ry="4.5" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="379" y="696.5">A generated solution</text>
+<text class="lbl" x="379" y="710.0">diagram</text>
+<rect x="710" y="331" width="199.39999999999998" height="68.0" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M710,354 L909.4,354" stroke="#A3A339" stroke-width="1"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="891.4" y="339" width="14" height="11"/><path d="M891.4,342.5 L905.4,342.5"/></g>
+<text class="lbl" x="723" y="373.5">House rules — the team's</text>
+<text class="lbl" x="723" y="387.0">own rules</text>
+<rect x="710" y="497" width="180.35" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M873.35,505 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M881.35,505 l0,4 l4,0"/></g>
+<text class="lbl" x="723" y="517.0">view.svg (next to the</text>
+<text class="lbl" x="723" y="530.5">target document)</text>
+<rect x="26" y="633.5" width="219.04999999999998" height="88.5" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M229.64999999999998,643.9 L237.45,643.9 A2.2,3.1 0 0 1 237.45,650.1 L229.64999999999998,650.1 A2.2,3.1 0 0 1 229.64999999999998,643.9 Z"/><path d="M237.45,643.9 A2.2,3.1 0 0 0 237.45,650.1"/></g>
+<text class="hdr" x="39" y="655.0">System Architect</text>
+<rect x="39" y="663.0" width="193.04999999999998" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M214.04999999999998,673.0 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="52" y="689.8">Model your architecture</text>
+<polyline class="ln" points="225,103 366,103" stroke-dasharray="5 4" marker-end="url(#amk-arrow-open)"/>
+<rect x="265" y="95.0" width="61" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="296" y="107.5" text-anchor="middle">calls for</text>
+<polyline class="ln" points="475,272 475,141" stroke-dasharray="2 4" marker-end="url(#amk-triangle-open)"/>
+<rect x="445" y="171.8" width="61" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="475" y="184.2" text-anchor="middle">enforcing</text>
+<polyline class="ln" points="136,663 136,481" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="99" y="557.5" width="72" height="29.0" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="136" y="570.0" text-anchor="middle">authors and</text>
+<text class="rel" x="136" y="582.5" text-anchor="middle">maintains</text>
+<polyline class="ln" points="366,296 251,296" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="287" y="287.2" width="43" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="308" y="299.8" text-anchor="middle">checks</text>
+<polyline class="ln" points="469,318 469,344" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="473" y="309.8" width="78" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="512" y="322.2" text-anchor="middle">checks using</text>
+<polyline class="ln" points="366,453 251,453" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="278" y="438.8" width="61" height="29.0" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="308" y="451.2" text-anchor="middle">reads</text>
+<text class="rel" x="308" y="463.8" text-anchor="middle">pos/route</text>
+<polyline class="ln" points="469,556 469,582" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="489" y="547.8" width="37" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="508" y="560.2" text-anchor="middle">reads</text>
+<polyline class="ln" points="572,527 710,527" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="614" y="518.5" width="55" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="641" y="531.0" text-anchor="middle">produces</text>
+<polyline class="ln" points="572,372 710,372"/>
+<rect x="605" y="333.5" width="90" height="29.0" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="650" y="346.0" text-anchor="middle">is extended by</text>
+<text class="rel" x="650" y="358.5" text-anchor="middle">the rows in</text>
+<polyline class="ln" points="366,693 232,693" marker-end="url(#amk-arrow-open)"/>
+<rect x="272" y="678.2" width="55" height="29.0" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="299" y="690.8" text-anchor="middle">readable</text>
+<text class="rel" x="299" y="703.2" text-anchor="middle">diagram</text>
+</svg>

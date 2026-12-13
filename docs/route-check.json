@@ -1,0 +1,119 @@
+{
+  "_provenance": "Third view of the skill itself: which medium it delivers. Generate with: python3 ../plugins/archimate-kit/skills/view/scripts/archimate-view.py route-check.json route-check.svg",
+  "_layout": "Three bands side by side instead of stacked, and that is the whole layout decision here. The motivation sits above the skill so that `enforcing` is a pure vertical; the architect stands beside it instead of in between, because in a stacked band that vertical cut straight through the architect's box (two lines through a box in the first draft). r_deliver is stretched with size to 219, exactly the width of f_route, so that both first children share the same center line and the realization runs perpendicular; without that stretch the centers differ by 13px and you get a bend for nothing. p_ask is stretched with size to 105 high so that the two services each get their own horizontal serving: they are 62px apart in the column, so a box at its natural height catches only one. Stretched to 150 it stood half empty; 105 is the smallest height that still reaches both arrows. Result: zero route overrides, 3/3 lines in one dimension, zero crossings.",
+  "title": "Route — SVG by default, text on request",
+  "desc": "Which medium the skill delivers. The SVG route is the default; if the user or the house rules ask for text, it delivers an Archimate-PlantUML block. Both are services to the same request of the architect: refusing without a diagram is not a valid outcome.",
+  "elements": [
+    {
+      "id": "goal",
+      "type": "Motivation_Goal",
+      "pos": [
+        26,
+        52
+      ],
+      "label": "Every question ends with a usable diagram",
+      "children": [
+        {
+          "id": "r_deliver",
+          "type": "Motivation_Requirement",
+          "label": "No refusals without a diagram",
+          "size": [
+            219,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architect",
+      "type": "Business_Role",
+      "pos": [
+        520,
+        250
+      ],
+      "label": "Architect",
+      "children": [
+        {
+          "id": "p_ask",
+          "type": "Business_Process",
+          "size": [
+            240,
+            105
+          ],
+          "label": "Asks for a view, ArchiMate-style"
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "type": "Application_Component",
+      "pos": [
+        26,
+        200
+      ],
+      "label": "Skill archimate-kit",
+      "children": [
+        {
+          "id": "f_route",
+          "type": "Application_Function",
+          "label": "Route: SVG by default, PlantUML on request",
+          "children": [
+            {
+              "id": "s_svg",
+              "type": "Application_Service",
+              "label": "ArchiMate view as SVG"
+            },
+            {
+              "id": "s_puml",
+              "type": "Application_Service",
+              "label": "PlantUML block if asked"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "r_deliver",
+      "to": "goal",
+      "type": "realization"
+    },
+    {
+      "from": "architect",
+      "to": "p_ask",
+      "type": "assignment"
+    },
+    {
+      "from": "skill",
+      "to": "f_route",
+      "type": "assignment"
+    },
+    {
+      "from": "f_route",
+      "to": "s_svg",
+      "type": "realization"
+    },
+    {
+      "from": "f_route",
+      "to": "s_puml",
+      "type": "realization"
+    },
+    {
+      "from": "s_svg",
+      "to": "p_ask",
+      "type": "serving"
+    },
+    {
+      "from": "s_puml",
+      "to": "p_ask",
+      "type": "serving"
+    },
+    {
+      "from": "f_route",
+      "to": "r_deliver",
+      "type": "realization",
+      "label": "enforcing"
+    }
+  ]
+}

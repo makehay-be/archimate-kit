@@ -1,0 +1,292 @@
+{
+ "_layout": "",
+ "title": "From complaint to delivery",
+ "desc": "Solution diagram: the current situation from complaint to confirmed delivery",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "customer_service",
+   "type": "Business_Actor",
+   "label": "Customer service"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM",
+   "children": [
+    {
+     "id": "crm_record",
+     "type": "Application_Function",
+     "label": "Manage record"
+    },
+    {
+     "id": "crm_hist",
+     "type": "Application_Function",
+     "label": "Update interaction history"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "type": "Application_Function",
+   "label": "Process feedback"
+  },
+  {
+   "id": "notification",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "notif_message",
+     "type": "Application_Function",
+     "label": "Send message"
+    }
+   ]
+  },
+  {
+   "id": "sla",
+   "type": "Business_Service",
+   "label": "Timely response (service contract)"
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "om_order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "om_shipstatus",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "om_return",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    },
+    {
+     "id": "cap_delivery",
+     "type": "Strategy_Capability",
+     "label": "Fast delivery",
+     "children": [
+      {
+       "id": "om_planning",
+       "type": "Application_Function",
+       "label": "Plan deliveries"
+      }
+     ]
+    },
+    {
+     "id": "cap_invoicing",
+     "type": "Strategy_Capability",
+     "label": "Correct invoicing",
+     "children": [
+      {
+       "id": "om_invoices",
+       "type": "Application_Function",
+       "label": "Prepare invoices"
+      }
+     ]
+    },
+    {
+     "id": "cap_tracking",
+     "type": "Strategy_Capability",
+     "label": "Transparent tracking",
+     "children": [
+      {
+       "id": "om_track",
+       "type": "Application_Function",
+       "label": "Track shipments"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shipping_partner",
+   "type": "Application_Component",
+   "label": "Shipping partner link",
+   "children": [
+    {
+     "id": "sp_confirmation",
+     "type": "Application_Function",
+     "label": "Send out shipping confirmation"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "from": "customer",
+   "to": "customer_service",
+   "type": "triggering",
+   "label": "complaint"
+  },
+  {
+   "from": "customer_service",
+   "to": "crm_record",
+   "type": "triggering",
+   "label": "manage record"
+  },
+  {
+   "from": "crm",
+   "to": "crm_record",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "crm",
+   "to": "crm_hist",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "crm_record",
+   "to": "crm_hist",
+   "type": "triggering"
+  },
+  {
+   "from": "crm_record",
+   "to": "feedback",
+   "type": "triggering"
+  },
+  {
+   "from": "feedback",
+   "to": "notif_message",
+   "type": "triggering"
+  },
+  {
+   "from": "notification",
+   "to": "notif_message",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "notif_message",
+   "to": "sla",
+   "type": "realization"
+  },
+  {
+   "from": "sla",
+   "to": "customer",
+   "type": "serving"
+  },
+  {
+   "from": "notif_message",
+   "to": "om_planning",
+   "type": "triggering"
+  },
+  {
+   "from": "order_management",
+   "to": "om_planning",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "om_track",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "om_invoices",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "om_order",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "om_shipstatus",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "om_return",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "om_planning",
+   "to": "om_order",
+   "type": "access"
+  },
+  {
+   "from": "om_planning",
+   "to": "om_shipstatus",
+   "type": "access"
+  },
+  {
+   "from": "om_planning",
+   "to": "om_track",
+   "type": "triggering"
+  },
+  {
+   "from": "om_track",
+   "to": "om_return",
+   "type": "access"
+  },
+  {
+   "from": "om_track",
+   "to": "om_invoices",
+   "type": "triggering"
+  },
+  {
+   "from": "om_planning",
+   "to": "cap_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "om_invoices",
+   "to": "cap_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "om_track",
+   "to": "cap_tracking",
+   "type": "realization"
+  },
+  {
+   "from": "om_track",
+   "to": "sp_confirmation",
+   "type": "triggering"
+  },
+  {
+   "from": "shipping_partner",
+   "to": "sp_confirmation",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "sp_confirmation",
+   "to": "customer",
+   "type": "serving"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_delivery",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_invoicing",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "cap_tracking",
+   "type": "realization"
+  }
+ ]
+}

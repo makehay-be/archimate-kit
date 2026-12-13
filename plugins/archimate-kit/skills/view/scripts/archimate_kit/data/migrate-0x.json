@@ -1,0 +1,72 @@
+{
+ "about": "The names of 0.x and their 1.0 names, per kind: the table of archimate-view.py --migrate, which rewrites 0.x specs, house rules and embedded blocks for good. Since 1.0 no other mode reads a 0.x name; the loader only uses this table to say that a file looks like 0.x and that --migrate converts it. script and flag rows are rewritten in the free text of _provenance; review_terms are old terms that --migrate flags in the prose of a house-rules file without changing them.",
+ "kinds": ["script", "flag", "spec-key", "spec-value", "house-rules-path", "block", "row-key", "row-value", "embed-marker"],
+ "review_terms": ["Tier D", "Tier C", "EA-1", "EA-2", "EA-3", "--legende", "Meetregel", "huisregels.voorbeeld", "nesting-regels"],
+ "metrics_log": {
+  "about": "Old -> new for the lines of a metrics log written by 0.x. Not for --migrate: the tools write only the new form and never read a log. Readers of older logs (the harness, its tests) map an old line with these tables: `keys` for the field names, `kinds` for the value of `kind`, `values` per field for the other values that changed.",
+  "keys": {
+   "tijd": "time", "soort": "kind",
+   "totaal": "total", "segmenten": "segments", "kruisingen": "crossings",
+   "door_box": "lines_through_box", "overlap": "overlaps", "in_kopband": "in_header_band",
+   "buiten_ouder": "outside_parent", "dekt_pijl": "labels_on_arrow", "label_over": "labels_on_box",
+   "los_van_element": "detached_ends", "evenwijdig": "close_parallels",
+   "bevindingen": "findings", "niet_1d": "bent_lines", "waarschuwingen": "label_warnings",
+   "nesting_terecht": "nesting_as_line", "buiten_canvas": "off_canvas", "titel_over": "on_title",
+   "portret": "portrait", "breedte": "width", "hoogte": "height",
+   "elementen": "elements", "relaties": "relations", "lijnen": "lines",
+   "naar_bestand": "to_file"
+  },
+  "kinds": {
+   "genereer": "render", "check": "validate", "meet": "measure", "legende": "legend",
+   "inbedden": "embed", "keten": "chain", "controle": "check-geometry"
+  },
+  "values": {
+   "png": {"mislukt": "failed", "geen_rasterizer": "no_rasterizer", "overgeslagen": "skipped"}
+  }
+ },
+ "renames": [
+  {"kind": "script", "old": "archimate-svg.py", "new": "archimate-view.py"},
+  {"kind": "script", "old": "archimate-svg-controle.py", "new": "archimate-view.py --check-geometry"},
+  {"kind": "script", "old": "archimate-nesting-toets.py", "new": "archimate-view.py --check-nesting"},
+  {"kind": "script", "old": "archimate-spec-naar-drawio.py", "new": "archimate-view.py --drawio"},
+  {"kind": "script", "old": "archimate-svg-archi-native.py", "new": "archimate-view.py --archi"},
+  {"kind": "script", "old": "omgevingstest.py", "new": "archimate-view.py --doctor"},
+  {"kind": "script", "old": "omgevingstest.sh", "new": "doctor.sh"},
+  {"kind": "script", "old": "archimate-svg-keten.py", "new": "archimate-view.py --chain"},
+  {"kind": "flag", "old": "--plaat", "new": "--view"},
+  {"kind": "flag", "old": "--keten", "new": "--chain"},
+  {"kind": "flag", "old": "--meet", "new": "--measure"},
+  {"kind": "flag", "old": "--breedte", "new": "--png-width"},
+  {"kind": "flag", "old": "--geen-png", "new": "--no-png"},
+  {"kind": "flag", "old": "--legende", "new": "--legend"},
+  {"kind": "flag", "old": "--nesten", "new": "--nest"},
+  {"kind": "flag", "old": "--vastleggen", "new": "--pin-layout"},
+  {"kind": "flag", "old": "--huisregels", "new": "--house-rules"},
+  {"kind": "flag", "old": "--typen", "new": "--types"},
+  {"kind": "flag", "old": "--bibliotheek", "new": "--library"},
+  {"kind": "flag", "old": "--schatting", "new": "--estimate"},
+  {"kind": "flag", "old": "--inbedden", "new": "--embed"},
+  {"kind": "flag", "old": "--check", "new": "--validate"},
+  {"kind": "spec-key", "old": "van", "new": "from", "on": "relationship"},
+  {"kind": "spec-key", "old": "naar", "new": "to", "on": "relationship"},
+  {"kind": "spec-key", "old": "voet", "new": "footer", "on": "spec"},
+  {"kind": "spec-key", "old": "_inleiding", "new": "_intro", "on": "spec"},
+  {"kind": "spec-key", "old": "_leespunten", "new": "_key_points", "on": "spec"},
+  {"kind": "spec-key", "old": "_herkomst", "new": "_provenance", "on": "spec"},
+  {"kind": "spec-key", "old": "_kaal", "new": "_bare", "on": "spec"},
+  {"kind": "spec-key", "old": "_profiel", "new": "_profile", "on": "spec"},
+  {"kind": "spec-key", "old": "_oefening", "new": "_exercise", "on": "spec"},
+  {"kind": "spec-value", "old": "rij", "new": "row"},
+  {"kind": "spec-value", "old": "kolom", "new": "column"},
+  {"kind": "house-rules-path", "old": ".archimate-svg/huisregels.md", "new": ".archimate-kit/house-rules.md"},
+  {"kind": "block", "old": "nesting-regels", "new": "notation-rules"},
+  {"kind": "row-key", "old": "genest", "new": "nested"},
+  {"kind": "row-key", "old": "relatie", "new": "relation"},
+  {"kind": "row-key", "old": "richting", "new": "direction"},
+  {"kind": "row-key", "old": "voorwaarde", "new": "when"},
+  {"kind": "row-key", "old": "waarom", "new": "rationale"},
+  {"kind": "row-value", "old": "bron", "new": "source"},
+  {"kind": "row-value", "old": "doel", "new": "target"},
+  {"kind": "embed-marker", "old": "archimate-svg", "new": "archimate-kit"}
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "_provenance": "Bench spec: a synthetic model in the web shop domain, built to the 'label-dense, no grid' profile, a shape typical of such diagrams. Measure only after the review gate: python3 ../benchmarks/bench.py bench-label-dense.json",
+  "_bare": true,
+  "_profile": "label-dense, no grid: the baseline here lies in relationship labels, not in 2D placement. Target: 20 elements, depth 2, 0 grids, 26 relationships (12 nested / 14 lines), a baseline on the order of 27.",
+  "title": "Personalized recommendations and campaigns",
+  "desc": "The recommendation engine holds two capability shells, customer segmentation and personalized recommendations, each holding the one function that delivers it. Purchase behavior feeds the campaign module, which serves segments by email and push; three parts outside those two components (discount, loyalty, profile enrichment) each draw their own line to the customer or back into the campaign.",
+  "elements": [
+    {
+      "id": "e3",
+      "type": "Application_Component",
+      "label": "Recommendation engine",
+      "children": [
+        {
+          "id": "e2",
+          "type": "Strategy_Capability",
+          "label": "Customer segmentation",
+          "children": [
+            { "id": "e4", "type": "Application_Function", "label": "Analyze purchase behavior" }
+          ]
+        },
+        {
+          "id": "e1",
+          "type": "Strategy_Capability",
+          "label": "Personalized recommendations",
+          "children": [
+            { "id": "e5", "type": "Application_Function", "label": "Generate recommendations" }
+          ]
+        },
+        { "id": "e6", "type": "Application_Service", "label": "Show personalized recommendations" }
+      ]
+    },
+    {
+      "id": "e7",
+      "type": "Strategy_Capability",
+      "label": "Customer engagement",
+      "children": [
+        {
+          "id": "e8",
+          "type": "Application_Component",
+          "label": "Campaign module",
+          "children": [
+            { "id": "e9", "type": "Application_Function", "label": "Compose campaign" },
+            { "id": "e10", "type": "Application_Function", "label": "Send campaign to segment" }
+          ]
+        }
+      ]
+    },
+    { "id": "e11", "type": "Application_Component", "label": "Email platform" },
+    { "id": "e12", "type": "Application_Component", "label": "Push notification service" },
+    { "id": "e13", "type": "Application_Component", "label": "Discount engine" },
+    {
+      "id": "e14",
+      "type": "Application_Component",
+      "label": "Loyalty program",
+      "children": [
+        { "id": "e15", "type": "Application_Function", "label": "Award points on purchase" },
+        { "id": "e16", "type": "Application_Function", "label": "Offer rewards" },
+        { "id": "e17", "type": "Application_Function", "label": "Track customer status" }
+      ]
+    },
+    {
+      "id": "e18",
+      "type": "Application_Component",
+      "label": "Customer profile service",
+      "children": [
+        { "id": "e19", "type": "Application_Function", "label": "Merge preferences and history" }
+      ]
+    },
+    { "id": "e20", "type": "Business_Actor", "label": "Customer" }
+  ],
+  "relations": [
+    { "from": "e3", "to": "e2", "type": "realization" },
+    { "from": "e3", "to": "e1", "type": "realization" },
+    { "from": "e3", "to": "e6", "type": "realization" },
+    { "from": "e8", "to": "e7", "type": "realization" },
+    { "from": "e8", "to": "e9", "type": "assignment" },
+    { "from": "e8", "to": "e10", "type": "assignment" },
+    { "from": "e14", "to": "e15", "type": "assignment" },
+    { "from": "e14", "to": "e16", "type": "assignment" },
+    { "from": "e14", "to": "e17", "type": "assignment" },
+    { "from": "e18", "to": "e19", "type": "assignment" },
+    { "from": "e4", "to": "e9", "type": "flow", "label": ["behavior drives", "campaign choice"] },
+    { "from": "e9", "to": "e10", "type": "triggering" },
+    { "from": "e10", "to": "e11", "type": "flow", "label": ["sending", "by email"] },
+    { "from": "e10", "to": "e12", "type": "flow", "label": ["sending", "by push"] },
+    { "from": "e11", "to": "e20", "type": "flow", "label": ["campaign email", "received"] },
+    { "from": "e12", "to": "e20", "type": "flow", "label": ["push message", "received"] },
+    { "from": "e6", "to": "e17", "type": "flow", "label": ["recommendation used", "to set the status"] },
+    { "from": "e17", "to": "e20", "type": "flow", "label": ["status level", "shown"] },
+    { "from": "e5", "to": "e13", "type": "flow", "label": ["basis for", "discount offer"] },
+    { "from": "e13", "to": "e20", "type": "flow", "label": ["personalized", "discount"] },
+    { "from": "e15", "to": "e16", "type": "triggering" },
+    { "from": "e16", "to": "e20", "type": "flow", "label": ["reward", "available"] },
+    { "from": "e5", "to": "e1", "type": "realization" },
+    { "from": "e4", "to": "e2", "type": "realization" },
+    { "from": "e19", "to": "e4", "type": "access" },
+    { "from": "e19", "to": "e9", "type": "flow", "label": ["profile enriches", "campaign"] }
+  ]
+}

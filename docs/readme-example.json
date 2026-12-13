@@ -1,0 +1,171 @@
+{
+ "_provenance": "The example at the top of the README: a small solution view in a generic domain. Generate with: python3 ../plugins/archimate-kit/skills/view/scripts/archimate-view.py readme-example.json readme-example.svg",
+ "_layout": "Laid out by hand: no bare variant came out landscape (every order of the roots and of the cloud's children, four variants of the serving lines and 240 random relation orders gave 477x501 or 477x511). Cloud platform ⊃ Booking portal and Cloud platform ⊃ Clinic system are tolerated nestings: the serving means hosting. Data storage follows the standard pattern for aligning the application and technology layers, chosen by the owner: the artifact Appointment records realizes the data object Appointment and is assigned to the Database, that is, deployed on it; both are standard nestings. Clinic system's own access (updates) is part of the story, not a layout aid. The owner wants Patient above Cloud platform: the roots form a column, and the Database sits below Booking portal and Clinic system. A 2D grid in the cloud (notation.md §8): pos on its three children and size on the cloud; Patient with pos, centered over the portal, so the serving line runs straight up, right of the cloud's label. Both access lines enter Appointment from above, so they cross the header bands of Database and Appointment records, but only in the empty stretch between label and icon (principle 6). This needs size on four boxes: Appointment records, so its label ends left of both lines; Appointment, so updates lands clear of its icon; Book a free slot and Scheduling service alike, so creates lands clear of the Appointment records label and the two components stay equal. Rejected: Appointment records at its natural width (an access line through its label, or a bent one); Appointment at its natural width (the updates arrowhead just above its icon); Book a free slot at its natural width (creates bent; with Patient centered, the serving line through the cloud's label); and an indented portal instead (a ragged left edge, creates close to the label). No route, no anchor.",
+ "title": "Online appointment booking",
+ "desc": "A patient books an appointment through the booking portal, which uses the scheduling service of the clinic system and creates the appointment; the clinic system updates it. The booking portal and the clinic system run on a cloud platform, whose database holds the appointment records.",
+ "layout": "column",
+ "elements": [
+  {
+   "id": "patient",
+   "type": "Business_Actor",
+   "label": "Patient",
+   "pos": [
+    55,
+    42
+   ],
+   "children": [
+    {
+     "id": "book",
+     "type": "Business_Process",
+     "label": "Book an appointment"
+    }
+   ]
+  },
+  {
+   "id": "cloud",
+   "type": "Technology_Node",
+   "label": "Cloud platform",
+   "size": [
+    523,
+    364
+   ],
+   "children": [
+    {
+     "id": "portal",
+     "type": "Application_Component",
+     "label": "Booking portal",
+     "pos": [
+      39,
+      190
+     ],
+     "children": [
+      {
+       "id": "slot",
+       "type": "Application_Function",
+       "label": "Book a free slot",
+       "size": [
+        200,
+        46
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clinic",
+     "type": "Application_Component",
+     "label": "Clinic system",
+     "pos": [
+      310,
+      190
+     ],
+     "children": [
+      {
+       "id": "sched",
+       "type": "Application_Service",
+       "label": "Scheduling service",
+       "size": [
+        200,
+        46
+       ]
+      }
+     ]
+    },
+    {
+     "id": "db",
+     "type": "Technology_SystemSoftware",
+     "label": "Database",
+     "pos": [
+      39,
+      371
+     ],
+     "children": [
+      {
+       "id": "rec",
+       "type": "Technology_Artifact",
+       "label": "Appointment records",
+       "size": [
+        471,
+        97
+       ],
+       "children": [
+        {
+         "id": "appt",
+         "type": "Application_DataObject",
+         "label": "Appointment",
+         "size": [
+          182,
+          54
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "from": "patient",
+   "to": "book",
+   "type": "assignment"
+  },
+  {
+   "from": "portal",
+   "to": "book",
+   "type": "serving"
+  },
+  {
+   "from": "portal",
+   "to": "slot",
+   "type": "assignment"
+  },
+  {
+   "from": "slot",
+   "to": "appt",
+   "type": "access",
+   "label": "creates"
+  },
+  {
+   "from": "clinic",
+   "to": "sched",
+   "type": "realization"
+  },
+  {
+   "from": "sched",
+   "to": "portal",
+   "type": "serving"
+  },
+  {
+   "from": "cloud",
+   "to": "portal",
+   "type": "serving"
+  },
+  {
+   "from": "cloud",
+   "to": "clinic",
+   "type": "serving"
+  },
+  {
+   "from": "cloud",
+   "to": "db",
+   "type": "composition"
+  },
+  {
+   "from": "db",
+   "to": "rec",
+   "type": "assignment"
+  },
+  {
+   "from": "rec",
+   "to": "appt",
+   "type": "realization"
+  },
+  {
+   "from": "clinic",
+   "to": "appt",
+   "type": "access",
+   "label": "updates"
+  }
+ ]
+}

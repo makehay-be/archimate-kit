@@ -1,0 +1,20 @@
+{
+  "name": "archimate-kit",
+  "description": "Turns an architecture description into an ArchiMate view: your assistant drafts a JSON spec, the kit lays it out as SVG and enforces the notation rules. Requires Python 3.11 or newer (standard library only).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Bart Du Bois"
+  },
+  "homepage": "https://github.com/makehay-be/archimate-kit",
+  "repository": "https://github.com/makehay-be/archimate-kit",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "archimate",
+    "architecture",
+    "diagram",
+    "svg",
+    "plantuml",
+    "drawio",
+    "archi"
+  ]
+}

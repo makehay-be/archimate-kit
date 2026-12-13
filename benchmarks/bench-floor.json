@@ -1,0 +1,86 @@
+{
+  "_provenance": "Bench spec: a synthetic model in the web shop domain, built to the 'floor' profile, a shape typical of such diagrams. Measure only after the review gate: python3 ../benchmarks/bench.py bench-floor.json",
+  "_bare": true,
+  "_profile": "floor: the fixed overhead of the route without a layout loop. Target: 15 elements, depth 3, 1 grid (5 children), 14 relationships (13 nested / 1 line), baseline 0.",
+  "title": "Technical environment of the web shop",
+  "desc": "Deployment overview: one production environment holds five technical nodes, each with the system software or service that runs on it. One association lies outside that tree: the admin console runs on the same web server as customer traffic.",
+  "elements": [
+    {
+      "id": "e1",
+      "type": "Application_Component",
+      "label": "Admin console"
+    },
+    {
+      "id": "e2",
+      "type": "Implementation_Plateau",
+      "label": "Production environment",
+      "children": [
+        {
+          "id": "e3",
+          "type": "Technology_Node",
+          "label": "Application cluster",
+          "children": [
+            {
+              "id": "e4",
+              "type": "Technology_SystemSoftware",
+              "label": "Web server",
+              "children": [
+                { "id": "e5", "type": "Technology_Service", "label": "Request handling" }
+              ]
+            },
+            { "id": "e6", "type": "Technology_SystemSoftware", "label": "Cache layer" },
+            { "id": "e7", "type": "Technology_SystemSoftware", "label": "Message queue" }
+          ]
+        },
+        {
+          "id": "e8",
+          "type": "Technology_Node",
+          "label": "Database environment",
+          "children": [
+            { "id": "e9", "type": "Technology_Service", "label": "Storage service" }
+          ]
+        },
+        {
+          "id": "e10",
+          "type": "Technology_Node",
+          "label": "Payment gateway environment",
+          "children": [
+            { "id": "e11", "type": "Technology_Service", "label": "Payment processing" }
+          ]
+        },
+        {
+          "id": "e12",
+          "type": "Technology_Node",
+          "label": "Monitoring environment",
+          "children": [
+            { "id": "e13", "type": "Technology_Service", "label": "Logging and metrics" }
+          ]
+        },
+        {
+          "id": "e14",
+          "type": "Technology_Node",
+          "label": "CDN environment",
+          "children": [
+            { "id": "e15", "type": "Technology_Service", "label": "Content delivery" }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    { "from": "e2", "to": "e3", "type": "aggregation" },
+    { "from": "e2", "to": "e8", "type": "aggregation" },
+    { "from": "e2", "to": "e10", "type": "aggregation" },
+    { "from": "e2", "to": "e12", "type": "aggregation" },
+    { "from": "e2", "to": "e14", "type": "aggregation" },
+    { "from": "e3", "to": "e4", "type": "composition" },
+    { "from": "e3", "to": "e6", "type": "composition" },
+    { "from": "e3", "to": "e7", "type": "composition" },
+    { "from": "e4", "to": "e5", "type": "realization" },
+    { "from": "e8", "to": "e9", "type": "realization" },
+    { "from": "e10", "to": "e11", "type": "realization" },
+    { "from": "e12", "to": "e13", "type": "realization" },
+    { "from": "e14", "to": "e15", "type": "realization" },
+    { "from": "e1", "to": "e4", "type": "association", "label": ["runs on", "the same web server"] }
+  ]
+}

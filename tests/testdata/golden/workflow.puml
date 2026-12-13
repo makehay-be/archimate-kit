@@ -1,0 +1,59 @@
+@startuml
+!include <archimate/Archimate>
+
+title ArchiMate SVG workflow — gatekeeper, procedure and check chain
+
+' Generated from the diagram spec with --plantuml.
+' Same model, no layout: PlantUML decides the placement here,
+' and every relationship is a line, including the nestings from the SVG route.
+
+Motivation_Driver(driver, "Every diagram repeats the same fixed groundwork")
+Motivation_Goal(goal, "Consistent, checkable views in ArchiMate")
+Motivation_Requirement(req_model, "Model before layout; it stays human work")
+Motivation_Requirement(req_single_source, "One source per rule — never a copy of the reference")
+Business_Object(playbook, "procedure.md — step-by-step plan")
+Business_Object(reference, "notation.md · notation-rules.md — the reference")
+Application_Component(skill, "Skill archimate-kit — gatekeeper")
+Application_Function(f_route, "Route check — SVG or PlantUML")
+Application_Function(f_arg, "Find target document, source, gate position")
+Business_Role(architect, "System Architect")
+Business_Process(p_model, "Draft the model and present it")
+Business_Process(p_gate, "Gate — confirm the model before the diagram")
+Business_Process(p_render, "Lay out, check, and embed the diagram")
+Technology_Artifact(spec, "view.json — diagram specification")
+Application_DataObject(model, "Model — elements, nestings and relations")
+Application_DataObject(layoutdata, "Layout — pos, size, route, anchor")
+Grouping(chain, "Check chain — six steps, and it is a loop")
+Application_Component(gen, "archimate-view.py — check, measure, legend, render")
+Application_Component(check_geometry, "--check-geometry — the geometry checks")
+Application_Component(check_nesting, "--check-nesting — missed nestings")
+Business_Process(inspect, "Visual check — deliberately not a script")
+Technology_Artifact(svg, "view.svg — next to the target document")
+Business_Object(note, "Target document — embed, the hidden layout, legend, provenance, key points")
+
+Rel_Realization(req_model, goal)
+Rel_Realization(req_single_source, goal)
+Rel_Assignment(architect, p_model)
+Rel_Assignment(architect, p_gate)
+Rel_Assignment(architect, p_render)
+Rel_Assignment(skill, f_route)
+Rel_Assignment(skill, f_arg)
+Rel_Aggregation(chain, gen)
+Rel_Aggregation(chain, check_geometry)
+Rel_Aggregation(chain, check_nesting)
+Rel_Aggregation(chain, inspect)
+Rel_Realization(spec, model)
+Rel_Realization(spec, layoutdata)
+Rel_Influence(driver, goal, "calls for")
+Rel_Serving(skill, p_model, "gatekeeper\nat the outset")
+Rel_Triggering(p_model, p_gate, "for review")
+Rel_Triggering(p_gate, p_render, "confirmed")
+Rel_Access(skill, playbook, "reads it fully\nat the outset")
+Rel_Association(playbook, reference, "delegates by topic,\ndoes not duplicate")
+Rel_Access(p_model, model, "produces")
+Rel_Access(p_render, layoutdata, "sets")
+Rel_Serving(chain, p_render, "validates —\nthen sends back\nto step 1")
+Rel_Access(chain, svg, "produces")
+Rel_Access(p_render, note, "embedded")
+
+@enduml

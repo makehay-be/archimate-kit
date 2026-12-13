@@ -1,0 +1,111 @@
+{
+  "_provenance": "Bench spec: a synthetic model in the web shop domain, built to the 'crossing-dense' profile, a shape typical of such diagrams. Measure only after the review gate: python3 ../benchmarks/bench.py bench-crossing-dense.json",
+  "_bare": true,
+  "_profile": "crossing-dense: the largest and busiest profile of the four, with the largest grid. Target: 23 elements, depth 2, 1 grid (7 children), 29 relationships (15 nested / 14 lines), a baseline on the order of 39, with a noticeable share of crossings.",
+  "title": "Inventory, shipping and returns",
+  "desc": "The inventory system is the hub where seven parts meet: stock level, reservation status, synchronization, reserving and releasing stock, reordering and lead time. The lines from checkout, shipping, the warehouse and returns all run through or past it, which at this scale leads to crossings.",
+  "elements": [
+    {
+      "id": "e1",
+      "type": "Application_Component",
+      "label": "Checkout module",
+      "children": [
+        { "id": "e2", "type": "Application_Function", "label": "Choose payment method" },
+        { "id": "e3", "type": "Application_Function", "label": "Confirm order" }
+      ]
+    },
+    {
+      "id": "e4",
+      "type": "Application_Component",
+      "label": "Inventory system",
+      "children": [
+        { "id": "e5", "type": "Application_DataObject", "label": "Stock level" },
+        { "id": "e6", "type": "Application_DataObject", "label": "Reservation status" },
+        {
+          "id": "e7",
+          "type": "Strategy_Capability",
+          "label": "Real-time stock visibility",
+          "children": [
+            { "id": "e8", "type": "Application_Function", "label": "Synchronize stock" }
+          ]
+        },
+        { "id": "e9", "type": "Application_Function", "label": "Reserve stock" },
+        { "id": "e10", "type": "Application_Function", "label": "Release stock" },
+        {
+          "id": "e11",
+          "type": "Strategy_Capability",
+          "label": "Automated reordering",
+          "children": [
+            { "id": "e12", "type": "Application_Function", "label": "Trigger reorder" }
+          ]
+        },
+        { "id": "e13", "type": "Application_Function", "label": "Calculate lead time" }
+      ]
+    },
+    { "id": "e14", "type": "Application_Function", "label": "Generate shipping label" },
+    { "id": "e15", "type": "Business_Role", "label": "Warehouse worker" },
+    {
+      "id": "e16",
+      "type": "Strategy_Capability",
+      "label": "Reliable delivery",
+      "children": [
+        {
+          "id": "e17",
+          "type": "Application_Component",
+          "label": "Shipping module",
+          "children": [
+            { "id": "e18", "type": "Application_Function", "label": "Schedule shipment" }
+          ]
+        }
+      ]
+    },
+    { "id": "e19", "type": "Motivation_Constraint", "label": "Delivery within 48 hours" },
+    {
+      "id": "e20",
+      "type": "Strategy_Capability",
+      "label": "Smooth returns handling",
+      "children": [
+        {
+          "id": "e21",
+          "type": "Application_Component",
+          "label": "Returns portal",
+          "children": [
+            { "id": "e22", "type": "Application_Function", "label": "Register return" }
+          ]
+        }
+      ]
+    },
+    { "id": "e23", "type": "Application_Service", "label": "Look up shipping status" }
+  ],
+  "relations": [
+    { "from": "e1", "to": "e2", "type": "assignment" },
+    { "from": "e1", "to": "e3", "type": "assignment" },
+    { "from": "e4", "to": "e5", "type": "composition" },
+    { "from": "e4", "to": "e6", "type": "composition" },
+    { "from": "e4", "to": "e7", "type": "realization" },
+    { "from": "e8", "to": "e7", "type": "realization" },
+    { "from": "e4", "to": "e9", "type": "assignment" },
+    { "from": "e4", "to": "e10", "type": "assignment" },
+    { "from": "e4", "to": "e11", "type": "realization" },
+    { "from": "e12", "to": "e11", "type": "realization" },
+    { "from": "e4", "to": "e13", "type": "assignment" },
+    { "from": "e17", "to": "e16", "type": "realization" },
+    { "from": "e17", "to": "e18", "type": "assignment" },
+    { "from": "e21", "to": "e20", "type": "realization" },
+    { "from": "e21", "to": "e22", "type": "assignment" },
+    { "from": "e2", "to": "e9", "type": "flow", "label": ["payment method", "confirmed"] },
+    { "from": "e3", "to": "e9", "type": "triggering" },
+    { "from": "e9", "to": "e6", "type": "access" },
+    { "from": "e9", "to": "e5", "type": "access" },
+    { "from": "e10", "to": "e6", "type": "access" },
+    { "from": "e8", "to": "e5", "type": "access" },
+    { "from": "e12", "to": "e5", "type": "access" },
+    { "from": "e9", "to": "e14", "type": "flow", "label": ["reservation", "triggers label"] },
+    { "from": "e14", "to": "e18", "type": "flow", "label": ["label ready", "for scheduling"] },
+    { "from": "e18", "to": "e13", "type": "flow", "label": ["schedule", "uses lead time"] },
+    { "from": "e13", "to": "e19", "type": "realization" },
+    { "from": "e18", "to": "e23", "type": "flow", "label": ["schedule", "updates status"] },
+    { "from": "e23", "to": "e15", "type": "serving" },
+    { "from": "e22", "to": "e10", "type": "flow", "label": ["return", "releases stock"] }
+  ]
+}

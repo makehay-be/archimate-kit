@@ -1,0 +1,51 @@
+@startuml
+!include <archimate/Archimate>
+
+title Modeling chain — how an ArchiMate view becomes an SVG
+
+' Generated from the diagram spec with --plantuml.
+' Same model, no layout: PlantUML decides the placement here,
+' and every relationship is a line, including the nestings from the SVG route.
+
+Motivation_Driver(driver, "PlantUML's layout engine produces crossings and detours")
+Motivation_Goal(goal, "Full layout control over ArchiMate views")
+Motivation_Requirement(req, "Notation rules enforced mechanically")
+Technology_Artifact(spec, "<view>.json — diagram specification")
+Application_DataObject(model, "Model — elements, nestings and relations")
+Application_DataObject(layoutdata, "Layout — pos, size, route, anchor")
+Technology_Node(node, "Workstation — Python 3, stdlib only")
+Application_Component(gen, "archimate-view.py")
+Application_Function(validate, "Validate — notation rules")
+Application_DataObject(nesting_table, "Nesting table — the type pairs")
+Application_Function(lay_out, "Lay out — measure and place, nesting-aware")
+Application_Function(render, "Draw — shapes, icons, and line ends")
+Application_DataObject(notation_tables, "Notation tables — shapes and icons")
+Application_Service(diagram, "A generated solution diagram")
+Business_Object(house_rules, "House rules — the team's own rules")
+Technology_Artifact(svg, "view.svg (next to the target document)")
+Business_Role(architect, "System Architect")
+Business_Process(modeling, "Model your architecture")
+
+Rel_Influence(driver, goal, "calls for")
+Rel_Realization(req, goal)
+Rel_Assignment(architect, modeling)
+Rel_Realization(spec, model)
+Rel_Realization(spec, layoutdata)
+Rel_Serving(node, gen, "hosting")
+Rel_Assignment(gen, validate)
+Rel_Assignment(gen, lay_out)
+Rel_Assignment(gen, render)
+Rel_Realization(gen, diagram)
+Rel_Composition(gen, nesting_table)
+Rel_Composition(gen, notation_tables)
+Rel_Realization(validate, req, "enforcing")
+Rel_Access(modeling, spec, "authors and\nmaintains")
+Rel_Access(validate, model, "checks")
+Rel_Access(validate, nesting_table, "checks using")
+Rel_Access(lay_out, layoutdata, "reads\npos/route")
+Rel_Access(render, notation_tables, "reads")
+Rel_Access(render, svg, "produces")
+Rel_Association(nesting_table, house_rules, "is extended by\nthe rows in")
+Rel_Serving(diagram, modeling, "readable\ndiagram")
+
+@enduml

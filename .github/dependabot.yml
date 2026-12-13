@@ -1,0 +1,12 @@
+# The plugin uses only the Python standard library, so the only dependencies to
+# keep current are the GitHub Actions in the workflows. Tools installed with npm
+# inside a workflow step are pinned there by hand; Dependabot doesn't see them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

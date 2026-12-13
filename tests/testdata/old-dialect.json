@@ -1,0 +1,182 @@
+{
+  "_herkomst": "Kaal oefenvoorbeeld: een model zónder layout, en bewust zónder .svg ernaast. De twee andere voorbeelden zijn afgewerkte platen en tonen hoe het resultaat eruitziet; dit is het vertrekpunt. Gebruik het om de route zelf te doorlopen — de poort tussen model en layout valt hier wél, want er is nog niets geplaatst. Genereer pas ná de poort met: python3 ../../scripts/archimate-svg.py bestelproces.json bestelproces.svg",
+  "_oefening": "Laat de plaat die je hier maakt niet in de repo achter. Zodra er een bestelproces.svg naast deze spec staat, is de oefening voor de volgende lezer verbruikt: een agent leest die plaat en bevestigt haar in plaats van de layout zelf te leggen — meetbaar in tijd en kost. De .gitignore in deze map houdt dat tegen.",
+  "_kaal": true,
+  "_inleiding": "Een oude spec met elke sleutel uit 0.x.",
+  "_leespunten": ["De klant start het proces.", "De webwinkel reserveert voorraad."],
+  "voet": "oude spec, enkel als fixture",
+  "layout": "kolom",
+  "title": "Bestelling in een webwinkel",
+  "desc": "Een klant plaatst een bestelling; de webwinkel reserveert voorraad en laat de betaling verwerken door een externe betaalprovider. Bewust generiek en klein gehouden: genoeg lagen en nestingen om de modelleerregels te oefenen, weinig genoeg om in één keer te overzien.",
+  "elements": [
+    {
+      "id": "doel",
+      "type": "Motivation_Goal",
+      "label": "Bestellingen afhandelen zonder handmatige tussenkomst",
+      "layout": "rij",
+      "children": [
+        {
+          "id": "eis",
+          "type": "Motivation_Requirement",
+          "label": "Voorraad gereserveerd vóór de betaling start"
+        }
+      ]
+    },
+    {
+      "id": "klant",
+      "type": "Business_Actor",
+      "label": "Klant"
+    },
+    {
+      "id": "verkoop",
+      "type": "Business_Role",
+      "label": "Verkoop",
+      "children": [
+        {
+          "id": "bestelproces",
+          "type": "Business_Process",
+          "label": "Bestelling afhandelen"
+        }
+      ]
+    },
+    {
+      "id": "webshop",
+      "type": "Application_Component",
+      "label": "Webwinkel",
+      "children": [
+        {
+          "id": "winkelmand",
+          "type": "Application_Function",
+          "label": "Winkelmand beheren"
+        },
+        {
+          "id": "bestelling",
+          "type": "Application_DataObject",
+          "label": "Bestelling"
+        }
+      ]
+    },
+    {
+      "id": "voorraadapp",
+      "type": "Application_Component",
+      "label": "Voorraadbeheer",
+      "children": [
+        {
+          "id": "reserveren",
+          "type": "Application_Function",
+          "label": "Voorraad reserveren"
+        },
+        {
+          "id": "voorraadsvc",
+          "type": "Application_Service",
+          "label": "Reservering"
+        }
+      ]
+    },
+    {
+      "id": "psp",
+      "type": "Application_Component",
+      "label": "Betaalprovider",
+      "children": [
+        {
+          "id": "betaalsvc",
+          "type": "Application_Service",
+          "label": "Betaling verwerken"
+        }
+      ]
+    },
+    {
+      "id": "cluster",
+      "type": "Technology_Node",
+      "label": "Applicatiecluster",
+      "children": [
+        {
+          "id": "db",
+          "type": "Technology_SystemSoftware",
+          "label": "Relationele database"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "van": "eis",
+      "naar": "doel",
+      "type": "realization"
+    },
+    {
+      "van": "klant",
+      "naar": "bestelproces",
+      "type": "triggering",
+      "label": "plaatst bestelling"
+    },
+    {
+      "van": "verkoop",
+      "naar": "bestelproces",
+      "type": "assignment"
+    },
+    {
+      "van": "webshop",
+      "naar": "doel",
+      "type": "realization"
+    },
+    {
+      "van": "webshop",
+      "naar": "winkelmand",
+      "type": "assignment"
+    },
+    {
+      "van": "webshop",
+      "naar": "bestelling",
+      "type": "composition"
+    },
+    {
+      "van": "webshop",
+      "naar": "bestelproces",
+      "type": "serving",
+      "label": "ondersteunt"
+    },
+    {
+      "van": "voorraadapp",
+      "naar": "reserveren",
+      "type": "assignment"
+    },
+    {
+      "van": "voorraadapp",
+      "naar": "voorraadsvc",
+      "type": "realization"
+    },
+    {
+      "van": "psp",
+      "naar": "betaalsvc",
+      "type": "realization"
+    },
+    {
+      "van": "voorraadsvc",
+      "naar": "webshop",
+      "type": "serving"
+    },
+    {
+      "van": "betaalsvc",
+      "naar": "webshop",
+      "type": "serving"
+    },
+    {
+      "van": "reserveren",
+      "naar": "eis",
+      "type": "realization",
+      "label": "dwingt af"
+    },
+    {
+      "van": "cluster",
+      "naar": "db",
+      "type": "composition"
+    },
+    {
+      "van": "bestelling",
+      "naar": "db",
+      "type": "association",
+      "label": "opgeslagen in"
+    }
+  ]
+}

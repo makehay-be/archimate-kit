@@ -1,0 +1,309 @@
+{
+  "_provenance": "Solution diagram of the ArchiMate SVG workflow itself: how a view is driven and guarded. Generate with: python3 ../../scripts/archimate-view.py workflow.json workflow.svg",
+  "_layout": "Three horizontal bands, with the architect role as the pivot. The skill sits on the left on the band of p_model (the only moment it steps in) and the check chain on the left on the band of p_render; the spec sits on the right, with a gap of 84 on 'spec' so that 'model' falls on p_model's band and 'layoutdata' on that of p_render — that makes the two accesses horizontal by themselves (principle 3) and shows visually that model and layout are written at different moments. The architect has gap 45 instead of the default 15: at 15, the vertical triggering was shorter than its own 16px label area (principle 4, measured with --measure). The governance band (playbook -> reference) sits above the skill so that 'reads it fully at the outset' is a short vertical; the motivation sits at the top right, outside the bands, because it is not a step in the chain. 'svg' is at y 648 and not lower: the chain->svg line leaves the Grouping at the middle of the y-overlap, and at 690 that fell exactly at the height of 'Visual check' — the diagram then read as 'the eye writes the svg'. At 648 the starting point falls in the space between the nesting check and the eye, so the line seems to come from the chain as a whole. No mechanical check showed that; only the rendered diagram did. For the same reason, the label of p_render->note was cut down to a single word: with two lines, the label area (29px) covered almost the whole vertical arrow of 42px. Measured: 1165x801, 11/11 straight lines, zero crossings, zero line-through-box, zero overlapping boxes, zero child in the header band, zero child outside its parent, zero label covering its arrow, zero missed nestings, zero route overrides, and not a single arrow with less than 20px margin.",
+  "title": "ArchiMate SVG workflow — gatekeeper, procedure and check chain",
+  "desc": "How an ArchiMate view comes about and is guarded: the skill resolves the arguments and keeps to the SVG route unless text is asked for; the System Architect drafts the model and lays out the diagram, with the review gate after the diagram by default, or, as drawn here, before it when the user asks to see the model first; the check chain of three scripts plus one deliberately human visual check validates the diagram; the spec keeps model and layout apart, and the result lands as an SVG with explanation in the target document. The procedure carries the steps and delegates the notation rules to the reference instead of repeating them.",
+  "elements": [
+    {
+      "id": "driver",
+      "type": "Motivation_Driver",
+      "pos": [
+        620,
+        42
+      ],
+      "label": "Every diagram repeats the same fixed groundwork"
+    },
+    {
+      "id": "goal",
+      "type": "Motivation_Goal",
+      "pos": [
+        920,
+        42
+      ],
+      "label": "Consistent, checkable views in ArchiMate",
+      "children": [
+        {
+          "id": "req_model",
+          "type": "Motivation_Requirement",
+          "label": "Model before layout; it stays human work"
+        },
+        {
+          "id": "req_single_source",
+          "type": "Motivation_Requirement",
+          "label": "One source per rule — never a copy of the reference"
+        }
+      ]
+    },
+    {
+      "id": "playbook",
+      "type": "Business_Object",
+      "pos": [
+        30,
+        120
+      ],
+      "label": "procedure.md — step-by-step plan"
+    },
+    {
+      "id": "reference",
+      "type": "Business_Object",
+      "pos": [
+        390,
+        113
+      ],
+      "label": "notation.md · notation-rules.md — the reference"
+    },
+    {
+      "id": "skill",
+      "type": "Application_Component",
+      "pos": [
+        26,
+        225
+      ],
+      "label": "Skill archimate-kit — gatekeeper",
+      "children": [
+        {
+          "id": "f_route",
+          "type": "Application_Function",
+          "label": "Route check — SVG or PlantUML"
+        },
+        {
+          "id": "f_arg",
+          "type": "Application_Function",
+          "label": "Find target document, source, gate position"
+        }
+      ]
+    },
+    {
+      "id": "architect",
+      "type": "Business_Role",
+      "pos": [
+        400,
+        245
+      ],
+      "gap": 45,
+      "label": "System Architect",
+      "children": [
+        {
+          "id": "p_model",
+          "type": "Business_Process",
+          "label": "Draft the model and present it"
+        },
+        {
+          "id": "p_gate",
+          "type": "Business_Process",
+          "label": "Gate — confirm the model before the diagram"
+        },
+        {
+          "id": "p_render",
+          "type": "Business_Process",
+          "label": "Lay out, check, and embed the diagram"
+        }
+      ]
+    },
+    {
+      "id": "spec",
+      "type": "Technology_Artifact",
+      "pos": [
+        700,
+        240
+      ],
+      "gap": 84,
+      "label": "view.json — diagram specification",
+      "children": [
+        {
+          "id": "model",
+          "type": "Application_DataObject",
+          "label": "Model — elements, nestings and relations"
+        },
+        {
+          "id": "layoutdata",
+          "type": "Application_DataObject",
+          "label": "Layout — pos, size, route, anchor"
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "type": "Grouping",
+      "pos": [
+        26,
+        415
+      ],
+      "gap": 30,
+      "label": "Check chain — six steps, and it is a loop",
+      "children": [
+        {
+          "id": "gen",
+          "type": "Application_Component",
+          "label": "archimate-view.py — check, measure, legend, render"
+        },
+        {
+          "id": "check_geometry",
+          "type": "Application_Component",
+          "label": "--check-geometry — the geometry checks"
+        },
+        {
+          "id": "check_nesting",
+          "type": "Application_Component",
+          "label": "--check-nesting — missed nestings"
+        },
+        {
+          "id": "inspect",
+          "type": "Business_Process",
+          "label": "Visual check — deliberately not a script"
+        }
+      ]
+    },
+    {
+      "id": "svg",
+      "type": "Technology_Artifact",
+      "pos": [
+        400,
+        648
+      ],
+      "label": "view.svg — next to the target document"
+    },
+    {
+      "id": "note",
+      "type": "Business_Object",
+      "pos": [
+        410,
+        545
+      ],
+      "label": "Target document — embed, the hidden layout, legend, provenance, key points"
+    }
+  ],
+  "relations": [
+    {
+      "from": "req_model",
+      "to": "goal",
+      "type": "realization"
+    },
+    {
+      "from": "req_single_source",
+      "to": "goal",
+      "type": "realization"
+    },
+    {
+      "from": "architect",
+      "to": "p_model",
+      "type": "assignment"
+    },
+    {
+      "from": "architect",
+      "to": "p_gate",
+      "type": "assignment"
+    },
+    {
+      "from": "architect",
+      "to": "p_render",
+      "type": "assignment"
+    },
+    {
+      "from": "skill",
+      "to": "f_route",
+      "type": "assignment"
+    },
+    {
+      "from": "skill",
+      "to": "f_arg",
+      "type": "assignment"
+    },
+    {
+      "from": "chain",
+      "to": "gen",
+      "type": "aggregation"
+    },
+    {
+      "from": "chain",
+      "to": "check_geometry",
+      "type": "aggregation"
+    },
+    {
+      "from": "chain",
+      "to": "check_nesting",
+      "type": "aggregation"
+    },
+    {
+      "from": "chain",
+      "to": "inspect",
+      "type": "aggregation"
+    },
+    {
+      "from": "spec",
+      "to": "model",
+      "type": "realization"
+    },
+    {
+      "from": "spec",
+      "to": "layoutdata",
+      "type": "realization"
+    },
+    {
+      "from": "driver",
+      "to": "goal",
+      "type": "influence",
+      "label": "calls for"
+    },
+    {
+      "from": "skill",
+      "to": "p_model",
+      "type": "serving",
+      "label": ["gatekeeper", "at the outset"]
+    },
+    {
+      "from": "p_model",
+      "to": "p_gate",
+      "type": "triggering",
+      "label": "for review"
+    },
+    {
+      "from": "p_gate",
+      "to": "p_render",
+      "type": "triggering",
+      "label": "confirmed"
+    },
+    {
+      "from": "skill",
+      "to": "playbook",
+      "type": "access",
+      "label": ["reads it fully", "at the outset"]
+    },
+    {
+      "from": "playbook",
+      "to": "reference",
+      "type": "association",
+      "label": ["delegates by topic,", "does not duplicate"]
+    },
+    {
+      "from": "p_model",
+      "to": "model",
+      "type": "access",
+      "label": "produces"
+    },
+    {
+      "from": "p_render",
+      "to": "layoutdata",
+      "type": "access",
+      "label": "sets"
+    },
+    {
+      "from": "chain",
+      "to": "p_render",
+      "type": "serving",
+      "label": ["validates —", "then sends back", "to step 1"]
+    },
+    {
+      "from": "chain",
+      "to": "svg",
+      "type": "access",
+      "label": "produces"
+    },
+    {
+      "from": "p_render",
+      "to": "note",
+      "type": "access",
+      "label": "embedded"
+    }
+  ]
+}

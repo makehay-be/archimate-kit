@@ -1,0 +1,42 @@
+@startuml
+!include <archimate/Archimate>
+
+title Order in a web shop
+
+' Generated from the diagram spec with --plantuml.
+' Same model, no layout: PlantUML decides the placement here,
+' and every relationship is a line, including the nestings from the SVG route.
+
+Motivation_Goal(goal, "Handle customer orders without manual intervention")
+Motivation_Requirement(req, "Stock gets reserved before the payment starts")
+Business_Actor(customer, "Customer")
+Business_Role(sales, "Sales")
+Business_Process(process_order, "Process the web order")
+Application_Component(webshop, "Web shop")
+Application_Function(manage_baskets, "Manage the baskets")
+Application_DataObject(order, "Order")
+Application_Component(stock_app, "Inventory management")
+Application_Function(reserve, "Reserve stock items")
+Application_Service(reservation, "Reservation")
+Application_Component(psp, "Payment provider")
+Application_Service(payment, "Payment processing")
+Technology_Node(cluster, "Application cluster")
+Technology_SystemSoftware(db, "Relational DB engine")
+
+Rel_Realization(req, goal)
+Rel_Triggering(customer, process_order, "places a web order")
+Rel_Assignment(sales, process_order)
+Rel_Realization(webshop, goal)
+Rel_Assignment(webshop, manage_baskets)
+Rel_Composition(webshop, order)
+Rel_Serving(webshop, process_order, "facilitates")
+Rel_Assignment(stock_app, reserve)
+Rel_Realization(stock_app, reservation)
+Rel_Realization(psp, payment)
+Rel_Serving(reservation, webshop)
+Rel_Serving(payment, webshop)
+Rel_Realization(reserve, req, "enforcing")
+Rel_Composition(cluster, db)
+Rel_Association(order, db, "is written to")
+
+@enduml

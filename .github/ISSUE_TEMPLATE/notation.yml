@@ -1,0 +1,45 @@
+name: New element type or notation rule
+description: Support an ArchiMate element or relationship type, or add or change a modeling rule.
+title: "[Notation]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The plugin follows the ArchiMate 3.2 specification and enforces a small set of modeling rules on top of it. Use this form to propose a type it doesn't support yet, a change to how a type is drawn, or a new or changed rule.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change is this?
+      options:
+        - An element type the plugin doesn't support yet
+        - A relationship type the plugin doesn't support yet
+        - A change to how an existing type is drawn
+        - A new or changed modeling rule
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What do you propose?
+      description: Name the type or describe the rule, and say what the plugin should do differently.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where does it come from?
+      description: |
+        For a type or its look, point to the section of the ArchiMate specification.
+        For a rule, explain why it makes views easier to read or more correct. A rule the plugin enforces applies to every user, so tell us why it should hold in general, not just for your team.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A small spec or a sketch that shows the case. Replace confidential names with neutral ones.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?

@@ -1,0 +1,304 @@
+{
+ "_layout": "",
+ "title": "Complaints and deliveries",
+ "desc": "From complaint to shipping confirmation, as it goes today",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "employee",
+   "type": "Business_Actor",
+   "label": "Customer service rep"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM",
+   "children": [
+    {
+     "id": "rec",
+     "type": "Application_Function",
+     "label": "Manage record"
+    },
+    {
+     "id": "hist",
+     "type": "Application_Function",
+     "label": "Update history"
+    },
+    {
+     "id": "record",
+     "type": "Application_DataObject",
+     "label": "Customer record"
+    },
+    {
+     "id": "history",
+     "type": "Application_DataObject",
+     "label": "Interaction history"
+    }
+   ]
+  },
+  {
+   "id": "fb",
+   "type": "Business_Process",
+   "label": "Process feedback"
+  },
+  {
+   "id": "contract",
+   "type": "Motivation_Requirement",
+   "label": "Response time from service contract"
+  },
+  {
+   "id": "notif",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "dispatch",
+     "type": "Application_Function",
+     "label": "Send notification"
+    }
+   ]
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return_record",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    },
+    {
+     "id": "fast",
+     "type": "Strategy_Capability",
+     "label": "Fast delivery",
+     "children": [
+      {
+       "id": "planning",
+       "type": "Application_Function",
+       "label": "Plan deliveries"
+      }
+     ]
+    },
+    {
+     "id": "correct",
+     "type": "Strategy_Capability",
+     "label": "Correct invoicing",
+     "children": [
+      {
+       "id": "invoices",
+       "type": "Application_Function",
+       "label": "Prepare invoices"
+      }
+     ]
+    },
+    {
+     "id": "transparent",
+     "type": "Strategy_Capability",
+     "label": "Transparent tracking",
+     "children": [
+      {
+       "id": "track",
+       "type": "Application_Function",
+       "label": "Track shipments"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shipping_partner",
+   "type": "Application_Component",
+   "label": "Shipping partner link"
+  }
+ ],
+ "relations": [
+  {
+   "from": "customer",
+   "to": "employee",
+   "type": "triggering",
+   "label": "calls/emails"
+  },
+  {
+   "from": "employee",
+   "to": "rec",
+   "type": "assignment"
+  },
+  {
+   "from": "crm",
+   "to": "rec",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "hist",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "record",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "history",
+   "type": "composition"
+  },
+  {
+   "from": "rec",
+   "to": "record",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "rec",
+   "to": "hist",
+   "type": "triggering"
+  },
+  {
+   "from": "hist",
+   "to": "history",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "rec",
+   "to": "fb",
+   "type": "triggering"
+  },
+  {
+   "from": "fb",
+   "to": "dispatch",
+   "type": "triggering"
+  },
+  {
+   "from": "notif",
+   "to": "dispatch",
+   "type": "composition"
+  },
+  {
+   "from": "contract",
+   "to": "dispatch",
+   "type": "influence",
+   "label": "response time"
+  },
+  {
+   "from": "dispatch",
+   "to": "planning",
+   "type": "triggering"
+  },
+  {
+   "from": "order_management",
+   "to": "planning",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "track",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "invoices",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "order",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "return_record",
+   "type": "composition"
+  },
+  {
+   "from": "planning",
+   "to": "order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "planning",
+   "to": "shipping_status",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "planning",
+   "to": "track",
+   "type": "triggering"
+  },
+  {
+   "from": "track",
+   "to": "return_record",
+   "type": "access",
+   "label": "keeps"
+  },
+  {
+   "from": "track",
+   "to": "invoices",
+   "type": "triggering"
+  },
+  {
+   "from": "track",
+   "to": "shipping_partner",
+   "type": "triggering"
+  },
+  {
+   "from": "shipping_partner",
+   "to": "customer",
+   "type": "serving",
+   "label": "shipping confirmation"
+  },
+  {
+   "from": "planning",
+   "to": "fast",
+   "type": "realization"
+  },
+  {
+   "from": "invoices",
+   "to": "correct",
+   "type": "realization"
+  },
+  {
+   "from": "track",
+   "to": "transparent",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "fast",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "correct",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "transparent",
+   "type": "realization"
+  }
+ ]
+}

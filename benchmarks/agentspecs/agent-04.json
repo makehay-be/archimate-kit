@@ -1,0 +1,275 @@
+{
+ "_layout": "",
+ "title": "Complaints and deliveries: current flow",
+ "desc": "From complaint to message, from message to delivery, and out",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "css",
+   "type": "Business_Role",
+   "label": "Customer service agent"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM system",
+   "children": [
+    {
+     "id": "rec",
+     "type": "Application_Function",
+     "label": "Manage record"
+    },
+    {
+     "id": "hist",
+     "type": "Application_DataObject",
+     "label": "Interaction history"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "type": "Application_Service",
+   "label": "Process feedback"
+  },
+  {
+   "id": "notif",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "send",
+     "type": "Application_Function",
+     "label": "Send messages"
+    }
+   ]
+  },
+  {
+   "id": "contract",
+   "type": "Business_Contract",
+   "label": "Service contract"
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    }
+   ]
+  },
+  {
+   "id": "cap_fast",
+   "type": "Strategy_Capability",
+   "label": "Fast delivery",
+   "children": [
+    {
+     "id": "plan",
+     "type": "Application_Function",
+     "label": "Plan delivery"
+    }
+   ]
+  },
+  {
+   "id": "cap_inv",
+   "type": "Strategy_Capability",
+   "label": "Correct invoicing",
+   "children": [
+    {
+     "id": "inv",
+     "type": "Application_Function",
+     "label": "Prepare billing"
+    }
+   ]
+  },
+  {
+   "id": "cap_track",
+   "type": "Strategy_Capability",
+   "label": "Transparent tracking",
+   "children": [
+    {
+     "id": "trk",
+     "type": "Application_Function",
+     "label": "Track shipment"
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "type": "Application_Component",
+   "label": "Shipping partner link"
+  }
+ ],
+ "relations": [
+  {
+   "from": "customer",
+   "to": "css",
+   "type": "triggering",
+   "label": "complaint"
+  },
+  {
+   "from": "crm",
+   "to": "rec",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "crm",
+   "to": "hist",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "css",
+   "to": "rec",
+   "type": "assignment"
+  },
+  {
+   "from": "rec",
+   "to": "hist",
+   "type": "triggering",
+   "label": "update"
+  },
+  {
+   "from": "rec",
+   "to": "feedback",
+   "type": "triggering"
+  },
+  {
+   "from": "notif",
+   "to": "send",
+   "type": "assignment",
+   "nest": true
+  },
+  {
+   "from": "feedback",
+   "to": "send",
+   "type": "triggering",
+   "label": "notification"
+  },
+  {
+   "from": "contract",
+   "to": "send",
+   "type": "association",
+   "label": "response time"
+  },
+  {
+   "from": "order_management",
+   "to": "order",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "order_management",
+   "to": "return",
+   "type": "composition",
+   "nest": true
+  },
+  {
+   "from": "send",
+   "to": "order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "send",
+   "to": "plan",
+   "type": "triggering"
+  },
+  {
+   "from": "order_management",
+   "to": "plan",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "inv",
+   "type": "assignment"
+  },
+  {
+   "from": "order_management",
+   "to": "trk",
+   "type": "assignment"
+  },
+  {
+   "from": "plan",
+   "to": "cap_fast",
+   "type": "realization",
+   "nest": true
+  },
+  {
+   "from": "inv",
+   "to": "cap_inv",
+   "type": "realization",
+   "nest": true
+  },
+  {
+   "from": "trk",
+   "to": "cap_track",
+   "type": "realization",
+   "nest": true
+  },
+  {
+   "from": "plan",
+   "to": "order",
+   "type": "access",
+   "label": "reads"
+  },
+  {
+   "from": "plan",
+   "to": "shipping_status",
+   "type": "access",
+   "label": "updates"
+  },
+  {
+   "from": "plan",
+   "to": "trk",
+   "type": "triggering"
+  },
+  {
+   "from": "trk",
+   "to": "return",
+   "type": "access",
+   "label": "keeps"
+  },
+  {
+   "from": "trk",
+   "to": "inv",
+   "type": "triggering"
+  },
+  {
+   "from": "trk",
+   "to": "integration",
+   "type": "flow",
+   "label": "tracked shipment"
+  },
+  {
+   "from": "integration",
+   "to": "customer",
+   "type": "triggering",
+   "label": "shipping confirmation"
+  }
+ ]
+}

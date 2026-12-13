@@ -1,0 +1,322 @@
+{
+ "_layout": "",
+ "title": "Complaints and deliveries: current flow",
+ "desc": "Shows how a complaint leads, via CRM, feedback, notification and order management, to delivery and shipping confirmation; worked out from the source text.",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "contract",
+   "type": "Business_Contract",
+   "label": "Service contract"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM",
+   "children": [
+    {
+     "id": "rec_mgmt",
+     "type": "Application_Function",
+     "label": "Manage record"
+    },
+    {
+     "id": "hist_upd",
+     "type": "Application_Function",
+     "label": "Update interaction history"
+    },
+    {
+     "id": "customer_record",
+     "type": "Application_DataObject",
+     "label": "Customer record"
+    },
+    {
+     "id": "history",
+     "type": "Application_DataObject",
+     "label": "Interaction history"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "type": "Application_Component",
+   "label": "Feedback processing",
+   "children": [
+    {
+     "id": "fb_process",
+     "type": "Application_Function",
+     "label": "Process feedback"
+    }
+   ]
+  },
+  {
+   "id": "notification",
+   "type": "Application_Component",
+   "label": "Notification service",
+   "children": [
+    {
+     "id": "notif_send",
+     "type": "Application_Function",
+     "label": "Send notification"
+    }
+   ]
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return_record",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    },
+    {
+     "id": "fast",
+     "type": "Strategy_Capability",
+     "label": "Fast delivery",
+     "children": [
+      {
+       "id": "deliveryplanning",
+       "type": "Application_Function",
+       "label": "Delivery planning"
+      }
+     ]
+    },
+    {
+     "id": "inv_cap",
+     "type": "Strategy_Capability",
+     "label": "Correct invoicing",
+     "children": [
+      {
+       "id": "invoicing",
+       "type": "Application_Function",
+       "label": "Invoicing"
+      }
+     ]
+    },
+    {
+     "id": "track_cap",
+     "type": "Strategy_Capability",
+     "label": "Transparent tracking",
+     "children": [
+      {
+       "id": "tracking",
+       "type": "Application_Function",
+       "label": "Tracking"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shipping_integration",
+   "type": "Application_Component",
+   "label": "Shipping partner link",
+   "children": [
+    {
+     "id": "send_confirmation",
+     "type": "Application_Function",
+     "label": "Send out shipping confirmation"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "from": "crm",
+   "to": "rec_mgmt",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "hist_upd",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "customer_record",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "history",
+   "type": "composition"
+  },
+  {
+   "from": "feedback",
+   "to": "fb_process",
+   "type": "composition"
+  },
+  {
+   "from": "notification",
+   "to": "notif_send",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "deliveryplanning",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "invoicing",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "tracking",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "order",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "return_record",
+   "type": "composition"
+  },
+  {
+   "from": "shipping_integration",
+   "to": "send_confirmation",
+   "type": "composition"
+  },
+  {
+   "from": "customer",
+   "to": "rec_mgmt",
+   "type": "triggering",
+   "label": "report complaint"
+  },
+  {
+   "from": "rec_mgmt",
+   "to": "customer_record",
+   "type": "access"
+  },
+  {
+   "from": "rec_mgmt",
+   "to": "hist_upd",
+   "type": "triggering"
+  },
+  {
+   "from": "hist_upd",
+   "to": "history",
+   "type": "access"
+  },
+  {
+   "from": "rec_mgmt",
+   "to": "fb_process",
+   "type": "triggering"
+  },
+  {
+   "from": "fb_process",
+   "to": "notif_send",
+   "type": "triggering"
+  },
+  {
+   "from": "contract",
+   "to": "notif_send",
+   "type": "association",
+   "label": "response time"
+  },
+  {
+   "from": "notif_send",
+   "to": "customer",
+   "type": "serving"
+  },
+  {
+   "from": "notif_send",
+   "to": "deliveryplanning",
+   "type": "triggering"
+  },
+  {
+   "from": "deliveryplanning",
+   "to": "order",
+   "type": "access"
+  },
+  {
+   "from": "deliveryplanning",
+   "to": "shipping_status",
+   "type": "access"
+  },
+  {
+   "from": "deliveryplanning",
+   "to": "tracking",
+   "type": "triggering"
+  },
+  {
+   "from": "tracking",
+   "to": "shipping_status",
+   "type": "access"
+  },
+  {
+   "from": "tracking",
+   "to": "return_record",
+   "type": "access"
+  },
+  {
+   "from": "tracking",
+   "to": "invoicing",
+   "type": "triggering"
+  },
+  {
+   "from": "tracking",
+   "to": "send_confirmation",
+   "type": "triggering"
+  },
+  {
+   "from": "send_confirmation",
+   "to": "customer",
+   "type": "serving"
+  },
+  {
+   "from": "deliveryplanning",
+   "to": "fast",
+   "type": "realization"
+  },
+  {
+   "from": "invoicing",
+   "to": "inv_cap",
+   "type": "realization"
+  },
+  {
+   "from": "tracking",
+   "to": "track_cap",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "fast",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "inv_cap",
+   "type": "realization"
+  },
+  {
+   "from": "order_management",
+   "to": "track_cap",
+   "type": "realization"
+  }
+ ]
+}

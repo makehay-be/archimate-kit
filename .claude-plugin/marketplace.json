@@ -1,0 +1,20 @@
+{
+  "name": "makehay-be",
+  "description": "MakeHay's marketplace. Add this repo as a marketplace in Claude Code or Claude Cowork and install the archimate-kit plugin from it.",
+  "owner": {
+    "name": "Make Hay BV"
+  },
+  "plugins": [
+    {
+      "name": "archimate-kit",
+      "description": "Turns an architecture description into an ArchiMate view: your assistant drafts a JSON spec, the kit lays it out as SVG and enforces the notation rules. Requires Python 3.11 or newer (standard library only).",
+      "author": {
+        "name": "Bart Du Bois"
+      },
+      "category": "documentation",
+      "source": "./plugins/archimate-kit",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/makehay-be/archimate-kit"
+    }
+  ]
+}

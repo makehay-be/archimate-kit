@@ -1,0 +1,269 @@
+{
+ "_layout": "",
+ "title": "From complaint to delivery",
+ "desc": "Solution diagram of the current flow, worked out from the source text: from complaint via customer service and CRM to notification, order management and the shipping partner.",
+ "elements": [
+  {
+   "id": "customer",
+   "type": "Business_Actor",
+   "label": "Customer"
+  },
+  {
+   "id": "cs",
+   "type": "Business_Role",
+   "label": "Customer service"
+  },
+  {
+   "id": "crm",
+   "type": "Application_Component",
+   "label": "CRM system",
+   "children": [
+    {
+     "id": "history",
+     "type": "Application_DataObject",
+     "label": "Interaction history"
+    }
+   ]
+  },
+  {
+   "id": "recordmgmt",
+   "type": "Application_Function",
+   "label": "Manage customer record"
+  },
+  {
+   "id": "updatehistory",
+   "type": "Application_Function",
+   "label": "Update interaction history"
+  },
+  {
+   "id": "feedback",
+   "type": "Business_Process",
+   "label": "Process feedback"
+  },
+  {
+   "id": "notifsvc",
+   "type": "Application_Component",
+   "label": "Notification service"
+  },
+  {
+   "id": "notisend",
+   "type": "Application_Function",
+   "label": "Send message"
+  },
+  {
+   "id": "contract",
+   "type": "Business_Contract",
+   "label": "Service contract"
+  },
+  {
+   "id": "order_management",
+   "type": "Application_Component",
+   "label": "Order management",
+   "children": [
+    {
+     "id": "order",
+     "type": "Application_DataObject",
+     "label": "Open order"
+    },
+    {
+     "id": "shipping_status",
+     "type": "Application_DataObject",
+     "label": "Shipping status"
+    },
+    {
+     "id": "return_record",
+     "type": "Application_DataObject",
+     "label": "Return record"
+    }
+   ]
+  },
+  {
+   "id": "capfast",
+   "type": "Strategy_Capability",
+   "label": "Fast delivery",
+   "children": [
+    {
+     "id": "delplanning",
+     "type": "Application_Function",
+     "label": "Plan delivery"
+    }
+   ]
+  },
+  {
+   "id": "capinv",
+   "type": "Strategy_Capability",
+   "label": "Correct invoicing",
+   "children": [
+    {
+     "id": "invoicing",
+     "type": "Application_Function",
+     "label": "Prepare invoices"
+    }
+   ]
+  },
+  {
+   "id": "captrack",
+   "type": "Strategy_Capability",
+   "label": "Transparent tracking",
+   "children": [
+    {
+     "id": "tracking",
+     "type": "Application_Function",
+     "label": "Track shipment"
+    }
+   ]
+  },
+  {
+   "id": "shipping_integration",
+   "type": "Application_Component",
+   "label": "Shipping partner link"
+  }
+ ],
+ "relations": [
+  {
+   "from": "customer",
+   "to": "cs",
+   "type": "triggering",
+   "label": "complaint"
+  },
+  {
+   "from": "cs",
+   "to": "recordmgmt",
+   "type": "assignment"
+  },
+  {
+   "from": "crm",
+   "to": "recordmgmt",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "updatehistory",
+   "type": "composition"
+  },
+  {
+   "from": "crm",
+   "to": "history",
+   "type": "composition"
+  },
+  {
+   "from": "recordmgmt",
+   "to": "updatehistory",
+   "type": "triggering"
+  },
+  {
+   "from": "updatehistory",
+   "to": "history",
+   "type": "access"
+  },
+  {
+   "from": "recordmgmt",
+   "to": "feedback",
+   "type": "triggering"
+  },
+  {
+   "from": "feedback",
+   "to": "notisend",
+   "type": "triggering",
+   "label": "notification"
+  },
+  {
+   "from": "notifsvc",
+   "to": "notisend",
+   "type": "composition"
+  },
+  {
+   "from": "contract",
+   "to": "notisend",
+   "type": "influence",
+   "label": "response time"
+  },
+  {
+   "from": "notisend",
+   "to": "delplanning",
+   "type": "triggering",
+   "label": "message"
+  },
+  {
+   "from": "order_management",
+   "to": "order",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "shipping_status",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "return_record",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "delplanning",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "invoicing",
+   "type": "composition"
+  },
+  {
+   "from": "order_management",
+   "to": "tracking",
+   "type": "composition"
+  },
+  {
+   "from": "delplanning",
+   "to": "capfast",
+   "type": "realization"
+  },
+  {
+   "from": "invoicing",
+   "to": "capinv",
+   "type": "realization"
+  },
+  {
+   "from": "tracking",
+   "to": "captrack",
+   "type": "realization"
+  },
+  {
+   "from": "delplanning",
+   "to": "order",
+   "type": "access"
+  },
+  {
+   "from": "delplanning",
+   "to": "shipping_status",
+   "type": "access"
+  },
+  {
+   "from": "delplanning",
+   "to": "tracking",
+   "type": "triggering"
+  },
+  {
+   "from": "tracking",
+   "to": "return_record",
+   "type": "access"
+  },
+  {
+   "from": "tracking",
+   "to": "invoicing",
+   "type": "triggering"
+  },
+  {
+   "from": "tracking",
+   "to": "shipping_integration",
+   "type": "triggering"
+  },
+  {
+   "from": "shipping_integration",
+   "to": "customer",
+   "type": "serving",
+   "label": "shipping confirmation"
+  }
+ ]
+}

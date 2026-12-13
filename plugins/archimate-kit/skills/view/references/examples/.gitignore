@@ -1,0 +1,10 @@
+# order-process.json is the bare practice example: no layout, no diagram next to it.
+# Once an order-process.svg lands here, an agent reads that diagram and confirms
+# it instead of laying out the diagram itself, and the exercise is used up.
+# See MAINTAINING.md, "The examples, and why one must stay bare".
+#
+# This rule covers the diagram, not the spec: `pos` fields that land in
+# order-process.json itself still get through. The bare check guards that hole:
+#   python3 benchmarks/bench.py --bare-check
+# It also checks the history, because contamination there cannot be undone.
+order-process.svg

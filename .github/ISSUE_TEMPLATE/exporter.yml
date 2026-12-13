@@ -1,0 +1,46 @@
+name: New exporter
+description: Export views to a tool or file format the plugin doesn't support yet.
+title: "[Exporter]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The plugin draws views as SVG and can also export them to other tools. Use this form to ask for a new target.
+  - type: input
+    id: target
+    attributes:
+      label: Tool or file format
+      placeholder: The Open Group exchange format
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: How would you use it?
+      description: What do you do with the result, and what goes wrong without it today?
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: Format documentation
+      description: Link to a public specification or documentation of the format, if there is one.
+  - type: dropdown
+    id: round-trip
+    attributes:
+      label: Do edits made in that tool need to come back into the spec?
+      options:
+        - No, a one-way export is enough
+        - Yes, I need a round trip
+        - Not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can share a sample file made with that tool (without confidential content).
+        - label: I can test a first version.
+        - label: I'd like to build it myself.

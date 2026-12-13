@@ -1,0 +1,158 @@
+{
+  "title": "Difficult bare spec",
+  "desc": "Synthetic bare spec that the 2D layout cannot turn green on the first pass: it needs dummy nodes and route repair.",
+  "elements": [
+    {
+      "id": "e00",
+      "type": "Business_Actor",
+      "label": "Element 0.0"
+    },
+    {
+      "id": "e01",
+      "type": "Business_Actor",
+      "label": "Element 0.1"
+    },
+    {
+      "id": "e02",
+      "type": "Business_Actor",
+      "label": "Element 0.2"
+    },
+    {
+      "id": "e10",
+      "type": "Business_Process",
+      "label": "Element 1.0"
+    },
+    {
+      "id": "e11",
+      "type": "Business_Process",
+      "label": "Element 1.1"
+    },
+    {
+      "id": "e12",
+      "type": "Business_Process",
+      "label": "Element 1.2"
+    },
+    {
+      "id": "e20",
+      "type": "Application_Component",
+      "label": "Element 2.0"
+    },
+    {
+      "id": "e21",
+      "type": "Application_Component",
+      "label": "Element 2.1"
+    },
+    {
+      "id": "e22",
+      "type": "Application_Component",
+      "label": "Element 2.2"
+    },
+    {
+      "id": "e30",
+      "type": "Technology_Node",
+      "label": "Element 3.0"
+    },
+    {
+      "id": "e31",
+      "type": "Technology_Node",
+      "label": "Element 3.1"
+    },
+    {
+      "id": "e32",
+      "type": "Technology_Node",
+      "label": "Element 3.2"
+    }
+  ],
+  "relations": [
+    {
+      "from": "e00",
+      "to": "e10",
+      "type": "flow"
+    },
+    {
+      "from": "e00",
+      "to": "e12",
+      "type": "flow"
+    },
+    {
+      "from": "e01",
+      "to": "e11",
+      "type": "flow"
+    },
+    {
+      "from": "e02",
+      "to": "e10",
+      "type": "flow"
+    },
+    {
+      "from": "e02",
+      "to": "e12",
+      "type": "flow"
+    },
+    {
+      "from": "e10",
+      "to": "e20",
+      "type": "flow"
+    },
+    {
+      "from": "e10",
+      "to": "e22",
+      "type": "flow"
+    },
+    {
+      "from": "e11",
+      "to": "e21",
+      "type": "flow"
+    },
+    {
+      "from": "e12",
+      "to": "e20",
+      "type": "flow"
+    },
+    {
+      "from": "e12",
+      "to": "e22",
+      "type": "flow"
+    },
+    {
+      "from": "e20",
+      "to": "e30",
+      "type": "flow"
+    },
+    {
+      "from": "e20",
+      "to": "e32",
+      "type": "flow"
+    },
+    {
+      "from": "e21",
+      "to": "e31",
+      "type": "flow"
+    },
+    {
+      "from": "e22",
+      "to": "e30",
+      "type": "flow"
+    },
+    {
+      "from": "e22",
+      "to": "e32",
+      "type": "flow"
+    },
+    {
+      "from": "e00",
+      "to": "e31",
+      "type": "association"
+    },
+    {
+      "from": "e02",
+      "to": "e30",
+      "type": "association"
+    },
+    {
+      "from": "e10",
+      "to": "e32",
+      "type": "association"
+    }
+  ]
+}

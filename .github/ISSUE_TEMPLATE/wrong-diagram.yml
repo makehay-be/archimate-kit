@@ -1,0 +1,89 @@
+name: Wrong diagram
+description: A generated view is wrong, hard to read, or breaks the ArchiMate notation.
+title: "[Diagram]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Diagram problems are much easier to fix when we can reproduce them, so please include the spec that produced the view.
+
+        **Before you paste anything:** architecture views often contain confidential names. Replace them with neutral ones (for example "Service A" or "Database B") and check that the problem still shows up.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Describe what you see. Attach a screenshot of the view, and mark the problem if it isn't obvious.
+      placeholder: The labels of two serving relationships overlap, so neither one is readable.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: How should the view look, or which notation rule does it break?
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Spec
+      description: Paste the JSON spec. Trim it down to the smallest spec that still shows the problem.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: spec-origin
+    attributes:
+      label: Who wrote the spec?
+      options:
+        - An agent wrote it from my description
+        - An agent wrote it, then I edited it
+        - I wrote it myself
+    validations:
+      required: true
+  - type: dropdown
+    id: output
+    attributes:
+      label: Which output shows the problem?
+      multiple: true
+      options:
+        - SVG
+        - PNG
+        - PlantUML
+        - draw.io
+        - Archi
+        - Other (describe it above)
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      description: You can find it in your agent's plugin list (in Claude Code, run `/plugin`).
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options:
+        - Claude Code
+        - Claude Cowork
+        - GitHub Copilot
+        - Other (mention it below)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and operating system
+      placeholder: Python 3.12 on macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Other files, links, or context that might help.

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 624" width="916" height="624" role="img" aria-labelledby="t d">
+<title id="t">Rollout — where the skill runs and how it gets there</title>
+<desc id="d">One repo, two distribution mechanisms, three environments. Cowork and Claude Code share the plugin manifest and install through a marketplace; Copilot reads the skill folder directly and gets it through a folder copy. All three produce the same diagram from the same spec. The difference is in the runtime: python3 is present everywhere, but the rasterizer is not suitable everywhere — in the sandbox ImageMagick renders through its own XML parser and not through librsvg, so the visual check there stays human work instead of model work.</desc>
+<style>
+  text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}
+  .hdr{fill:#1A1A1A;font-size:12px;font-weight:700;}
+  .lbl{fill:#1A1A1A;font-size:11.5px;}
+  .ttl{fill:#2c2c2a;font-size:15px;font-weight:700;}
+  .ttl-suffix{fill:#8c8a82;font-size:13px;font-weight:400;}
+  .rel{fill:#4a4a48;font-size:10.5px;}
+  .macro{fill:#7a7872;font-size:8.7px;}
+  .ftr{fill:#8c8a82;font-size:10px;}
+  .ln{stroke:#5A5A5A;stroke-width:1.4;fill:none;}
+</style>
+<defs>
+  <marker id="amk-arrow-filled" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+    <path d="M0,0 L10,4.5 L0,9 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-arrow-open" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto">
+    <path d="M0,0 L11,5.5 L0,11" fill="none" stroke="#5A5A5A" stroke-width="1.4"/></marker>
+  <marker id="amk-arrow-small" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8" fill="none" stroke="#5A5A5A" stroke-width="1.2"/></marker>
+  <marker id="amk-triangle-open" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+    <path d="M0,0 L12,5.5 L0,11 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-diamond-filled" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#5A5A5A"/></marker>
+  <marker id="amk-diamond-open" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,5 L7,0 L14,5 L7,10 Z" fill="#FCFCFA" stroke="#5A5A5A" stroke-width="1.3"/></marker>
+  <marker id="amk-dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3.2" fill="#5A5A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="914" height="622" rx="14" fill="#FCFCFA" stroke="#E7E5DD"/>
+<text class="ttl" x="26" y="27">Rollout — where the skill runs and how it gets there</text>
+<rect x="26" y="34" width="252" height="507.0" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M261,42 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M269,42 l0,4 l4,0"/></g>
+<text class="hdr" x="39" y="55.5">Public repo archimate-kit</text>
+<rect x="39" y="63.5" width="226" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M248,71.5 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M256,71.5 l0,4 l4,0"/></g>
+<text class="lbl" x="52" y="90.3">plugins/archimate-kit/</text>
+<rect x="39" y="169.5" width="226" height="156.0" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M248,177.5 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M256,177.5 l0,4 l4,0"/></g>
+<text class="hdr" x="52" y="191.0">.claude-plugin/ — plugin and</text>
+<text class="hdr" x="52" y="204.5">marketplace</text>
+<rect x="52" y="212.5" width="200" height="100" rx="11" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<rect x="234" y="221.5" width="14" height="9" rx="4.5" ry="4.5" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="65" y="266.3">Install via marketplace</text>
+<rect x="39" y="385.5" width="226" height="142.5" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M248,393.5 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M256,393.5 l0,4 l4,0"/></g>
+<text class="hdr" x="52" y="407.0">install.sh</text>
+<rect x="52" y="415.0" width="200" height="100" rx="11" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<rect x="234" y="424.0" width="14" height="9" rx="4.5" ry="4.5" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="65" y="462.0">Copy to the skill</text>
+<text class="lbl" x="65" y="475.5">directory</text>
+<rect x="360" y="90" width="238.1" height="149.5" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="580.1" y="101" width="10" height="8"/><path d="M580.1,101 l3.5,-3.5 l10,0 l0,8 l-3.5,3.5 M590.1,101 l3.5,-3.5"/></g>
+<text class="hdr" x="373" y="111.5">Claude Cowork — sandbox</text>
+<rect x="373" y="119.5" width="212.1" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="575.8000000000001" cy="131.3" r="4.2"/><circle cx="573.1" cy="134.3" r="4.2" fill="#C9E7B7"/></g>
+<text class="lbl" x="386" y="146.3">python3 3.11 or newer</text>
+<rect x="373" y="180.5" width="212.1" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="575.8000000000001" cy="192.3" r="4.2"/><circle cx="573.1" cy="195.3" r="4.2" fill="#C9E7B7"/></g>
+<text class="lbl" x="386" y="200.5">ImageMagick: XML delegate,</text>
+<text class="lbl" x="386" y="214.0">no librsvg</text>
+<rect x="360" y="255" width="212.7" height="149.5" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="554.7" y="266" width="10" height="8"/><path d="M554.7,266 l3.5,-3.5 l10,0 l0,8 l-3.5,3.5 M564.7,266 l3.5,-3.5"/></g>
+<text class="hdr" x="373" y="276.5">Claude Code — workstation</text>
+<rect x="373" y="284.5" width="186.7" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="550.4000000000001" cy="296.3" r="4.2"/><circle cx="547.7" cy="299.3" r="4.2" fill="#C9E7B7"/></g>
+<text class="lbl" x="386" y="311.3">python3 3.14, measured</text>
+<rect x="373" y="345.5" width="186.7" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="550.4000000000001" cy="357.3" r="4.2"/><circle cx="547.7" cy="360.3" r="4.2" fill="#C9E7B7"/></g>
+<text class="lbl" x="386" y="372.3">rsvg-convert</text>
+<rect x="360" y="420" width="225.39999999999998" height="163.0" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><rect x="567.4" y="431" width="10" height="8"/><path d="M567.4,431 l3.5,-3.5 l10,0 l0,8 l-3.5,3.5 M577.4,431 l3.5,-3.5"/></g>
+<text class="hdr" x="373" y="441.5">GitHub Copilot — a second</text>
+<text class="hdr" x="373" y="455.0">workstation</text>
+<rect x="373" y="463.0" width="199.39999999999998" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="563.1" cy="474.8" r="4.2"/><circle cx="560.4" cy="477.8" r="4.2" fill="#C9E7B7"/></g>
+<text class="lbl" x="386" y="483.0">python3 — local</text>
+<text class="lbl" x="386" y="496.5">installation</text>
+<rect x="373" y="524.0" width="199.39999999999998" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><circle cx="563.1" cy="535.8" r="4.2"/><circle cx="560.4" cy="538.8" r="4.2" fill="#C9E7B7"/></g>
+<text class="lbl" x="386" y="550.8">SVG preview in an editor</text>
+<rect x="660" y="210" width="230" height="240" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M873,218 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M881,218 l0,4 l4,0"/></g>
+<text class="hdr" x="673" y="231.5">Result next to the target</text>
+<text class="hdr" x="673" y="245.0">document</text>
+<rect x="684.825" y="253.0" width="180.35" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M848.1750000000001,261.0 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M856.1750000000001,261.0 l0,4 l4,0"/></g>
+<text class="lbl" x="697.825" y="279.8">spec.json — the input</text>
+<rect x="684.825" y="314.0" width="180.35" height="46" rx="2" fill="#C9E7B7" stroke="#5F8F4B" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M848.1750000000001,322.0 l8,0 l4,4 l0,7.5 l-12,0 z"/><path d="M856.1750000000001,322.0 l0,4 l4,0"/></g>
+<text class="lbl" x="697.825" y="340.8">view.svg — the output</text>
+<rect x="660" y="510" width="174.6" height="88.5" rx="2" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<g fill="none" stroke="#1A1A1A" stroke-width="1.15"><path d="M819.2,520.4 L827.0,520.4 A2.2,3.1 0 0 1 827.0,526.6 L819.2,526.6 A2.2,3.1 0 0 1 819.2,520.4 Z"/><path d="M827.0,520.4 A2.2,3.1 0 0 0 827.0,526.6"/></g>
+<text class="hdr" x="673" y="531.5">Architect</text>
+<rect x="673" y="539.5" width="148.6" height="46" rx="6" fill="#FFFFB5" stroke="#A3A339" stroke-width="1.3"/>
+<path d="M803.6,549.5 l8,0 l0,-3 l6,6.5 l-6,6.5 l0,-3 l-8,0 z" fill="none" stroke="#1A1A1A" stroke-width="1.15"/>
+<text class="lbl" x="686" y="566.3">Inspect visually</text>
+<polyline class="ln" points="252,226 360,226" marker-end="url(#amk-arrow-open)"/>
+<polyline class="ln" points="252,284 360,284" marker-end="url(#amk-arrow-open)"/>
+<polyline class="ln" points="252,468 360,468" marker-end="url(#amk-arrow-open)"/>
+<polyline class="ln" points="598,225 660,225" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="573,330 660,330" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="585,435 660,435" stroke-dasharray="7 5" marker-end="url(#amk-arrow-filled)"/>
+<polyline class="ln" points="753,540 753,360" stroke-dasharray="1.5 3" marker-end="url(#amk-arrow-small)"/>
+<rect x="720" y="441.5" width="66" height="16.5" fill="#FCFCFA" opacity="0.92"/>
+<text class="rel" x="753" y="454.0" text-anchor="middle">looks over</text>
+</svg>
